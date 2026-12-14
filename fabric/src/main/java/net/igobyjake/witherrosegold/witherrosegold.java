@@ -40,7 +40,7 @@ public class witherrosegold implements ModInitializer {
             if (!blocked) FullSetEffects.afterHurt(entity, source);
         });
 
-        // "Wither Rosed" effect while the full set is worn (checked twice a second).
+        // "Wither Rosey" effect while the full set is worn (checked twice a second).
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             if (server.getTickCount() % FullSetEffects.SET_BONUS_CHECK_TICKS == 0) {
                 server.getPlayerList().getPlayers().forEach(FullSetEffects::updateSetBonus);

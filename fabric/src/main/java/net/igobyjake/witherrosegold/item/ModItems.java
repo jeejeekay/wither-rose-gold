@@ -51,10 +51,9 @@ public class ModItems {
     public static final BlastToolItem.Hoe WITHER_ROSE_GOLDEN_HOE = registerItem("wither_rose_golden_hoe",
             properties -> new BlastToolItem.Hoe(ModToolTiers.WITHER_ROSE_GOLD, -4.0F, 0.0F, properties.fireResistant()));
 
-    // Armor tooltip explaining the full-set bonus.
+    // Armor tooltip naming the full-set bonus.
     private static final ItemLore SET_BONUS = new ItemLore(List.of(
-            Component.translatable("item.witherrosegold.armor.set_bonus").withStyle(style -> style.withColor(ChatFormatting.LIGHT_PURPLE).withItalic(false)),
-            Component.translatable("item.witherrosegold.armor.set_bonus.desc").withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(false))));
+            Component.translatable("item.witherrosegold.armor.set_bonus").withStyle(style -> style.withColor(ChatFormatting.LIGHT_PURPLE).withItalic(false))));
 
     // ---- Armor ---- (netherite armor + toughness, no knockback resistance; full set = blast protection + zap)
     public static final Item WITHER_ROSE_GOLDEN_HELMET = registerItem("wither_rose_golden_helmet",
