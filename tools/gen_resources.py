@@ -32,6 +32,14 @@ for suffix in ("", "_in_hand"):
 layers = sorted(os.listdir(f"{tex}/entity/equipment"))
 for layer in layers:
     cp(f"{tex}/entity/equipment/{layer}/rose_gold.png", f"assets/{NS}/textures/entity/equipment/{layer}/wither_rose_gold.png")
+# Wither rose gold's own armor look ("netherite orchid": vanilla netherite armor recoloured purple-pink),
+# kept in tools/armor_textures/, replaces the copied rose gold armor pictures.
+ARMOR_TEX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "armor_textures")
+for piece in ARMOR:
+    cp(f"{ARMOR_TEX}/item/wither_rose_golden_{piece}.png", f"assets/{NS}/textures/item/wither_rose_golden_{piece}.png")
+for layer in layers:
+    if layer.startswith("humanoid"):
+        cp(f"{ARMOR_TEX}/{layer}/wither_rose_gold.png", f"assets/{NS}/textures/entity/equipment/{layer}/wither_rose_gold.png")
 w(f"assets/{NS}/equipment/wither_rose_gold.json",
   {"layers": {layer: [{"texture": f"{NS}:wither_rose_gold"}] for layer in layers}})
 
