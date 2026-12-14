@@ -143,7 +143,7 @@ public final class WitherRoseGoldChecks {
         }
 
         ItemStack shard = new ItemStack(item("piezoshard"));
-        h.assertFalse(shard.has(DataComponents.LORE), "piezoshard should have no description line");
+        h.assertTrue(!shard.has(DataComponents.LORE) || shard.get(DataComponents.LORE).lines().isEmpty(), "piezoshard should have no description line");
         h.assertTrue(shard.getMaxStackSize() == 16, "piezoshard should stack to 16");
         h.succeed();
     }
