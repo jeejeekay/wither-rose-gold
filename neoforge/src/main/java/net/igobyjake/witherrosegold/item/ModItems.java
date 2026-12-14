@@ -27,12 +27,10 @@ public class ModItems {
     // own blasts can't destroy it.
     public static final DeferredItem<Item> WITHER_ROSE_SMITHING_TEMPLATE = ITEMS.registerItem("wither_rose_smithing_template",
             properties -> new Item(properties.rarity(Rarity.RARE)
-                    .delayedComponent(DataComponents.DAMAGE_RESISTANT, context -> new DamageResistant(context.getOrThrow(ModTags.DamageTypes.WITHER_ROSE_PROOF)))
-                    .component(DataComponents.LORE, lore("item.witherrosegold.wither_rose_smithing_template.desc"))));
+                    .delayedComponent(DataComponents.DAMAGE_RESISTANT, context -> new DamageResistant(context.getOrThrow(ModTags.DamageTypes.WITHER_ROSE_PROOF)))));
     // A throwable grenade (see PiezoshardItem / PiezoshardEntity).
     public static final DeferredItem<PiezoshardItem> PIEZOSHARD = ITEMS.registerItem("piezoshard",
-            properties -> new PiezoshardItem(properties.stacksTo(16)
-                    .component(DataComponents.LORE, lore("item.witherrosegold.piezoshard.desc"))));
+            properties -> new PiezoshardItem(properties.stacksTo(16)));
 
     // ---- Tools ---- (netherite stats; right-click a block = 3x3 blast, sneak + right-click = the normal action)
     public static final DeferredItem<BlastToolItem> WITHER_ROSE_GOLDEN_SWORD = ITEMS.registerItem("wither_rose_golden_sword",
@@ -67,11 +65,6 @@ public class ModItems {
     public static final DeferredItem<Item> WITHER_ROSE_GOLDEN_BOOTS = ITEMS.registerItem("wither_rose_golden_boots",
             properties -> new Item(properties.humanoidArmor(ModArmorMaterials.WITHER_ROSE_GOLD_ARMOR_MATERIAL, ArmorType.BOOTS).fireResistant()
                     .component(DataComponents.LORE, SET_BONUS)));
-
-    // A grey, non-italic tooltip line.
-    private static ItemLore lore(String key) {
-        return new ItemLore(List.of(Component.translatable(key).withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(false))));
-    }
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
