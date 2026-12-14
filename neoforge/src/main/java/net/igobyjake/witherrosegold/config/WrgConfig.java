@@ -35,7 +35,7 @@ public final class WrgConfig {
     public static boolean piezoshardBreaksBlocks = true;
     /** Piezoshard: ticks between throws. */
     public static int piezoshardCooldown = DEFAULT_PIEZOSHARD_COOLDOWN;
-    /** Full set: show the "Wither Rosed" effect while it's worn. */
+    /** Full set: show the "Wither Rosey" effect while it's worn. */
     public static boolean setBonusEffect = true;
 
     private WrgConfig() {}

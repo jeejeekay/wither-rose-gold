@@ -36,7 +36,7 @@ public final class ModConfigs {
         BLAST_PROTECTION = builder.comment("Fraction (0-1) of explosion damage the full set removes.")
                 .translation("witherrosegold.configuration.blast_protection")
                 .defineInRange("blast_protection", WrgConfig.DEFAULT_BLAST_PROTECTION, 0.0, 1.0);
-        SET_BONUS_EFFECT = builder.comment("Show the 'Wither Rosed' effect while the full set is worn.")
+        SET_BONUS_EFFECT = builder.comment("Show the 'Wither Rosey' effect while the full set is worn.")
                 .translation("witherrosegold.configuration.set_bonus_effect")
                 .define("set_bonus_effect", true);
         builder.pop();
