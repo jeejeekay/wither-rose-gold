@@ -1,0 +1,44 @@
+# Developing Wither Rose Gold
+
+## Layout
+
+Same as RGE: one branch per Minecraft version, each with a `neoforge/` and a `fabric/` folder.
+
+| Branch | Minecraft | NeoForge | Fabric API | Java |
+|---|---|---|---|---|
+| `mc/1.21.11` | 1.21.11 | 21.11.48 | 0.141.6 | 21 |
+| `mc/26.1` | 26.1.2 | 26.1.2.125 | 0.155.3 | 25 |
+| `mc/26.2` | 26.2 | 26.2.0.66 | 0.161.0 | 25 |
+| `mc/26.3` | 26.3 | 26.3.0.100 | 0.165.2 | 25 |
+
+```
+neoforge/ or fabric/
+  src/main/java/net/igobyjake/witherrosegold/
+    witherrosegold.java          mod entry point (+ NeoForge damage events / Fabric AFTER_DAMAGE)
+    witherrosegoldclient.java    renders the thrown piezoshard
+    item/        ModItems, ModArmorMaterials, ModToolTiers, BlastToolItem, PiezoshardItem, creative tab
+    entity/      ModEntities, PiezoshardEntity (the grenade)
+    effect/      FullSetEffects   - blast protection + zap      (same file on both loaders)
+    util/        BlastMining      - the 3x3 blast                (same file on both loaders)
+                 ModTags
+    (Fabric) witherrosegold.java also adds the template to the wither's drops with LootTableEvents.MODIFY
+    mixin/       (Fabric only) LivingEntityMixin - hooks blast protection; Fabric API has no "change damage" event
+  src/main/resources/            recipes, tags, models, lang... plain JSON, same on both loaders
+                                 (NeoForge also has data/witherrosegold/loot_modifiers/wither_template.json:
+                                 "when the wither's loot is rolled, also roll entities/wither_bonus")
+  src/gametest/                  automated in-game tests (docs/TESTING.md)
+  libs/                          put the RGE jar here to run the game (not committed)
+```
+
+Unlike RGE there is no datagen: the resources are plain hand-written JSON (identical on both loaders),
+which made porting much simpler.
+
+## Running it from the source
+
+WRG's code doesn't use RGE's classes (only its item names, in recipes), so it compiles without RGE.
+To **run** it (`runClient`, `runServer`, GameTests) the RGE jar for the same loader + Minecraft version has
+to be in `<loader>/libs/`. `build-all.ps1` does that for you from RGE's `jars` folder; CI builds RGE from
+the same-named branch of the RGE repo.
+
+Settings files: NeoForge `config/witherrosegold-local.toml`, Fabric `config/witherrosegold.json`.
+Automated in-game tests: `docs/TESTING.md`.
