@@ -27,7 +27,7 @@ blocks, chests/furnaces/other block entities, liquids or bedrock, or blocks the 
 **Full set** (built in, works alongside enchantments):
 - Blast protection: explosions do half damage.
 - Zap: when something hits you in melee, 50% chance it gets shocked for exactly 3 damage (ignores armor, and doesn't give the attacker hit immunity, so your own hits still land).
-- Players wearing the full set get the **Wither Rosed** effect (shown in the inventory, no particles) as a reminder; the armor tooltip explains the bonus.
+- Players wearing the full set get the **Wither Rosey** effect (shown in the inventory, no particles) as a reminder; the armor tooltip says "Set Bonus: Wither Rosey".
 
 ## Settings
 
@@ -41,7 +41,7 @@ Files: NeoForge `config/witherrosegold-local.toml`, Fabric `config/witherrosegol
 | Zap chance | 0.5 | chance (0-1) a melee attacker gets zapped |
 | Zap damage | 3 | ignores armor |
 | Blast protection | 0.5 | fraction (0-1) of explosion damage the full set removes |
-| Show Wither Rosed effect | on | the bonus works either way |
+| Show Wither Rosey effect | on | the bonus works either way |
 | 3x3 blast | on | right-click a block with a tool |
 | 3x3 blast cooldown | 10 ticks | 20 ticks = 1 second |
 | Piezoshard explosion damage | 20 | at the centre, before armor |

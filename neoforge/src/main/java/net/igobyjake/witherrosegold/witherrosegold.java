@@ -41,7 +41,7 @@ public class witherrosegold {
         event.setAmount(FullSetEffects.modifyIncomingDamage(event.getEntity(), event.getSource(), event.getAmount()));
     }
 
-    // "Wither Rosed" effect while the full set is worn (checked twice a second).
+    // "Wither Rosey" effect while the full set is worn (checked twice a second).
     private static void playerTick(PlayerTickEvent.Post event) {
         if (!event.getEntity().level().isClientSide() && event.getEntity().tickCount % FullSetEffects.SET_BONUS_CHECK_TICKS == 0) {
             FullSetEffects.updateSetBonus(event.getEntity());

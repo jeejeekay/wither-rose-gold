@@ -24,7 +24,7 @@ import net.minecraft.world.entity.LivingEntity;
  *  - Blast protection: explosions do half damage.
  *  - Zap: whoever hits you in melee has a 50% chance to take 3 damage (ignores armor, and doesn't
  *    give them the usual half-second of hit immunity, so your own attacks still land).
- *  - While a player wears it, they have the "Wither Rosed" effect so the bonus shows in the inventory.
+ *  - While a player wears it, they have the "Wither Rosey" effect so the bonus shows in the inventory.
  *
  * Vanilla-only (same file on Fabric and NeoForge); the loaders just call these methods.
  */
@@ -32,7 +32,7 @@ public final class FullSetEffects {
     // Amounts (zap chance/damage, blast protection) are settings: see config/WrgConfig.
     /** How often (in ticks) players are checked for the set-bonus effect. */
     public static final int SET_BONUS_CHECK_TICKS = 10;
-    public static final Identifier WITHER_ROSED = Identifier.fromNamespaceAndPath("witherrosegold", "wither_rosed");
+    public static final Identifier WITHER_ROSEY = Identifier.fromNamespaceAndPath("witherrosegold", "wither_rosey");
 
     private static final EquipmentSlot[] SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
@@ -78,9 +78,9 @@ public final class FullSetEffects {
         entity.damageCooldownTime = 0;
     }
 
-    /** Gives the "Wither Rosed" effect while the full set is worn, and takes it away when it isn't. */
+    /** Gives the "Wither Rosey" effect while the full set is worn, and takes it away when it isn't. */
     public static void updateSetBonus(LivingEntity entity) {
-        Holder<MobEffect> effect = BuiltInRegistries.MOB_EFFECT.get(WITHER_ROSED).orElse(null);
+        Holder<MobEffect> effect = BuiltInRegistries.MOB_EFFECT.get(WITHER_ROSEY).orElse(null);
         if (effect == null) return;
         boolean wearing = WrgConfig.setBonusEffect && hasFullSet(entity);
         MobEffectInstance current = entity.getEffect(effect);

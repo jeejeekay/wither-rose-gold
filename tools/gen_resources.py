@@ -36,7 +36,7 @@ w(f"assets/{NS}/equipment/wither_rose_gold.json",
   {"layers": {layer: [{"texture": f"{NS}:wither_rose_gold"}] for layer in layers}})
 
 # set-bonus effect icon (18x18 placeholder made from the ingot)
-cp(os.path.join(os.path.dirname(os.path.abspath(__file__)), "wither_rosed.png"), f"assets/{NS}/textures/mob_effect/wither_rosed.png")
+cp(os.path.join(os.path.dirname(os.path.abspath(__file__)), "wither_rosey.png"), f"assets/{NS}/textures/mob_effect/wither_rosey.png")
 
 # ---------------------------------------------------------------- item models
 simple_item("wither_rose_gold_ingot", f"{NS}:item/wither_rose_gold_ingot")
@@ -84,10 +84,9 @@ lang = {
     "entity.witherrosegold.piezoshard": "Piezoshard",
     "death.attack.witherrosegold.zap": "%1$s was zapped while trying to hurt %2$s",
     "death.attack.witherrosegold.zap.item": "%1$s was zapped by %3$s while trying to hurt %2$s",
-    "effect.witherrosegold.wither_rosed": "Wither Rosed",
-    "effect.witherrosegold.wither_rosed.description": "Blast resistant and painful to touch",
-    "item.witherrosegold.armor.set_bonus": "Full set: Wither Rosed",
-    "item.witherrosegold.armor.set_bonus.desc": "Blast resistant and painful to touch",
+    "effect.witherrosegold.wither_rosey": "Wither Rosey",
+    "effect.witherrosegold.wither_rosey.description": "Blast resistant and painful to touch",
+    "item.witherrosegold.armor.set_bonus": "Set Bonus: Wither Rosey",
 }
 for t in list(TOOLS) + ["spear"] + list(ARMOR):
     lang[f"item.witherrosegold.wither_rose_golden_{t}"] = f"Wither Rose Golden {t.capitalize()}"
