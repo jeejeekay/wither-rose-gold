@@ -291,15 +291,15 @@ public final class WitherRoseGoldChecks {
     }
 
 
-    /** The full set gives the "Wither Rosed" effect (shown in the inventory); taking a piece off removes it. */
+    /** The full set gives the "Wither Rosey" effect (shown in the inventory); taking a piece off removes it. */
     public static void setBonus(GameTestHelper h) {
         LivingEntity zombie = armoredZombie(h, new BlockPos(6, 1, 6), "witherrosegold", "wither_rose_golden_");
-        Holder<MobEffect> effect = BuiltInRegistries.MOB_EFFECT.get(FullSetEffects.WITHER_ROSED).orElseThrow();
+        Holder<MobEffect> effect = BuiltInRegistries.MOB_EFFECT.get(FullSetEffects.WITHER_ROSEY).orElseThrow();
         FullSetEffects.updateSetBonus(zombie);
-        h.assertTrue(zombie.hasEffect(effect), "full set should give Wither Rosed");
+        h.assertTrue(zombie.hasEffect(effect), "full set should give Wither Rosey");
         zombie.setItemSlot(EquipmentSlot.FEET, ItemStack.EMPTY);
         FullSetEffects.updateSetBonus(zombie);
-        h.assertFalse(zombie.hasEffect(effect), "Wither Rosed should go away without the full set");
+        h.assertFalse(zombie.hasEffect(effect), "Wither Rosey should go away without the full set");
         zombie.discard();
         h.succeed();
     }
