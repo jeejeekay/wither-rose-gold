@@ -48,8 +48,8 @@ cp(os.path.join(os.path.dirname(os.path.abspath(__file__)), "wither_rosey.png"),
 
 # ---------------------------------------------------------------- item models
 simple_item("wither_rose_gold_ingot", f"{NS}:item/wither_rose_gold_ingot")
-simple_item("wither_rose_smithing_template", "minecraft:item/netherite_upgrade_smithing_template")  # placeholder
-simple_item("piezoshard", "minecraft:item/echo_shard")                                            # placeholder
+simple_item("wither_rose_smithing_template", "witherrosegold:item/wither_rose_smithing_template")
+simple_item("piezoshard", "witherrosegold:item/piezoshard")   # animated: piezoshard.png.mcmeta
 for t in TOOLS:
     simple_item(f"wither_rose_golden_{t}", f"{NS}:item/wither_rose_golden_{t}", "minecraft:item/handheld")
 # Spear: flat picture in the inventory / on the ground / in frames, the long in-hand model everywhere else (as vanilla).
