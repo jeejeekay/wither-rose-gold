@@ -3,11 +3,17 @@
     "humanoid": [
       {
         "texture": "witherrosegold:wither_rose_gold"
+      },
+      {
+        "texture": "witherrosegold:wither_rose_gold_shine"
       }
     ],
     "humanoid_leggings": [
       {
         "texture": "witherrosegold:wither_rose_gold"
+      },
+      {
+        "texture": "witherrosegold:wither_rose_gold_shine"
       }
     ]
   }
