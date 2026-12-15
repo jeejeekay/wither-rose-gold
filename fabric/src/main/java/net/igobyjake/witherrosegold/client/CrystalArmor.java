@@ -1,13 +1,8 @@
 package net.igobyjake.witherrosegold.client;
 
-import net.igobyjake.witherrosegold.effect.FullSetEffects;
 import net.igobyjake.witherrosegold.witherrosegold;
-import net.minecraft.client.Minecraft;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -16,7 +11,6 @@ import net.minecraft.world.item.ItemStack;
  *    tools/make_shine_frames.py. "glint": a band sweeps across the crystal facets over 2.4 s, once every 8 s.
  *    "twinkle": scattered pixels slowly brighten and fade (16 frames, 0.15 s each).
  *  - Shifting colour: the armor's tint drifts slowly between white (as painted), pink and violet.
- *  - Glints: players wearing the full set give off the odd white end-rod glint.
  * Worn armor textures aren't on a texture atlas, so .mcmeta animation doesn't work for them; the frame is
  * picked here instead (NeoForge: IClientItemExtensions, Fabric: mixin/EquipmentLayerRendererMixin).
  */
@@ -63,18 +57,5 @@ public final class CrystalArmor {
         int a = base >>> 24;
         int rr = ((base >> 16) & 0xFF) * r / 255, gg = ((base >> 8) & 0xFF) * g / 255, bb = (base & 0xFF) * b / 255;
         return a << 24 | rr << 16 | gg << 8 | bb;
-    }
-
-    /** Every client tick: the odd white glint around players (you included) wearing the full set within 32 blocks. */
-    public static void tick(Minecraft mc) {
-        if (mc.level == null || mc.player == null || mc.isPaused()) return;
-        RandomSource rnd = mc.level.getRandom();
-        for (Player p : mc.level.players()) {
-            if (p.distanceToSqr(mc.player) > 32 * 32 || p.isInvisible() || !FullSetEffects.hasFullSet(p)) continue;
-            if (rnd.nextFloat() < 0.02F) {
-                mc.level.addParticle(ParticleTypes.END_ROD, p.getX() + (rnd.nextDouble() - 0.5) * 0.6,
-                        p.getY() + 0.4 + rnd.nextDouble() * 1.2, p.getZ() + (rnd.nextDouble() - 0.5) * 0.6, 0, 0.005, 0);
-            }
-        }
     }
 }
