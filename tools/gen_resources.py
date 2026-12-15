@@ -146,3 +146,6 @@ lines.append(f"give @s {RGE}:rose_gold_ingot 4")
 lines.append("give @s minecraft:nether_star")
 w(f"data/{NS}/function/showcase.mcfunction", "\n".join(lines) + "\n")
 print("ok", ver, sum(len(f) for _, _, f in os.walk(out)), "files")
+
+# The tools' pull-out shine wraps the tool item definitions written above; after running this, run
+# python tools/make_pullout.py <assets/witherrosegold> witherrosegold wither_rose_golden 255,255,255 255,214,248 247,168,238

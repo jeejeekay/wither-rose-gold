@@ -1,8 +1,10 @@
 package net.igobyjake.witherrosegold;
 
 import net.igobyjake.witherrosegold.client.CrystalArmor;
+import net.igobyjake.witherrosegold.client.PulloutShine;
 import net.igobyjake.witherrosegold.entity.ModEntities;
 import net.igobyjake.witherrosegold.item.ModItems;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -14,7 +16,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterRangeSelectItemModelPropertyEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
@@ -47,5 +51,16 @@ public class witherrosegoldclient {
             }
         }, ModItems.WITHER_ROSE_GOLDEN_HELMET.get(), ModItems.WITHER_ROSE_GOLDEN_CHESTPLATE.get(),
            ModItems.WITHER_ROSE_GOLDEN_LEGGINGS.get(), ModItems.WITHER_ROSE_GOLDEN_BOOTS.get());
+    }
+
+    // The tools' pull-out shine (see client/PulloutShine): the item model property and the tick that notices switches.
+    @SubscribeEvent
+    public static void pulloutProperty(RegisterRangeSelectItemModelPropertyEvent event) {
+        event.register(PulloutShine.ID, PulloutShine.MAP_CODEC);
+    }
+
+    @SubscribeEvent
+    public static void clientTick(ClientTickEvent.Post event) {
+        PulloutShine.tick(Minecraft.getInstance());
     }
 }
