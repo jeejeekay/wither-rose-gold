@@ -5,7 +5,10 @@
         "texture": "witherrosegold:wither_rose_gold"
       },
       {
-        "texture": "witherrosegold:wither_rose_gold_shine"
+        "texture": "witherrosegold:wither_rose_gold_glint"
+      },
+      {
+        "texture": "witherrosegold:wither_rose_gold_twinkle"
       }
     ],
     "humanoid_leggings": [
@@ -13,7 +16,10 @@
         "texture": "witherrosegold:wither_rose_gold"
       },
       {
-        "texture": "witherrosegold:wither_rose_gold_shine"
+        "texture": "witherrosegold:wither_rose_gold_glint"
+      },
+      {
+        "texture": "witherrosegold:wither_rose_gold_twinkle"
       }
     ]
   }
