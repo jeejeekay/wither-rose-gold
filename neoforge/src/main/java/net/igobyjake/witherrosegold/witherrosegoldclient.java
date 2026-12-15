@@ -1,6 +1,12 @@
 package net.igobyjake.witherrosegold;
 
+import net.igobyjake.witherrosegold.client.CrystalArmor;
 import net.igobyjake.witherrosegold.entity.ModEntities;
+import net.igobyjake.witherrosegold.item.ModItems;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.model.EquipmentClientInfo;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -9,12 +15,16 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 // Client only: a thrown piezoshard is drawn as its item (like a snowball), and the "Config" button in
 // the Mods list opens NeoForge's built-in settings screen (config/ModConfigs + lang witherrosegold.configuration.*).
 @Mod(value = witherrosegold.MOD_ID, dist = Dist.CLIENT)
 @EventBusSubscriber(modid = witherrosegold.MOD_ID, value = Dist.CLIENT)
+// The worn armor's crystal shine, shifting colour and sparkles: client/CrystalArmor.
 public class witherrosegoldclient {
     public witherrosegoldclient(ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
@@ -23,5 +33,26 @@ public class witherrosegoldclient {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.PIEZOSHARD.get(), ThrownItemRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void armorLook(RegisterClientExtensionsEvent event) {
+        event.registerItem(new IClientItemExtensions() {
+            @Override
+            public Identifier getArmorTexture(ItemStack stack, EquipmentClientInfo.LayerType type, EquipmentClientInfo.Layer layer, Identifier _default) {
+                return CrystalArmor.texture(_default);
+            }
+
+            @Override
+            public int getArmorLayerTintColor(ItemStack stack, EquipmentClientInfo.Layer layer, int layerIdx, int fallbackColor) {
+                return CrystalArmor.tint(stack, IClientItemExtensions.super.getArmorLayerTintColor(stack, layer, layerIdx, fallbackColor));
+            }
+        }, ModItems.WITHER_ROSE_GOLDEN_HELMET.get(), ModItems.WITHER_ROSE_GOLDEN_CHESTPLATE.get(),
+           ModItems.WITHER_ROSE_GOLDEN_LEGGINGS.get(), ModItems.WITHER_ROSE_GOLDEN_BOOTS.get());
+    }
+
+    @SubscribeEvent
+    public static void clientTick(ClientTickEvent.Post event) {
+        CrystalArmor.tick(Minecraft.getInstance());
     }
 }
