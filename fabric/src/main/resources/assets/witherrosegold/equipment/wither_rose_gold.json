@@ -21,6 +21,16 @@
       {
         "texture": "witherrosegold:wither_rose_gold_twinkle"
       }
+    ],
+    "horse_body": [
+      {
+        "texture": "witherrosegold:wither_rose_gold"
+      }
+    ],
+    "nautilus_body": [
+      {
+        "texture": "witherrosegold:wither_rose_gold"
+      }
     ]
   }
 }
