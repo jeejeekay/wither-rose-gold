@@ -16,6 +16,8 @@ public class ModTags {
         public static final TagKey<Item> WITHER_ROSE_GOLD_REPAIRABLE = TagKey.create(Registries.ITEM, id("wither_rose_gold_repairable"));
         /** The four armor pieces; wearing all of them turns on the full-set effects. */
         public static final TagKey<Item> WITHER_ROSE_GOLD_ARMOR = TagKey.create(Registries.ITEM, id("wither_rose_gold_armor"));
+        /** Horse and nautilus armor: one piece gives the mount, and whoever rides it, the set bonus. */
+        public static final TagKey<Item> WITHER_ROSE_GOLD_MOUNT_ARMOR = TagKey.create(Registries.ITEM, id("wither_rose_gold_mount_armor"));
     }
 
     public static class DamageTypes {

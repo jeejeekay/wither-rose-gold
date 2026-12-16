@@ -20,7 +20,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
- * What a full set of wither rose gold armor does. Built in, so it works on top of (and
+ * What a full set of wither rose gold armor does (a horse or nautilus in the mount armor, and its rider, get it too). Built in, so it works on top of (and
  * independently from) any enchantments:
  *  - Blast protection: explosions do half damage.
  *  - Zap: whoever hits you in melee has a 50% chance to take 3 damage (ignores armor, and doesn't
@@ -46,9 +46,20 @@ public final class FullSetEffects {
         return true;
     }
 
+    /** A horse or nautilus wearing wither rose gold armor (that one piece is its whole set). */
+    public static boolean wearsMountArmor(LivingEntity entity) {
+        return entity.getItemBySlot(EquipmentSlot.BODY).is(ModTags.Items.WITHER_ROSE_GOLD_MOUNT_ARMOR);
+    }
+
+    /** The bonus is on: the full set, an armored mount, or someone riding an armored mount. */
+    public static boolean hasBonus(LivingEntity entity) {
+        return hasFullSet(entity) || wearsMountArmor(entity)
+                || (entity.getVehicle() instanceof LivingEntity mount && wearsMountArmor(mount));
+    }
+
     /** Called before damage is applied; returns the (possibly reduced) amount. */
     public static float modifyIncomingDamage(LivingEntity victim, DamageSource source, float amount) {
-        if (amount > 0 && source.is(DamageTypeTags.IS_EXPLOSION) && hasFullSet(victim)) {
+        if (amount > 0 && source.is(DamageTypeTags.IS_EXPLOSION) && hasBonus(victim)) {
             return amount * (float) (1.0 - WrgConfig.blastProtection);
         }
         return amount;
@@ -64,7 +75,7 @@ public final class FullSetEffects {
         Entity attacker = source.getEntity();
         if (!(attacker instanceof LivingEntity target) || attacker != source.getDirectEntity() || attacker == victim) return;
         if (source.is(DamageTypeTags.AVOIDS_GUARDIAN_THORNS)) return;
-        if (!hasFullSet(victim) || victim.getRandom().nextFloat() >= WrgConfig.zapChance) return;
+        if (!hasBonus(victim) || victim.getRandom().nextFloat() >= WrgConfig.zapChance) return;
 
         DamageSource zap = new DamageSource(
                 level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(ModTags.DamageTypes.ZAP), victim);
@@ -95,7 +106,7 @@ public final class FullSetEffects {
     public static void updateSetBonus(LivingEntity entity) {
         Holder<MobEffect> effect = BuiltInRegistries.MOB_EFFECT.get(WITHER_ROSEY).orElse(null);
         if (effect == null) return;
-        boolean wearing = WrgConfig.setBonusEffect && hasFullSet(entity);
+        boolean wearing = WrgConfig.setBonusEffect && hasBonus(entity);
         MobEffectInstance current = entity.getEffect(effect);
         if (wearing && current == null) {
             // Infinite, no particles, icon shown in the inventory and HUD.
