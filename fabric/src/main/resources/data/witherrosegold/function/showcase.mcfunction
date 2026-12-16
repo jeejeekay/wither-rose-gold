@@ -13,6 +13,8 @@ give @s witherrosegold:wither_rose_golden_helmet
 give @s witherrosegold:wither_rose_golden_chestplate
 give @s witherrosegold:wither_rose_golden_leggings
 give @s witherrosegold:wither_rose_golden_boots
+give @s witherrosegold:wither_rose_golden_horse_armor
+give @s witherrosegold:wither_rose_golden_nautilus_armor
 summon minecraft:armor_stand ~2 ~ ~ {ShowArms:1b,equipment:{head:{id:"witherrosegold:wither_rose_golden_helmet",count:1},chest:{id:"witherrosegold:wither_rose_golden_chestplate",count:1},legs:{id:"witherrosegold:wither_rose_golden_leggings",count:1},feet:{id:"witherrosegold:wither_rose_golden_boots",count:1},mainhand:{id:"witherrosegold:wither_rose_golden_pickaxe",count:1}}}
 give @s rosegoldequipment:rose_gold_ingot 4
 give @s minecraft:nether_star
