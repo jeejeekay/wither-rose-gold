@@ -300,6 +300,15 @@ public final class WitherRoseGoldChecks {
         zombie.setItemSlot(EquipmentSlot.FEET, ItemStack.EMPTY);
         FullSetEffects.updateSetBonus(zombie);
         h.assertFalse(zombie.hasEffect(effect), "Wither Rosey should go away without the full set");
+        // Mount armor: one piece gives the mount, and whoever rides it, the bonus.
+        LivingEntity horse = (LivingEntity) h.spawn(entity("minecraft", "horse"), new BlockPos(6, 1, 6));
+        h.assertFalse(FullSetEffects.hasBonus(horse), "a bare horse shouldn't have the bonus");
+        horse.setItemSlot(EquipmentSlot.BODY, new ItemStack(item("wither_rose_golden_horse_armor")));
+        h.assertTrue(FullSetEffects.hasBonus(horse), "horse armor should give the horse the bonus");
+        h.assertFalse(FullSetEffects.hasBonus(zombie), "no full set and not riding: no bonus");
+        zombie.startRiding(horse);
+        h.assertTrue(FullSetEffects.hasBonus(zombie), "riding an armored horse should give the rider the bonus");
+        horse.discard();
         zombie.discard();
         h.succeed();
     }
