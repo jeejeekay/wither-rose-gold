@@ -1,0 +1,65 @@
+# Builds the showcase world (tools/showcase/build_world.py) with the mod's own build, takes screenshots of it and
+# uploads both. Started by hand (Actions tab), or by pushing to a showcase/ branch.
+name: showcase-world
+on:
+  workflow_dispatch:
+  push:
+    branches: ['showcase/**']
+permissions:
+  contents: write
+jobs:
+  world:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: neoforge
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with: { repository: jeejeekay/rose-gold-equipment, ref: 'mc/26.3', path: rge }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '25' }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Rose Gold Equipment
+        working-directory: rge/neoforge
+        run: |
+          chmod +x gradlew && ./gradlew assemble --console=plain -q
+          mkdir -p ../../neoforge/libs && ls build/libs/*.jar | grep -vE "sources|javadoc" | xargs -I{} cp {} ../../neoforge/libs/
+      - name: Build the world
+        run: |
+          chmod +x gradlew; mkdir -p run
+          python3 ../tools/showcase/build_world.py pack run 121.0
+          ./gradlew runServer --console=plain > server.log 2>&1 &
+          python3 ../tools/showcase/build_world.py build run || { tail -40 server.log; exit 1; }
+          for i in $(seq 60); do sleep 2; pgrep -f "devlaunch" >/dev/null || break; done
+          echo "=== server log problems"; grep -nE "ERROR|Exception|Failed to load function|Couldn't" server.log | head -30
+          rm -rf run/world/datapacks/showcase run/world/session.lock
+          python3 ../tools/showcase/build_world.py finish run/world
+          mkdir -p out run/saves && cp -r run/world "run/saves/world"
+          mv run/world "out/Wither Rose Gold Showcase" && du -sh out/*
+      - name: Screenshots
+        run: |
+          printf 'pauseOnLostFocus:false\nonboardAccessibility:false\nnarrator:0\ntutorialStep:none\nmaxFps:30\nrenderDistance:10\nsimulationDistance:5\nsoundCategory_master:0.0\nfov:0.0\nskipMultiplayerWarning:true\n' > run/options.txt
+          python3 ../tools/showcase/build_world.py shots run/shots.txt
+          sed -i "s/            client()/            client()\n            programArguments.addAll '--quickPlaySingleplayer', 'world', '--width', '1280', '--height', '720'/" build.gradle
+          sudo apt-get update -qq >/dev/null 2>&1 || true
+          sudo apt-get install -y -qq libegl1 libegl-mesa0 libgles2 mesa-vulkan-drivers libgl1-mesa-dri vulkan-tools mesa-utils >/dev/null 2>&1 || echo "apt failed"
+          export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe SDL_VIDEO_FORCE_EGL=1 SDL_VIDEODRIVER=x11
+          Xvfb :99 -screen 0 1280x720x24 +extension GLX +render -noreset >/dev/null 2>&1 &
+          sleep 2; export DISPLAY=:99
+          ./gradlew runClient --console=plain > client.log 2>&1 &
+          pid=$!
+          for i in $(seq 1 200); do sleep 6; kill -0 $pid 2>/dev/null || break; grep -q "SHOWCASE DONE" client.log && { sleep 5; break; }; done
+          pkill -f devlaunch || true
+          grep -c "SHOWCASE shot" client.log; grep -nE "ERROR|Exception|Caused by" client.log | grep -viE "narrator|realms|authlib|yggdrasil|openal|sound" | cut -c1-300 | head -30; tail -15 client.log | cut -c1-300
+      - name: Keep the results on the ci-out branch
+        if: always()
+        run: |
+          o=/tmp/out; mkdir -p $o && cd $o && git init -q -b "ci-out/$GITHUB_REF_NAME"
+          cp "$GITHUB_WORKSPACE"/neoforge/*.log . 2>/dev/null || true
+          mkdir -p shots && cp "$GITHUB_WORKSPACE"/neoforge/run/screenshots/*.png shots/ 2>/dev/null || true
+          (cd "$GITHUB_WORKSPACE/neoforge/out" 2>/dev/null && zip -qr "$o/world.zip" .) || true
+          ls -la . shots | head -60
+          git add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm "showcase output"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD
