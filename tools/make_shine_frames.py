@@ -1,4 +1,4 @@
-"""Makes the worn armor's two shine overlays next to each wither_rose_gold.png (only sparkle pixels, the rest
+"""Makes the worn armor's two shine overlays next to each <material>.png (Deep and Creaking only get the glint) (only sparkle pixels, the rest
 transparent, so the base texture can be repainted freely - rerun only if the armor's shape changes):
   wither_rose_gold_glint_0..24.png    a glint band sweeping diagonally across the brighter (facet) pixels; frame 24
                                       is empty (shown between sweeps). client/CrystalArmor times it.
@@ -11,6 +11,10 @@ from PIL import Image
 
 GLINT_FRAMES, TWINKLE_FRAMES = 24, 16
 CORE, MID, EDGE, FAINT = (255, 255, 255, 255), (255, 214, 248, 255), (247, 168, 238, 255), (226, 150, 220, 255)
+# glint colours per material: core, middle, edge. Only Wither Rose Gold also twinkles.
+MATERIALS = {'wither_rose_gold': (CORE, MID, EDGE),
+             'deep_rose_gold': ((255, 255, 255, 255), (224, 255, 242, 255), (176, 236, 216, 255)),
+             'creaking_rose_gold': ((255, 252, 244, 255), (255, 228, 214, 255), (250, 196, 182, 255))}
 FADE = [FAINT, EDGE, MID, CORE, MID, EDGE]          # one twinkle, brightening then fading
 
 def load(base_png):
@@ -19,7 +23,8 @@ def load(base_png):
     lum = {p: 0.299*px[p][0] + 0.587*px[p][1] + 0.114*px[p][2] for p in solid}
     return W, H, solid, lum
 
-def glint(W, H, solid, lum):
+def glint(W, H, solid, lum, colors):
+    CORE, MID, EDGE = colors
     cut = sorted(lum.values())[len(lum) * 55 // 100]
     span = W + H + 12; out = []
     for f in range(GLINT_FRAMES):
@@ -49,11 +54,14 @@ def twinkle(W, H, solid, seed):
 
 if __name__ == '__main__':
     root = sys.argv[1]
-    for layer in ['humanoid', 'humanoid_leggings', 'humanoid_baby']:
-        base = os.path.join(root, layer, 'wither_rose_gold.png')
-        if not os.path.exists(base): continue
-        W, H, solid, lum = load(base)
-        for name, frames in [('glint', glint(W, H, solid, lum)), ('twinkle', twinkle(W, H, solid, W * 31 + len(solid)))]:
-            for i, im in enumerate(frames): im.save(os.path.join(root, layer, f'wither_rose_gold_{name}_{i}.png'))
-            frames[0].save(os.path.join(root, layer, f'wither_rose_gold_{name}.png'))
-        print(layer, 'done')
+    for name, colors in MATERIALS.items():
+        for layer in ['humanoid', 'humanoid_leggings', 'humanoid_baby']:
+            base = os.path.join(root, layer, name + '.png')
+            if not os.path.exists(base): continue
+            W, H, solid, lum = load(base)
+            sets = [('glint', glint(W, H, solid, lum, colors))]
+            if name == 'wither_rose_gold': sets.append(('twinkle', twinkle(W, H, solid, W * 31 + len(solid))))
+            for kind, frames in sets:
+                for i, im in enumerate(frames): im.save(os.path.join(root, layer, f'{name}_{kind}_{i}.png'))
+                frames[0].save(os.path.join(root, layer, f'{name}_{kind}.png'))
+            print(name, layer, 'done')

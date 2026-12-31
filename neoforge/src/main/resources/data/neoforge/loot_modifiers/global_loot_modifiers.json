@@ -1,6 +1,9 @@
 {
   "replace": false,
   "entries": [
-    "witherrosegold:wither_template"
+    "witherrosegold:wither_template",
+    "witherrosegold:ancient_city_template",
+    "witherrosegold:warden_template",
+    "witherrosegold:woodland_mansion_template"
   ]
 }

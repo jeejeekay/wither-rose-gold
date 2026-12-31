@@ -21,7 +21,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.core.Holder;
 import net.igobyjake.witherrosegold.config.WrgConfig;
-import net.igobyjake.witherrosegold.effect.FullSetEffects;
+import net.igobyjake.witherrosegold.effect.SetBonus;
 import net.igobyjake.witherrosegold.entity.PiezoshardExplosionDamage;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -294,20 +294,20 @@ public final class WitherRoseGoldChecks {
     /** The full set gives the "Wither Rosey" effect (shown in the inventory); taking a piece off removes it. */
     public static void setBonus(GameTestHelper h) {
         LivingEntity zombie = armoredZombie(h, new BlockPos(6, 1, 6), "witherrosegold", "wither_rose_golden_");
-        Holder<MobEffect> effect = BuiltInRegistries.MOB_EFFECT.get(FullSetEffects.WITHER_ROSEY).orElseThrow();
-        FullSetEffects.updateSetBonus(zombie);
+        Holder<MobEffect> effect = BuiltInRegistries.MOB_EFFECT.get(SetBonus.WITHER.effectId).orElseThrow();
+        SetBonus.WITHER.update(zombie);
         h.assertTrue(zombie.hasEffect(effect), "full set should give Wither Rosey");
         zombie.setItemSlot(EquipmentSlot.FEET, ItemStack.EMPTY);
-        FullSetEffects.updateSetBonus(zombie);
+        SetBonus.WITHER.update(zombie);
         h.assertFalse(zombie.hasEffect(effect), "Wither Rosey should go away without the full set");
         // Mount armor: one piece gives the mount, and whoever rides it, the bonus.
         LivingEntity horse = (LivingEntity) h.spawn(entity("minecraft", "horse"), new BlockPos(6, 1, 6));
-        h.assertFalse(FullSetEffects.hasBonus(horse), "a bare horse shouldn't have the bonus");
+        h.assertFalse(SetBonus.WITHER.hasBonus(horse), "a bare horse shouldn't have the bonus");
         horse.setItemSlot(EquipmentSlot.BODY, new ItemStack(item("wither_rose_golden_horse_armor")));
-        h.assertTrue(FullSetEffects.hasBonus(horse), "horse armor should give the horse the bonus");
-        h.assertFalse(FullSetEffects.hasBonus(zombie), "no full set and not riding: no bonus");
+        h.assertTrue(SetBonus.WITHER.hasBonus(horse), "horse armor should give the horse the bonus");
+        h.assertFalse(SetBonus.WITHER.hasBonus(zombie), "no full set and not riding: no bonus");
         zombie.startRiding(horse);
-        h.assertTrue(FullSetEffects.hasBonus(zombie), "riding an armored horse should give the rider the bonus");
+        h.assertTrue(SetBonus.WITHER.hasBonus(zombie), "riding an armored horse should give the rider the bonus");
         horse.discard();
         zombie.discard();
         h.succeed();

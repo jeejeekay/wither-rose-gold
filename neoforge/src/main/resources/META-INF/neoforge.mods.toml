@@ -10,6 +10,9 @@ displayName="${mod_name}"
 authors="${mod_authors}"
 description='''${mod_description}'''
 
+[[mixins]]
+    config="witherrosegold.mixins.json"
+
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"
@@ -24,7 +27,7 @@ description='''${mod_description}'''
     ordering="NONE"
     side="BOTH"
 
-# Wither Rose Gold upgrades Rose Gold Equipment's gear, so Rose Gold Equipment must be installed.
+# This mod upgrades Rose Gold Equipment's gear, so Rose Gold Equipment must be installed.
 [[dependencies.${mod_id}]]
     modId="rosegoldequipment"
     type="required"
