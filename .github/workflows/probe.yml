@@ -1,0 +1,19 @@
+name: probe
+on: { push: }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: neoforge } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "25" }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: |
+          chmod +x gradlew; ./gradlew compileJava --console=plain -q || true
+          jar=$(find ~/.gradle . -name "*.jar" 2>/dev/null | while read j; do unzip -l "$j" 2>/dev/null | grep -q "net/minecraft/client/player/AbstractClientPlayer.class" && echo "$j" && break; done | head -1)
+          P="javap -p -cp $jar"; w=net.minecraft.world
+          say(){ printf '::notice title=%s::%s\n' "$1" "$(cat | sed 's/%/%25/g' | awk '{printf "%s%%0A",$0}' | head -c 30000)"; }
+          s(){ javap -p -c -cp $jar $1 | sed -n "/ $2(/,/^$/p" | grep -E " $2\\(|invoke|getstatic|getfield" | sed 's/.*\/\/ //' | cut -c1-200 | head -45; }
+          { s net.minecraft.server.network.ServerGamePacketListenerImpl handlePunch; echo ==ATT; s net.minecraft.server.network.ServerGamePacketListenerImpl handleAttack; echo ==CALLERS; for c in net.minecraft.server.network.ServerGamePacketListenerImpl net.minecraft.world.entity.player.Player net.minecraft.world.entity.LivingEntity net.minecraft.client.multiplayer.MultiPlayerGameMode; do echo "-- $c"; javap -p -c -cp $jar $c | grep -E '^  [a-z].*\(|swing' | grep -B1 -E 'Method.*[sS]wing' | cut -c1-230; done; } | say srv
+          { javap -p -c -cp $jar net.minecraft.server.level.ServerPlayer | sed -n '/ swingAndResetAttackStrength(/,/^$/p'; } | say body
