@@ -54,7 +54,7 @@ public final class ModConfigs {
         builder.pop();
 
         builder.comment("Tools").translation("witherrosegold.configuration.tools").push("tools");
-        BLAST_MINING = builder.comment("Right-clicking a block with a wither rose gold tool blasts a 3x3.")
+        BLAST_MINING = builder.comment("Right-clicking a block with a wither rose golden pickaxe, shovel or axe blasts a 3x3.")
                 .translation("witherrosegold.configuration.blast_mining")
                 .define("blast_mining", true);
         BLAST_MINING_COOLDOWN = builder.comment("Ticks between blasts (20 = 1 second).")

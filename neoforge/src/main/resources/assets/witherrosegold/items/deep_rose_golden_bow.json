@@ -1,0 +1,97 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:using_item",
+    "on_false": {
+      "type": "minecraft:range_dispatch",
+      "property": "witherrosegold:pullout",
+      "entries": [
+        {
+          "threshold": 0,
+          "model": {
+            "type": "minecraft:model",
+            "model": "witherrosegold:item/deep_rose_golden_bow_pullout_0"
+          }
+        },
+        {
+          "threshold": 1,
+          "model": {
+            "type": "minecraft:model",
+            "model": "witherrosegold:item/deep_rose_golden_bow_pullout_1"
+          }
+        },
+        {
+          "threshold": 2,
+          "model": {
+            "type": "minecraft:model",
+            "model": "witherrosegold:item/deep_rose_golden_bow_pullout_2"
+          }
+        },
+        {
+          "threshold": 3,
+          "model": {
+            "type": "minecraft:model",
+            "model": "witherrosegold:item/deep_rose_golden_bow_pullout_3"
+          }
+        },
+        {
+          "threshold": 4,
+          "model": {
+            "type": "minecraft:model",
+            "model": "witherrosegold:item/deep_rose_golden_bow_pullout_4"
+          }
+        },
+        {
+          "threshold": 5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "witherrosegold:item/deep_rose_golden_bow_pullout_5"
+          }
+        },
+        {
+          "threshold": 6,
+          "model": {
+            "type": "minecraft:model",
+            "model": "witherrosegold:item/deep_rose_golden_bow_pullout_6"
+          }
+        },
+        {
+          "threshold": 7,
+          "model": {
+            "type": "minecraft:model",
+            "model": "witherrosegold:item/deep_rose_golden_bow_pullout_7"
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "witherrosegold:item/deep_rose_golden_bow"
+      }
+    },
+    "on_true": {
+      "type": "minecraft:range_dispatch",
+      "property": "minecraft:use_duration",
+      "scale": 0.05,
+      "entries": [
+        {
+          "threshold": 0.65,
+          "model": {
+            "type": "minecraft:model",
+            "model": "witherrosegold:item/deep_rose_golden_bow_pulling_1"
+          }
+        },
+        {
+          "threshold": 0.9,
+          "model": {
+            "type": "minecraft:model",
+            "model": "witherrosegold:item/deep_rose_golden_bow_pulling_2"
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "witherrosegold:item/deep_rose_golden_bow_pulling_0"
+      }
+    }
+  }
+}

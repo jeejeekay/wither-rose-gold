@@ -17,6 +17,8 @@ should say *All N required tests passed*.
 | armor | full set = 20 armor, 12 toughness, 0 knockback resistance; trimmable; repairs with the ingot |
 | tools | 2520 durability, harvests ancient debris, repairs with piezoshards; the spear is a real spear with netherite spear numbers |
 | blast_mining | pickaxe on a 3x3 stone wall: 8 blocks gone, obsidian corner stays, block behind untouched, 8 cobblestone, 8 durability, cooldown. Sneak + axe on a log strips it |
+| hoe | tills a 3x3 (not under a block); harvests and replants only ripe wheat, keeps every drop; durability; sneak = one block; the sword has no right-click |
+| deep_echo_bow | an echo arrow in a wall hurts the zombie next to it, not the one far away |
 | blast_protection | the same explosion hurts a zombie in WRG about half as much as one in netherite |
 | zap | hitting a zombie in the full set zaps the attacker |
 | piezoshard | throwing uses one and spawns the grenade; a grenade landing on stone blows it up |

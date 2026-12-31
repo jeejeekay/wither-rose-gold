@@ -6,9 +6,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.UseOnContext;
 
 /**
- * Wither rose gold tools: right-clicking a block blasts a 3x3 (util/BlastMining).
+ * Wither rose golden pickaxe, shovel and axe: right-clicking a block blasts a 3x3 (util/BlastMining).
  * Sneak + right-click (or clicking a block the blast can't break) does the tool's normal
- * right-click instead, so axes still strip logs, shovels make paths and hoes till
+ * right-click instead, so axes still strip logs and shovels make paths
  * (since 26.3 those come from the item's block_transformer component, which Item#useOn runs).
  */
 public class BlastToolItem extends Item {

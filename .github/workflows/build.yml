@@ -73,6 +73,7 @@ jobs:
           for mth in "boolean isCurrentlyGlowing()" "int getTeamColor()"; do
             echo "$sig" | grep -q "$mth" || { echo "::error title=mixin target missing::Entity.$mth not found"; exit 1; }
           done
+          javap -p -cp "$jar" net.minecraft.client.player.AbstractClientPlayer | grep -q "float getFieldOfViewModifier(boolean, float)" || { echo "::error title=mixin target missing::AbstractClientPlayer.getFieldOfViewModifier not found"; exit 1; }
           echo "::notice title=mixin targets::Entity.isCurrentlyGlowing and Entity.getTeamColor found"
 
       - name: GameTests

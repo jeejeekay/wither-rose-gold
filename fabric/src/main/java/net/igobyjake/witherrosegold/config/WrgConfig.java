@@ -25,7 +25,7 @@ public final class WrgConfig {
     public static double zapDamage = DEFAULT_ZAP_DAMAGE;
     /** Full set: fraction (0-1) of explosion damage removed. */
     public static double blastProtection = DEFAULT_BLAST_PROTECTION;
-    /** Tools: right-click a block for the 3x3 blast. */
+    /** Pickaxe, shovel and axe: right-click a block for the 3x3 blast. */
     public static boolean blastMining = true;
     /** Tools: ticks (20 = 1 second) between blasts. */
     public static int blastMiningCooldown = DEFAULT_BLAST_MINING_COOLDOWN;

@@ -33,9 +33,9 @@ public class ModItems {
     public static final PiezoshardItem PIEZOSHARD = registerItem("piezoshard",
             properties -> new PiezoshardItem(properties.stacksTo(16)));
 
-    // ---- Tools ---- (netherite stats; right-click a block = 3x3 blast, sneak + right-click = the normal action)
-    public static final BlastToolItem WITHER_ROSE_GOLDEN_SWORD = registerItem("wither_rose_golden_sword",
-            properties -> new BlastToolItem(properties.sword(ModToolTiers.WITHER_ROSE_GOLD, 3.0F, -2.4F).fireResistant()));
+    // ---- Tools ---- (netherite stats; pickaxe, shovel and axe: right-click a block = 3x3 blast; hoe: 3x3 tilling and harvesting; sneak = the normal action)
+    public static final Item WITHER_ROSE_GOLDEN_SWORD = registerItem("wither_rose_golden_sword",
+            properties -> new Item(properties.sword(ModToolTiers.WITHER_ROSE_GOLD, 3.0F, -2.4F).fireResistant()));
     // Spear: the netherite spear's numbers (jab 5 damage / 1.15 s, charge x1.2 after 0.4 s, 8.75 s hold).
     // A plain Item, not a BlastToolItem: right-click is the spear's charge, so it has no 3x3 blast.
     public static final Item WITHER_ROSE_GOLDEN_SPEAR = registerItem("wither_rose_golden_spear",
@@ -46,8 +46,8 @@ public class ModItems {
             properties -> new BlastToolItem(properties.shovel(ModToolTiers.WITHER_ROSE_GOLD, 1.5F, -3.0F).fireResistant()));
     public static final BlastToolItem WITHER_ROSE_GOLDEN_AXE = registerItem("wither_rose_golden_axe",
             properties -> new BlastToolItem(properties.axe(ModToolTiers.WITHER_ROSE_GOLD, 5.0F, -3.0F).fireResistant()));
-    public static final BlastToolItem WITHER_ROSE_GOLDEN_HOE = registerItem("wither_rose_golden_hoe",
-            properties -> new BlastToolItem(properties.hoe(ModToolTiers.WITHER_ROSE_GOLD, -4.0F, 0.0F).fireResistant()));
+    public static final RoseHoeItem WITHER_ROSE_GOLDEN_HOE = registerItem("wither_rose_golden_hoe",
+            properties -> new RoseHoeItem(properties.hoe(ModToolTiers.WITHER_ROSE_GOLD, -4.0F, 0.0F).fireResistant()));
 
     // Armor tooltip naming the full-set bonus.
     private static final ItemLore SET_BONUS = new ItemLore(List.of(

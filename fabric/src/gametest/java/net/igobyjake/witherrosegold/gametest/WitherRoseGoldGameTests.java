@@ -26,6 +26,12 @@ public class WitherRoseGoldGameTests {
     public void blastMining(GameTestHelper helper) { WitherRoseGoldChecks.blastMining(helper); }
 
     @GameTest(structure = ARENA, maxTicks = 100)
+    public void hoe(GameTestHelper helper) { ToolChecks.hoe(helper); }
+
+    @GameTest(structure = ARENA, maxTicks = 100)
+    public void deepEchoBow(GameTestHelper helper) { ToolChecks.echoBow(helper); }
+
+    @GameTest(structure = ARENA, maxTicks = 100)
     public void blastProtection(GameTestHelper helper) { WitherRoseGoldChecks.blastProtection(helper); }
 
     @GameTest(structure = ARENA, maxTicks = 100)

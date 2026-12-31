@@ -9,6 +9,7 @@ import net.igobyjake.witherrosegold.effect.FullSetEffects;
 import net.igobyjake.witherrosegold.effect.ModEffects;
 import net.igobyjake.witherrosegold.entity.ModEntities;
 import net.igobyjake.witherrosegold.item.ModCreativeModeTabs;
+import net.igobyjake.witherrosegold.item.EchoBowItem;
 import net.igobyjake.witherrosegold.item.ModItems;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -17,6 +18,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import org.slf4j.Logger;
 
 // Wither Rose Gold Supplements (Wither, Deep and Creaking Rose Gold): a sister mod of Rose Gold Equipment (which must be installed too).
@@ -37,6 +39,7 @@ public class witherrosegold {
         NeoForge.EVENT_BUS.addListener(witherrosegold::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(witherrosegold::afterDamage);
         NeoForge.EVENT_BUS.addListener(witherrosegold::playerTick);
+        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> EchoBowItem.tick());   // Deep Rose Bow
     }
 
     // Deflect and blast protection: run before armor is applied, like the enchantment would.
