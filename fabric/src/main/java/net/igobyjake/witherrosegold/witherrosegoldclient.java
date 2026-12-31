@@ -6,6 +6,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.igobyjake.witherrosegold.client.PulloutShine;
+import net.igobyjake.witherrosegold.client.RoseSlashRenderer;
 import net.igobyjake.witherrosegold.entity.ModEntities;
 import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
@@ -16,6 +17,7 @@ public class witherrosegoldclient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         EntityRendererRegistry.register(ModEntities.PIEZOSHARD, ThrownItemRenderer::new);
+        EntityRendererRegistry.register(ModEntities.ROSE_SLASH, RoseSlashRenderer::new);
         // The tools' pull-out shine (see client/PulloutShine).
         RangeSelectItemModelProperties.ID_MAPPER.put(PulloutShine.ID, PulloutShine.MAP_CODEC);
         ClientTickEvents.END_CLIENT_TICK.register(PulloutShine::tick);
