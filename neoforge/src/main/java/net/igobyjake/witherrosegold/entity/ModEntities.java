@@ -15,6 +15,11 @@ public class ModEntities {
             "piezoshard", PiezoshardEntity::new, MobCategory.MISC,
             builder -> builder.noLootTable().sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10));
 
+    // The sword's petal slash. Client and server both fly it, so position updates would only make it stutter.
+    public static final DeferredHolder<EntityType<?>, EntityType<RoseSlashEntity>> ROSE_SLASH = ENTITY_TYPES.registerEntityType(
+            "rose_slash", RoseSlashEntity::new, MobCategory.MISC,
+            builder -> builder.noLootTable().noSave().noSummon().fireImmune().sized(0.6F, 0.4F).clientTrackingRange(4).updateInterval(40));
+
     public static void register(IEventBus eventBus) {
         ENTITY_TYPES.register(eventBus);
     }
