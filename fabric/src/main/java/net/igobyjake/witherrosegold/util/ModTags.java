@@ -12,6 +12,18 @@ public class ModTags {
     private static final String MOD_ID = "witherrosegold";
 
     public static class Items {
+        /** What repairs Deep Rose Gold gear in an anvil. */
+        public static final TagKey<Item> DEEP_ROSE_GOLD_REPAIRABLE = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("witherrosegold", "deep_rose_gold_repairable"));
+        /** Deep Rose Gold armor: all four pieces turn on the set bonus. */
+        public static final TagKey<Item> DEEP_ROSE_GOLD_ARMOR = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("witherrosegold", "deep_rose_gold_armor"));
+        /** Deep Rose Gold horse and nautilus armor. */
+        public static final TagKey<Item> DEEP_ROSE_GOLD_MOUNT_ARMOR = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("witherrosegold", "deep_rose_gold_mount_armor"));
+        /** What repairs Creaking Rose Gold gear in an anvil. */
+        public static final TagKey<Item> CREAKING_ROSE_GOLD_REPAIRABLE = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("witherrosegold", "creaking_rose_gold_repairable"));
+        /** Creaking Rose Gold armor: all four pieces turn on the set bonus. */
+        public static final TagKey<Item> CREAKING_ROSE_GOLD_ARMOR = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("witherrosegold", "creaking_rose_gold_armor"));
+        /** Creaking Rose Gold horse and nautilus armor. */
+        public static final TagKey<Item> CREAKING_ROSE_GOLD_MOUNT_ARMOR = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("witherrosegold", "creaking_rose_gold_mount_armor"));
         /** What repairs wither rose gold gear in an anvil (piezoshards). */
         public static final TagKey<Item> WITHER_ROSE_GOLD_REPAIRABLE = TagKey.create(Registries.ITEM, id("wither_rose_gold_repairable"));
         /** The four armor pieces; wearing all of them turns on the full-set effects. */

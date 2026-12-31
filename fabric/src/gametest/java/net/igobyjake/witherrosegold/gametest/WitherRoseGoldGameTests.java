@@ -42,4 +42,28 @@ public class WitherRoseGoldGameTests {
 
     @GameTest
     public void showcaseLoads(GameTestHelper helper) { WitherRoseGoldChecks.showcaseLoads(helper); }
+
+    @GameTest(structure = ARENA, maxTicks = 100)
+    public void deepSetBonus(GameTestHelper helper) { DeepChecks.setBonus(helper); }
+
+    @GameTest(structure = ARENA, maxTicks = 100)
+    public void deepSonicCounter(GameTestHelper helper) { DeepChecks.sonicCounter(helper); }
+
+    @GameTest(structure = ARENA, maxTicks = 100)
+    public void deepPotionBrews(GameTestHelper helper) { DeepChecks.potionBrews(helper); }
+
+    @GameTest
+    public void deepShowcaseLoads(GameTestHelper helper) { DeepChecks.showcaseLoads(helper); }
+
+    @GameTest(structure = ARENA, maxTicks = 100)
+    public void creakingSetBonus(GameTestHelper helper) { CreakingChecks.setBonus(helper); }
+
+    @GameTest(structure = ARENA, maxTicks = 100)
+    public void creakingDeflect(GameTestHelper helper) { CreakingChecks.deflect(helper); }
+
+    @GameTest(structure = ARENA, maxTicks = 100)
+    public void creakingPotionBrews(GameTestHelper helper) { CreakingChecks.potionBrews(helper); }
+
+    @GameTest
+    public void creakingShowcaseLoads(GameTestHelper helper) { CreakingChecks.showcaseLoads(helper); }
 }

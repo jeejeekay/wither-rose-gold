@@ -1,5 +1,7 @@
 package net.igobyjake.witherrosegold;
 
+import net.igobyjake.witherrosegold.client.Echolocation;
+import net.igobyjake.witherrosegold.client.SneakCreak;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
@@ -17,5 +19,7 @@ public class witherrosegoldclient implements ClientModInitializer {
         // The tools' pull-out shine (see client/PulloutShine).
         RangeSelectItemModelProperties.ID_MAPPER.put(PulloutShine.ID, PulloutShine.MAP_CODEC);
         ClientTickEvents.END_CLIENT_TICK.register(PulloutShine::tick);
+        ClientTickEvents.END_CLIENT_TICK.register(Echolocation::tick);   // Deepsight
+        ClientTickEvents.END_CLIENT_TICK.register(SneakCreak::tick);     // Creaky
     }
 }

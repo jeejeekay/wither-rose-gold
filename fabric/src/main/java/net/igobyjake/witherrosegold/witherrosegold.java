@@ -1,5 +1,14 @@
 package net.igobyjake.witherrosegold;
 
+import net.igobyjake.witherrosegold.effect.SonicCounter;
+import net.fabricmc.fabric.api.registry.FabricPotionBrewingBuilder;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.Potions;
+import net.igobyjake.witherrosegold.effect.SetBonus;
+import net.minecraft.world.level.storage.loot.entries.EmptyLootItem;
+import net.igobyjake.witherrosegold.effect.Deflect;
+import net.igobyjake.witherrosegold.item.DeepItems;
+import net.igobyjake.witherrosegold.item.CreakingItems;
 import net.igobyjake.witherrosegold.config.ConfigFile;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -19,12 +28,18 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-// Wither Rose Gold: a sister mod of Rose Gold Equipment (which must be installed too).
+// Wither Rose Gold Supplements (Wither, Deep and Creaking Rose Gold): a sister mod of Rose Gold Equipment (which must be installed too).
 public class witherrosegold implements ModInitializer {
     public static final String MOD_ID = "witherrosegold";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     private static final ResourceKey<LootTable> WITHER_LOOT =
             ResourceKey.create(Registries.LOOT_TABLE, Identifier.withDefaultNamespace("entities/wither"));
+    private static final ResourceKey<LootTable> CHESTS_ANCIENT_CITY =
+            ResourceKey.create(Registries.LOOT_TABLE, Identifier.withDefaultNamespace("chests/ancient_city"));
+    private static final ResourceKey<LootTable> ENTITIES_WARDEN =
+            ResourceKey.create(Registries.LOOT_TABLE, Identifier.withDefaultNamespace("entities/warden"));
+    private static final ResourceKey<LootTable> CHESTS_WOODLAND_MANSION =
+            ResourceKey.create(Registries.LOOT_TABLE, Identifier.withDefaultNamespace("chests/woodland_mansion"));
 
     @Override
     public void onInitialize() {
@@ -37,14 +52,40 @@ public class witherrosegold implements ModInitializer {
         // Zap thorns (shared code in effect/FullSetEffects). Blast protection is in mixin/LivingEntityMixin,
         // because Fabric API has no event that can change the amount of damage.
         ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damageTaken, blocked) -> {
-            if (!blocked) FullSetEffects.afterHurt(entity, source);
+            if (!blocked) {
+                FullSetEffects.afterHurt(entity, source);
+                SonicCounter.afterHurt(entity, source);   // Deepsight
+            }
         });
 
-        // "Wither Rosey" effect while the full set is worn (checked twice a second).
+        // Deflect: returning false cancels the hit before any damage (shared code in effect/Deflect).
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> !Deflect.tryDeflect(entity, source));
+
+        // The set-bonus effects while a full set is worn (checked twice a second).
         ServerTickEvents.END_SERVER_TICK.register(server -> {
-            if (server.getTickCount() % FullSetEffects.SET_BONUS_CHECK_TICKS == 0) {
-                server.getPlayerList().getPlayers().forEach(FullSetEffects::updateSetBonus);
+            if (server.getTickCount() % SetBonus.CHECK_TICKS == 0) {
+                server.getPlayerList().getPlayers().forEach(SetBonus::updateAll);
             }
+        });
+
+        // Sonic counter after a hit lands (shared code in effect/SonicCounter).
+        ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damageTaken, blocked) -> {
+            if (!blocked) SonicCounter.afterHurt(entity, source);
+        });
+
+        // Potion of Deep Vision (splash and lingering versions come from the usual gunpowder / dragon's breath).
+        FabricPotionBrewingBuilder.BUILD.register(builder -> {
+            builder.addMix(Potions.AWKWARD, Items.ECHO_SHARD, ModEffects.DEEP_VISION_POTION);
+            builder.addMix(ModEffects.DEEP_VISION_POTION, Items.REDSTONE, ModEffects.LONG_DEEP_VISION_POTION);
+        });
+
+        // Deflect: returning false cancels the hit before any damage (shared code in effect/Deflect).
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> !Deflect.tryDeflect(entity, source));
+
+        // Potion of Creaking (splash and lingering versions come from the usual gunpowder / dragon's breath).
+        FabricPotionBrewingBuilder.BUILD.register(builder -> {
+            builder.addMix(Potions.AWKWARD, Items.RESIN_BRICK, ModEffects.CREAKING_POTION);
+            builder.addMix(ModEffects.CREAKING_POTION, Items.REDSTONE, ModEffects.LONG_CREAKING_POTION);
         });
 
         // The wither also drops a smithing template. Adds a pool to its loot table as it loads instead of
@@ -53,6 +94,9 @@ public class witherrosegold implements ModInitializer {
             if (key.equals(WITHER_LOOT)) {
                 tableBuilder.withPool(LootPool.lootPool().add(LootItem.lootTableItem(ModItems.WITHER_ROSE_SMITHING_TEMPLATE)));
             }
+            if (key.equals(CHESTS_ANCIENT_CITY)) tableBuilder.withPool(LootPool.lootPool().add(LootItem.lootTableItem(DeepItems.DEEP_ROSE_SMITHING_TEMPLATE).setWeight(20)).add(EmptyLootItem.emptyItem().setWeight(80)));   // 20%
+            if (key.equals(ENTITIES_WARDEN)) tableBuilder.withPool(LootPool.lootPool().add(LootItem.lootTableItem(DeepItems.DEEP_ROSE_SMITHING_TEMPLATE).setWeight(100)));   // 100%
+            if (key.equals(CHESTS_WOODLAND_MANSION)) tableBuilder.withPool(LootPool.lootPool().add(LootItem.lootTableItem(CreakingItems.CREAKING_ROSE_SMITHING_TEMPLATE).setWeight(25)).add(EmptyLootItem.emptyItem().setWeight(75)));   // 25%
         });
     }
 }

@@ -75,13 +75,15 @@ public class ModItems {
             properties -> new Item(properties.nautilusArmor(ModArmorMaterials.WITHER_ROSE_GOLD_ARMOR_MATERIAL).fireResistant()
                     .component(DataComponents.LORE, SET_BONUS)));
 
-    private static <T extends Item> T registerItem(String name, Function<Item.Properties, T> function) {
+    static <T extends Item> T registerItem(String name, Function<Item.Properties, T> function) {
         Identifier id = Identifier.fromNamespaceAndPath(witherrosegold.MOD_ID, name);
         return Registry.register(BuiltInRegistries.ITEM, id,
                 function.apply(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))));
     }
 
     public static void registerModItems() {
+        DeepItems.init();
+        CreakingItems.init();
         witherrosegold.LOGGER.info("Registering items for " + witherrosegold.MOD_ID);
     }
 }
