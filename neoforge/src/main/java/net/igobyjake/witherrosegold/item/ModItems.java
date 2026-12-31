@@ -32,7 +32,7 @@ public class ModItems {
     public static final DeferredItem<PiezoshardItem> PIEZOSHARD = ITEMS.registerItem("piezoshard",
             properties -> new PiezoshardItem(properties.stacksTo(16)));
 
-    // ---- Tools ---- (netherite stats; pickaxe, shovel and axe: right-click a block = 3x3 blast; hoe: 3x3 tilling and harvesting; sneak = the normal action)
+    // ---- Tools ---- (netherite stats; pickaxe, shovel and axe: right-click a block = 3x3 blast; hoe: 3x3 tilling and harvesting; sneak = the normal action; sword: item/RoseSlash)
     public static final DeferredItem<Item> WITHER_ROSE_GOLDEN_SWORD = ITEMS.registerItem("wither_rose_golden_sword",
             properties -> new Item(properties.sword(ModToolTiers.WITHER_ROSE_GOLD, 3.0F, -2.4F).fireResistant()));
     // Spear: the netherite spear's numbers (jab 5 damage / 1.15 s, charge x1.2 after 0.4 s, 8.75 s hold).
