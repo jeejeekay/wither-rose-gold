@@ -33,6 +33,18 @@ public final class ConfigFile {
                 WrgConfig.piezoshardMaxDamage = clamp(json, "piezoshard_max_damage", WrgConfig.piezoshardMaxDamage, 0, 200);
                 WrgConfig.piezoshardBreaksBlocks = bool(json, "piezoshard_breaks_blocks", WrgConfig.piezoshardBreaksBlocks);
                 WrgConfig.piezoshardCooldown = (int) clamp(json, "piezoshard_cooldown", WrgConfig.piezoshardCooldown, 0, 1200);
+                WrgConfig.sonicCounterChance = clamp(json, "sonic_counter_chance", WrgConfig.sonicCounterChance, 0.0, 1.0);
+                WrgConfig.sonicCounterDamage = clamp(json, "sonic_counter_damage", WrgConfig.sonicCounterDamage, 0.0, 100.0);
+                WrgConfig.sonicCounterCooldown = (int) clamp(json, "sonic_counter_cooldown", WrgConfig.sonicCounterCooldown, 0, 1200);
+                WrgConfig.echolocation = bool(json, "echolocation", WrgConfig.echolocation);
+                WrgConfig.echolocationSneakOnly = bool(json, "echolocation_sneak_only", WrgConfig.echolocationSneakOnly);
+                WrgConfig.echolocationRange = clamp(json, "echolocation_range", WrgConfig.echolocationRange, 4.0, 64.0);
+                WrgConfig.echolocationFullGlow = clamp(json, "echolocation_full_glow", WrgConfig.echolocationFullGlow, 0.0, 64.0);
+                WrgConfig.heartbeatInterval = (int) clamp(json, "heartbeat_interval", WrgConfig.heartbeatInterval, 20, 1200);
+                WrgConfig.deepsightEffect = bool(json, "deepsight_effect", WrgConfig.deepsightEffect);
+                WrgConfig.deflectChance = clamp(json, "deflect_chance", WrgConfig.deflectChance, 0.0, 1.0);
+                WrgConfig.sneakDeflectMultiplier = clamp(json, "sneak_deflect_multiplier", WrgConfig.sneakDeflectMultiplier, 0.0, 10.0);
+                WrgConfig.creakyEffect = bool(json, "creaky_effect", WrgConfig.creakyEffect);
             }
         } catch (Exception e) {
             witherrosegold.LOGGER.warn("Couldn't read " + PATH + ", using defaults", e);
@@ -42,7 +54,7 @@ public final class ConfigFile {
 
     public static void save() {
         JsonObject json = new JsonObject();
-        json.addProperty("_comment", "Wither Rose Gold settings. Chances/protection are 0-1, cooldowns are in ticks (20 = 1 second).");
+        json.addProperty("_comment", "Wither Rose Gold Supplements settings. Chances/protection are 0-1, cooldowns are in ticks (20 = 1 second).");
         json.addProperty("zap_chance", WrgConfig.zapChance);
         json.addProperty("zap_damage", WrgConfig.zapDamage);
         json.addProperty("blast_protection", WrgConfig.blastProtection);
@@ -52,6 +64,18 @@ public final class ConfigFile {
         json.addProperty("piezoshard_max_damage", WrgConfig.piezoshardMaxDamage);
         json.addProperty("piezoshard_breaks_blocks", WrgConfig.piezoshardBreaksBlocks);
         json.addProperty("piezoshard_cooldown", WrgConfig.piezoshardCooldown);
+        json.addProperty("sonic_counter_chance", WrgConfig.sonicCounterChance);
+        json.addProperty("sonic_counter_damage", WrgConfig.sonicCounterDamage);
+        json.addProperty("sonic_counter_cooldown", WrgConfig.sonicCounterCooldown);
+        json.addProperty("echolocation", WrgConfig.echolocation);
+        json.addProperty("echolocation_sneak_only", WrgConfig.echolocationSneakOnly);
+        json.addProperty("echolocation_range", WrgConfig.echolocationRange);
+        json.addProperty("echolocation_full_glow", WrgConfig.echolocationFullGlow);
+        json.addProperty("heartbeat_interval", WrgConfig.heartbeatInterval);
+        json.addProperty("deepsight_effect", WrgConfig.deepsightEffect);
+        json.addProperty("deflect_chance", WrgConfig.deflectChance);
+        json.addProperty("sneak_deflect_multiplier", WrgConfig.sneakDeflectMultiplier);
+        json.addProperty("creaky_effect", WrgConfig.creakyEffect);
         try {
             Files.createDirectories(PATH.getParent());
             Files.writeString(PATH, GSON.toJson(json));
