@@ -1,5 +1,9 @@
 package net.igobyjake.witherrosegold;
 
+import net.igobyjake.witherrosegold.client.Echolocation;
+import net.igobyjake.witherrosegold.client.SneakCreak;
+import net.igobyjake.witherrosegold.item.DeepItems;
+import net.igobyjake.witherrosegold.item.CreakingItems;
 import net.igobyjake.witherrosegold.client.CrystalArmor;
 import net.igobyjake.witherrosegold.client.PulloutShine;
 import net.igobyjake.witherrosegold.entity.ModEntities;
@@ -50,7 +54,9 @@ public class witherrosegoldclient {
                 return CrystalArmor.tint(stack, IClientItemExtensions.super.getArmorLayerTintColor(stack, layer, layerIdx, fallbackColor));
             }
         }, ModItems.WITHER_ROSE_GOLDEN_HELMET.get(), ModItems.WITHER_ROSE_GOLDEN_CHESTPLATE.get(),
-           ModItems.WITHER_ROSE_GOLDEN_LEGGINGS.get(), ModItems.WITHER_ROSE_GOLDEN_BOOTS.get());
+           ModItems.WITHER_ROSE_GOLDEN_LEGGINGS.get(), ModItems.WITHER_ROSE_GOLDEN_BOOTS.get(),
+           DeepItems.DEEP_ROSE_GOLDEN_HELMET.get(), DeepItems.DEEP_ROSE_GOLDEN_CHESTPLATE.get(), DeepItems.DEEP_ROSE_GOLDEN_LEGGINGS.get(), DeepItems.DEEP_ROSE_GOLDEN_BOOTS.get(),
+           CreakingItems.CREAKING_ROSE_GOLDEN_HELMET.get(), CreakingItems.CREAKING_ROSE_GOLDEN_CHESTPLATE.get(), CreakingItems.CREAKING_ROSE_GOLDEN_LEGGINGS.get(), CreakingItems.CREAKING_ROSE_GOLDEN_BOOTS.get());
     }
 
     // The tools' pull-out shine (see client/PulloutShine): the item model property and the tick that notices switches.
@@ -62,5 +68,7 @@ public class witherrosegoldclient {
     @SubscribeEvent
     public static void clientTick(ClientTickEvent.Post event) {
         PulloutShine.tick(Minecraft.getInstance());
+        Echolocation.tick(Minecraft.getInstance());   // Deepsight
+        SneakCreak.tick(Minecraft.getInstance());     // Creaky
     }
 }

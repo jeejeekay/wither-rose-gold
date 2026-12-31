@@ -33,6 +33,34 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.WITHER_ROSE_GOLDEN_BOOTS);
                         output.accept(ModItems.WITHER_ROSE_GOLDEN_HORSE_ARMOR);
                         output.accept(ModItems.WITHER_ROSE_GOLDEN_NAUTILUS_ARMOR);
+                        output.accept(DeepItems.DEEP_ROSE_GOLD_INGOT);
+                        output.accept(DeepItems.DEEP_ROSE_SMITHING_TEMPLATE);
+                        output.accept(DeepItems.DEEP_ROSE_GOLDEN_SWORD);
+                        output.accept(DeepItems.DEEP_ROSE_GOLDEN_SPEAR);
+                        output.accept(DeepItems.DEEP_ROSE_GOLDEN_PICKAXE);
+                        output.accept(DeepItems.DEEP_ROSE_GOLDEN_SHOVEL);
+                        output.accept(DeepItems.DEEP_ROSE_GOLDEN_AXE);
+                        output.accept(DeepItems.DEEP_ROSE_GOLDEN_HOE);
+                        output.accept(DeepItems.DEEP_ROSE_GOLDEN_HELMET);
+                        output.accept(DeepItems.DEEP_ROSE_GOLDEN_CHESTPLATE);
+                        output.accept(DeepItems.DEEP_ROSE_GOLDEN_LEGGINGS);
+                        output.accept(DeepItems.DEEP_ROSE_GOLDEN_BOOTS);
+                        output.accept(DeepItems.DEEP_ROSE_GOLDEN_HORSE_ARMOR);
+                        output.accept(DeepItems.DEEP_ROSE_GOLDEN_NAUTILUS_ARMOR);
+                        output.accept(CreakingItems.CREAKING_ROSE_GOLD_INGOT);
+                        output.accept(CreakingItems.CREAKING_ROSE_SMITHING_TEMPLATE);
+                        output.accept(CreakingItems.CREAKING_ROSE_GOLDEN_SWORD);
+                        output.accept(CreakingItems.CREAKING_ROSE_GOLDEN_SPEAR);
+                        output.accept(CreakingItems.CREAKING_ROSE_GOLDEN_PICKAXE);
+                        output.accept(CreakingItems.CREAKING_ROSE_GOLDEN_SHOVEL);
+                        output.accept(CreakingItems.CREAKING_ROSE_GOLDEN_AXE);
+                        output.accept(CreakingItems.CREAKING_ROSE_GOLDEN_HOE);
+                        output.accept(CreakingItems.CREAKING_ROSE_GOLDEN_HELMET);
+                        output.accept(CreakingItems.CREAKING_ROSE_GOLDEN_CHESTPLATE);
+                        output.accept(CreakingItems.CREAKING_ROSE_GOLDEN_LEGGINGS);
+                        output.accept(CreakingItems.CREAKING_ROSE_GOLDEN_BOOTS);
+                        output.accept(CreakingItems.CREAKING_ROSE_GOLDEN_HORSE_ARMOR);
+                        output.accept(CreakingItems.CREAKING_ROSE_GOLDEN_NAUTILUS_ARMOR);
                     }).build());
 
     public static void register(IEventBus eventBus) {

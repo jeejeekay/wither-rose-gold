@@ -1,12 +1,12 @@
 package net.igobyjake.witherrosegold.client;
 
-import net.igobyjake.witherrosegold.witherrosegold;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.igobyjake.witherrosegold.util.ModTags;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Client only: the crystal look of the worn armor.
+ * Client only: the worn armor's moving shine. Deep and Creaking Rose Gold only have the glint sweep; the rest is
+ * Wither Rose Gold's crystal look.
  *  - Shine: the armor has two extra layers (equipment/wither_rose_gold.json) holding only sparkle pixels, made by
  *    tools/make_shine_frames.py. "glint": a band sweeps across the crystal facets over 2.4 s, once every 8 s.
  *    "twinkle": scattered pixels slowly brighten and fade (16 frames, 0.15 s each).
@@ -25,7 +25,7 @@ public final class CrystalArmor {
     private CrystalArmor() {}
 
     public static boolean ours(ItemStack stack) {
-        return !stack.isEmpty() && BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals(witherrosegold.MOD_ID);
+        return stack.is(ModTags.Items.WITHER_ROSE_GOLD_ARMOR);
     }
 
     /** The glint / twinkle layer's texture for the current frame; any other texture is returned unchanged. */
@@ -34,7 +34,7 @@ public final class CrystalArmor {
         long now = System.currentTimeMillis();
         int frame;
         String layer;
-        if (path.endsWith("wither_rose_gold_glint.png")) {
+        if (path.endsWith("_rose_gold_glint.png")) {
             long t = now % GLINT_CYCLE_MS;
             frame = t < GLINT_FRAMES * GLINT_FRAME_MS ? (int) (t / GLINT_FRAME_MS) : GLINT_FRAMES;
             layer = "_glint";

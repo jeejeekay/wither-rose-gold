@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "witherrosegold:deep_rose_gold_ingot",
+  "base": "rosegoldequipment:rose_golden_leggings",
+  "result": {
+    "id": "witherrosegold:deep_rose_golden_leggings"
+  },
+  "template": "witherrosegold:deep_rose_smithing_template"
+}

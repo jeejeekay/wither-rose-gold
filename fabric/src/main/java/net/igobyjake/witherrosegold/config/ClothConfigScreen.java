@@ -49,6 +49,34 @@ public final class ClothConfigScreen {
         shard.addEntry(e.startIntField(name("piezoshard_cooldown"), WrgConfig.piezoshardCooldown).setDefaultValue(WrgConfig.DEFAULT_PIEZOSHARD_COOLDOWN)
                 .setMin(0).setMax(1200).setTooltip(tip("piezoshard_cooldown")).setSaveConsumer(v -> WrgConfig.piezoshardCooldown = v).build());
 
+        ConfigCategory deep = builder.getOrCreateCategory(name("deep"));
+        deep.addEntry(e.startDoubleField(name("sonic_counter_chance"), WrgConfig.sonicCounterChance).setDefaultValue(0.25)
+                .setMin(0.0).setMax(1.0).setTooltip(tip("sonic_counter_chance")).setSaveConsumer(v -> WrgConfig.sonicCounterChance = v).build());
+        deep.addEntry(e.startDoubleField(name("sonic_counter_damage"), WrgConfig.sonicCounterDamage).setDefaultValue(6.0)
+                .setMin(0.0).setMax(100.0).setTooltip(tip("sonic_counter_damage")).setSaveConsumer(v -> WrgConfig.sonicCounterDamage = v).build());
+        deep.addEntry(e.startIntField(name("sonic_counter_cooldown"), WrgConfig.sonicCounterCooldown).setDefaultValue(60)
+                .setMin(0).setMax(1200).setTooltip(tip("sonic_counter_cooldown")).setSaveConsumer(v -> WrgConfig.sonicCounterCooldown = v).build());
+        deep.addEntry(e.startBooleanToggle(name("echolocation"), WrgConfig.echolocation).setDefaultValue(true)
+                .setTooltip(tip("echolocation")).setSaveConsumer(v -> WrgConfig.echolocation = v).build());
+        deep.addEntry(e.startBooleanToggle(name("echolocation_sneak_only"), WrgConfig.echolocationSneakOnly).setDefaultValue(false)
+                .setTooltip(tip("echolocation_sneak_only")).setSaveConsumer(v -> WrgConfig.echolocationSneakOnly = v).build());
+        deep.addEntry(e.startDoubleField(name("echolocation_range"), WrgConfig.echolocationRange).setDefaultValue(32.0)
+                .setMin(4.0).setMax(64.0).setTooltip(tip("echolocation_range")).setSaveConsumer(v -> WrgConfig.echolocationRange = v).build());
+        deep.addEntry(e.startDoubleField(name("echolocation_full_glow"), WrgConfig.echolocationFullGlow).setDefaultValue(8.0)
+                .setMin(0.0).setMax(64.0).setTooltip(tip("echolocation_full_glow")).setSaveConsumer(v -> WrgConfig.echolocationFullGlow = v).build());
+        deep.addEntry(e.startIntField(name("heartbeat_interval"), WrgConfig.heartbeatInterval).setDefaultValue(100)
+                .setMin(20).setMax(1200).setTooltip(tip("heartbeat_interval")).setSaveConsumer(v -> WrgConfig.heartbeatInterval = v).build());
+        deep.addEntry(e.startBooleanToggle(name("deepsight_effect"), WrgConfig.deepsightEffect).setDefaultValue(true)
+                .setTooltip(tip("deepsight_effect")).setSaveConsumer(v -> WrgConfig.deepsightEffect = v).build());
+
+        ConfigCategory creaky = builder.getOrCreateCategory(name("creaky"));
+        creaky.addEntry(e.startDoubleField(name("deflect_chance"), WrgConfig.deflectChance).setDefaultValue(0.25)
+                .setMin(0.0).setMax(1.0).setTooltip(tip("deflect_chance")).setSaveConsumer(v -> WrgConfig.deflectChance = v).build());
+        creaky.addEntry(e.startDoubleField(name("sneak_deflect_multiplier"), WrgConfig.sneakDeflectMultiplier).setDefaultValue(2.0)
+                .setMin(0.0).setMax(10.0).setTooltip(tip("sneak_deflect_multiplier")).setSaveConsumer(v -> WrgConfig.sneakDeflectMultiplier = v).build());
+        creaky.addEntry(e.startBooleanToggle(name("creaky_effect"), WrgConfig.creakyEffect).setDefaultValue(true)
+                .setTooltip(tip("creaky_effect")).setSaveConsumer(v -> WrgConfig.creakyEffect = v).build());
+
         return builder.build();
     }
 }

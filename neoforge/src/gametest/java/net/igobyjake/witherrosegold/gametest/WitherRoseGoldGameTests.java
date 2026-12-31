@@ -27,6 +27,14 @@ public final class WitherRoseGoldGameTests {
             helper.register(id("piezoshard"), WitherRoseGoldChecks::piezoshard);
             helper.register(id("wither_drop"), WitherRoseGoldChecks::witherDrop);
             helper.register(id("showcase_loads"), WitherRoseGoldChecks::showcaseLoads);
+            helper.register(id("deep_set_bonus"), DeepChecks::setBonus);
+            helper.register(id("deep_sonic_counter"), DeepChecks::sonicCounter);
+            helper.register(id("deep_potion_brews"), DeepChecks::potionBrews);
+            helper.register(id("deep_showcase_loads"), DeepChecks::showcaseLoads);
+            helper.register(id("creaking_set_bonus"), CreakingChecks::setBonus);
+            helper.register(id("creaking_deflect"), CreakingChecks::deflect);
+            helper.register(id("creaking_potion_brews"), CreakingChecks::potionBrews);
+            helper.register(id("creaking_showcase_loads"), CreakingChecks::showcaseLoads);
         });
     }
 
