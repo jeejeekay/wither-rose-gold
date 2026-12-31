@@ -1,5 +1,6 @@
 package net.igobyjake.witherrosegold.item;
 
+import net.igobyjake.witherrosegold.util.ModTags;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -29,6 +30,9 @@ public class DeepItems {
     // Spear: the rose golden spear's timings for now (placeholder until the final numbers are picked).
     public static final DeferredItem<Item> DEEP_ROSE_GOLDEN_SPEAR = ModItems.ITEMS.registerItem("deep_rose_golden_spear",
             properties -> new Item(properties.spear(ModToolTiers.DEEP_ROSE_GOLD, 1.0F, 1.0F, 0.55F, 2.75F, 10.5F, 6.75F, 5.1F, 11.0F, 4.6F)));
+    // Bow: its arrows go off in a small sonic boom (EchoBowItem). Twice a bow's durability; smithed from a normal bow.
+    public static final DeferredItem<EchoBowItem> DEEP_ROSE_GOLDEN_BOW = ModItems.ITEMS.registerItem("deep_rose_golden_bow",
+            properties -> new EchoBowItem(properties.durability(768).repairable(ModTags.Items.DEEP_ROSE_GOLD_REPAIRABLE).enchantable(45)));
     public static final DeferredItem<Item> DEEP_ROSE_GOLDEN_PICKAXE = ModItems.ITEMS.registerItem("deep_rose_golden_pickaxe",
             properties -> new Item(properties.pickaxe(ModToolTiers.DEEP_ROSE_GOLD, 1.0F, -2.8F)));
     public static final DeferredItem<ShovelItem> DEEP_ROSE_GOLDEN_SHOVEL = ModItems.ITEMS.registerItem("deep_rose_golden_shovel",
