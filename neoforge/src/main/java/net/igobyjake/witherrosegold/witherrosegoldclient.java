@@ -6,6 +6,7 @@ import net.igobyjake.witherrosegold.item.DeepItems;
 import net.igobyjake.witherrosegold.item.CreakingItems;
 import net.igobyjake.witherrosegold.client.CrystalArmor;
 import net.igobyjake.witherrosegold.client.PulloutShine;
+import net.igobyjake.witherrosegold.client.RoseSlashRenderer;
 import net.igobyjake.witherrosegold.entity.ModEntities;
 import net.igobyjake.witherrosegold.item.ModItems;
 import net.minecraft.client.Minecraft;
@@ -39,6 +40,7 @@ public class witherrosegoldclient {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.PIEZOSHARD.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(ModEntities.ROSE_SLASH.get(), RoseSlashRenderer::new);
     }
 
     @SubscribeEvent

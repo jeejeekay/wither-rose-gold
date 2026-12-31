@@ -3,7 +3,8 @@
   "package": "net.igobyjake.witherrosegold.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "LivingEntityMixin"
+    "LivingEntityMixin",
+    "ServerPlayerSwingMixin"
   ],
   "injectors": {
     "defaultRequire": 1

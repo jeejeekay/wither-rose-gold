@@ -29,6 +29,9 @@ public class WitherRoseGoldGameTests {
     public void hoe(GameTestHelper helper) { ToolChecks.hoe(helper); }
 
     @GameTest(structure = ARENA, maxTicks = 100)
+    public void roseSlash(GameTestHelper helper) { ToolChecks.roseSlash(helper); }
+
+    @GameTest(structure = ARENA, maxTicks = 100)
     public void deepEchoBow(GameTestHelper helper) { ToolChecks.echoBow(helper); }
 
     @GameTest(structure = ARENA, maxTicks = 100)
