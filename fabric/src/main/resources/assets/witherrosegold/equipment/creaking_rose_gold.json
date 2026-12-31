@@ -1,0 +1,30 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "witherrosegold:creaking_rose_gold"
+      },
+      {
+        "texture": "witherrosegold:creaking_rose_gold_glint"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "witherrosegold:creaking_rose_gold"
+      },
+      {
+        "texture": "witherrosegold:creaking_rose_gold_glint"
+      }
+    ],
+    "horse_body": [
+      {
+        "texture": "witherrosegold:creaking_rose_gold"
+      }
+    ],
+    "nautilus_body": [
+      {
+        "texture": "witherrosegold:creaking_rose_gold"
+      }
+    ]
+  }
+}

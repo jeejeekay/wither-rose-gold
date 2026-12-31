@@ -75,6 +75,8 @@ public class ModItems {
                     .component(DataComponents.LORE, SET_BONUS)));
 
     public static void register(IEventBus eventBus) {
+        DeepItems.init();
+        CreakingItems.init();
         ITEMS.register(eventBus);
     }
 }

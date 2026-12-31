@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "minecraft:resin_brick",
+    "C": "minecraft:pale_oak_log",
+    "T": "witherrosegold:creaking_rose_smithing_template"
+  },
+  "pattern": [
+    "ATA",
+    "ACA",
+    "AAA"
+  ],
+  "result": {
+    "count": 2,
+    "id": "witherrosegold:creaking_rose_smithing_template"
+  }
+}
