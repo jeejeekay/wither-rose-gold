@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "witherrosegold",
   "version": "${version}",
-  "name": "Wither Rose Gold",
-  "description": "Upgrades Rose Gold Equipment's tools and armor to wither rose gold. Requires Rose Gold Equipment.",
+  "name": "Wither Rose Gold Supplements",
+  "description": "Wither, deep and creaking rose gold: three upgrades for Rose Gold Equipment's tools and armor. Requires Rose Gold Equipment.",
   "authors": [
     "igobyjake"
   ],

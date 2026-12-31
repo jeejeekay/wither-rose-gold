@@ -1,5 +1,11 @@
 package net.igobyjake.witherrosegold;
 
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.Potions;
+import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
+import net.igobyjake.witherrosegold.effect.Deflect;
+import net.igobyjake.witherrosegold.effect.SonicCounter;
+import net.igobyjake.witherrosegold.effect.SetBonus;
 import net.igobyjake.witherrosegold.config.ModConfigs;
 import com.mojang.logging.LogUtils;
 import net.igobyjake.witherrosegold.effect.FullSetEffects;
@@ -16,7 +22,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.slf4j.Logger;
 
-// Wither Rose Gold: a sister mod of Rose Gold Equipment (which must be installed too).
+// Wither Rose Gold Supplements (Wither, Deep and Creaking Rose Gold): a sister mod of Rose Gold Equipment (which must be installed too).
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(witherrosegold.MOD_ID)
 public class witherrosegold {
@@ -34,17 +40,23 @@ public class witherrosegold {
         NeoForge.EVENT_BUS.addListener(witherrosegold::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(witherrosegold::afterDamage);
         NeoForge.EVENT_BUS.addListener(witherrosegold::playerTick);
+        NeoForge.EVENT_BUS.addListener(witherrosegold::brewing);
     }
 
-    // Blast protection: runs before armor is applied, like the enchantment would.
+    // Deflect and blast protection: run before armor is applied, like the enchantment would.
     private static void onIncomingDamage(LivingIncomingDamageEvent event) {
+        // Creaky: a deflected hit is cancelled completely.
+        if (Deflect.tryDeflect(event.getEntity(), event.getSource())) {
+            event.setCanceled(true);
+            return;
+        }
         event.setAmount(FullSetEffects.modifyIncomingDamage(event.getEntity(), event.getSource(), event.getAmount()));
     }
 
-    // "Wither Rosey" effect while the full set is worn (checked twice a second).
+    // The set-bonus effects while a full set is worn (checked twice a second).
     private static void playerTick(PlayerTickEvent.Post event) {
-        if (!event.getEntity().level().isClientSide() && event.getEntity().tickCount % FullSetEffects.SET_BONUS_CHECK_TICKS == 0) {
-            FullSetEffects.updateSetBonus(event.getEntity());
+        if (!event.getEntity().level().isClientSide() && event.getEntity().tickCount % SetBonus.CHECK_TICKS == 0) {
+            SetBonus.updateAll(event.getEntity());
         }
     }
 
@@ -52,6 +64,15 @@ public class witherrosegold {
     private static void afterDamage(LivingDamageEvent.Post event) {
         if (event.getOriginalDamage() > event.getBlockedDamage()) {
             FullSetEffects.afterHurt(event.getEntity(), event.getSource());
+            SonicCounter.afterHurt(event.getEntity(), event.getSource());   // Deepsight
         }
+    }
+
+    // Potions of Deep Vision and Creaking (splash and lingering versions come from the usual gunpowder / dragon's breath).
+    private static void brewing(RegisterBrewingRecipesEvent event) {
+        event.getBuilder().addMix(Potions.AWKWARD, Items.ECHO_SHARD, ModEffects.DEEP_VISION_POTION);
+        event.getBuilder().addMix(ModEffects.DEEP_VISION_POTION, Items.REDSTONE, ModEffects.LONG_DEEP_VISION_POTION);
+        event.getBuilder().addMix(Potions.AWKWARD, Items.RESIN_BRICK, ModEffects.CREAKING_POTION);
+        event.getBuilder().addMix(ModEffects.CREAKING_POTION, Items.REDSTONE, ModEffects.LONG_CREAKING_POTION);
     }
 }
