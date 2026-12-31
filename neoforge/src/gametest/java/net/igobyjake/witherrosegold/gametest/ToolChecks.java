@@ -1,10 +1,13 @@
 package net.igobyjake.witherrosegold.gametest;
 
+import net.igobyjake.witherrosegold.entity.RoseSlashEntity;
 import net.igobyjake.witherrosegold.item.EchoBowItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -91,6 +94,24 @@ public final class ToolChecks {
         h.succeedWhen(() -> {
             h.assertTrue(near.getHealth() < near.getMaxHealth() - 5, "the zombie by the wall should take the boom's damage, has " + near.getHealth());
             h.assertTrue(far.getHealth() == far.getMaxHealth(), "the far zombie shouldn't be hurt");
+        });
+    }
+
+    /** The petal slash takes 3 from the first zombie on its way (through its hit cooldown), stops there and goes away. */
+    public static void roseSlash(GameTestHelper h) {
+        LivingEntity near = zombie(h, new BlockPos(6, 1, 8)), behind = zombie(h, new BlockPos(6, 1, 11));
+        Entity slash = WitherRoseGoldChecks.entity("witherrosegold", "rose_slash").create(h.getLevel(), EntitySpawnReason.TRIGGERED);
+        slash.setPos(Vec3.atCenterOf(h.absolutePos(new BlockPos(6, 2, 2))));
+        Vec3 way = Vec3.atCenterOf(h.absolutePos(new BlockPos(6, 2, 3))).subtract(slash.position());
+        slash.setDeltaMovement(way.scale(RoseSlashEntity.SPEED));
+        near.hurtServer(h.getLevel(), h.getLevel().damageSources().generic(), 1.0F);
+        float before = near.getHealth();
+        h.getLevel().addFreshEntity(slash);
+        h.runAfterDelay(15, () -> {
+            h.assertTrue(near.getHealth() < before - 2.0F, "the near zombie should be hurt, went from " + before + " to " + near.getHealth());
+            h.assertTrue(behind.getHealth() == behind.getMaxHealth(), "the slash should stop at the first zombie");
+            h.assertTrue(slash.isRemoved(), "the slash should be gone");
+            h.succeed();
         });
     }
 
