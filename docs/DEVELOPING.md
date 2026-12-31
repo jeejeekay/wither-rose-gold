@@ -1,4 +1,7 @@
-# Developing Wither Rose Gold
+# Developing Wither Rose Gold Supplements
+
+Wither, Deep and Creaking Rose Gold in one mod (id `witherrosegold`). Deep and Creaking were separate mods
+(`deeprosegold`, `creakingrosegold`) until 2.0.0; their item names stayed the same, only the namespace changed.
 
 ## Layout
 
@@ -16,9 +19,13 @@ neoforge/ or fabric/
   src/main/java/net/igobyjake/witherrosegold/
     witherrosegold.java          mod entry point (+ NeoForge damage events / Fabric AFTER_DAMAGE)
     witherrosegoldclient.java    renders the thrown piezoshard
-    item/        ModItems, ModArmorMaterials, ModToolTiers, BlastToolItem, PiezoshardItem, creative tab
+    item/        ModItems (Wither), DeepItems, CreakingItems, ModArmorMaterials, ModToolTiers, BlastToolItem, PiezoshardItem, creative tab
     entity/      ModEntities, PiezoshardEntity (the grenade)
-    effect/      FullSetEffects   - blast protection + zap      (same file on both loaders)
+    effect/      SetBonus         - who wears which set, for all three; the label effects   (same file on both loaders)
+                 FullSetEffects   - Wither Rosey: blast protection + zap
+                 SonicCounter     - Deepsight: the sonic boom     Deflect - Creaky: hits that do nothing
+                 ModEffects       - effects and potions (Deep Vision, Creaking)
+    client/      CrystalArmor (armor shine), PulloutShine (tool shine), Echolocation (Deepsight), SneakCreak (Creaky)
     util/        BlastMining      - the 3x3 blast                (same file on both loaders)
                  ModTags
     (Fabric) witherrosegold.java also adds the template to the wither's drops with LootTableEvents.MODIFY

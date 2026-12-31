@@ -38,5 +38,33 @@ public final class WrgConfig {
     /** Full set: show the "Wither Rosey" effect while it's worn. */
     public static boolean setBonusEffect = true;
 
+    // ---- Deep Rose Gold ----
+    /** Chance (0-1) that something hitting you gets a sonic boom back. */
+    public static double sonicCounterChance = 0.25;
+    /** Damage of the sonic boom (ignores armor and shields, like the warden's). 2 = one heart. */
+    public static double sonicCounterDamage = 6.0;
+    /** Ticks between sonic booms (20 = 1 second). */
+    public static int sonicCounterCooldown = 60;
+    /** Wearing the full set lets you sense mobs through walls: a heartbeat sends out a ring, and noisy mobs glow. */
+    public static boolean echolocation = true;
+    /** Only sense mobs while sneaking. */
+    public static boolean echolocationSneakOnly = false;
+    /** How far (blocks) you sense mobs. */
+    public static double echolocationRange = 32.0;
+    /** Mobs this close (blocks) glow brightest; farther ones fade. */
+    public static double echolocationFullGlow = 8.0;
+    /** Ticks between heartbeats (20 = 1 second). */
+    public static int heartbeatInterval = 100;
+    /** Show the 'Deepsight' effect while the full set is worn. The bonus works either way. */
+    public static boolean deepsightEffect = true;
+
+    // ---- Creaking Rose Gold ----
+    /** Chance (0-1) that a hit from a mob or player does no damage at all. */
+    public static double deflectChance = 0.25;
+    /** The deflect chance is multiplied by this while sneaking (2 = 25% becomes 50%). */
+    public static double sneakDeflectMultiplier = 2.0;
+    /** Show the 'Creaky' effect while the full set is worn. The bonus works either way. */
+    public static boolean creakyEffect = true;
+
     private WrgConfig() {}
 }
