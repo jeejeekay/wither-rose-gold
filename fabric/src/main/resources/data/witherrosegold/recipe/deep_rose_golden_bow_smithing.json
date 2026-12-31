@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "witherrosegold:deep_rose_gold_ingot",
+  "base": "minecraft:bow",
+  "result": {
+    "id": "witherrosegold:deep_rose_golden_bow"
+  },
+  "template": "witherrosegold:deep_rose_smithing_template"
+}

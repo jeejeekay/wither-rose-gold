@@ -8,6 +8,7 @@ give @s witherrosegold:deep_rose_golden_shovel
 give @s witherrosegold:deep_rose_golden_axe
 give @s witherrosegold:deep_rose_golden_hoe
 give @s witherrosegold:deep_rose_golden_spear
+give @s witherrosegold:deep_rose_golden_bow
 give @s witherrosegold:deep_rose_golden_helmet
 give @s witherrosegold:deep_rose_golden_chestplate
 give @s witherrosegold:deep_rose_golden_leggings

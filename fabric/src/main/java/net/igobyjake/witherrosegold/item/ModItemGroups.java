@@ -34,6 +34,7 @@ public class ModItemGroups {
                         output.accept(DeepItems.DEEP_ROSE_SMITHING_TEMPLATE);
                         output.accept(DeepItems.DEEP_ROSE_GOLDEN_SWORD);
                         output.accept(DeepItems.DEEP_ROSE_GOLDEN_SPEAR);
+                        output.accept(DeepItems.DEEP_ROSE_GOLDEN_BOW);
                         output.accept(DeepItems.DEEP_ROSE_GOLDEN_PICKAXE);
                         output.accept(DeepItems.DEEP_ROSE_GOLDEN_SHOVEL);
                         output.accept(DeepItems.DEEP_ROSE_GOLDEN_AXE);
