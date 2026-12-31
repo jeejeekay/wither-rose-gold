@@ -1,15 +1,20 @@
-# Wither Rose Gold
+# Wither Rose Gold Supplements
 
-A sister mod to [Rose Gold Equipment](https://github.com/jeejeekay/rose-gold-equipment), which must be installed too.
-Upgrade rose gold tools and armor to wither rose gold in a smithing table, the way netherite upgrades diamond.
+Three upgrades for [Rose Gold Equipment](https://github.com/jeejeekay/rose-gold-equipment), which must be installed too.
+Each one works like netherite: a smithing template and an ingot turn your rose gold tools and armor into the new set.
 
-- **Smithing template:** every wither drops one.
-- **Piezoshard:** a throwable grenade that explodes on impact. Also repairs wither rose gold gear.
-- **Tools:** netherite strength, fireproof. Right-click a block to blast out a 3x3 area (sneak + right-click for the tool's normal action).
-- **Armor, full set: Wither Rosey:** explosions do half damage, and melee attackers sometimes get zapped.
-- **Horse and nautilus armor:** on a mount, that one piece gives the mount and its rider the set bonus.
+| | Wither Rose Gold | Deep Rose Gold | Creaking Rose Gold |
+|---|---|---|---|
+| **Template** | every wither drops one | ancient cities and wardens | woodland mansions |
+| **Strength** | netherite, fireproof | diamond, rose gold speed | diamond, rose gold speed |
+| **Full set** | **Wither Rosey:** half damage from explosions, melee attackers sometimes get zapped | **Deepsight:** sneak to sense mobs through walls, attackers sometimes get a sonic boom | **Creaky:** some hits do nothing, twice as often while sneaking |
+| **Extras** | tools blast out a 3x3 (right-click; sneak for the normal action), and the throwable piezoshard | Potion of Deep Vision | Potion of Creaking |
 
-Recipes are in JEI / EMI. Settings: Mods -> Wither Rose Gold -> Config (Fabric needs Mod Menu + Cloth Config).
+Horse and nautilus armor in all three: on a mount, that one piece gives the mount and its rider the set bonus.
+
+Recipes are in JEI / EMI. Settings: Mods -> Wither Rose Gold Supplements -> Config (Fabric needs Mod Menu + Cloth Config).
+
+This replaces the separate Deep Rose Gold Equipment and Creaking Rose Gold Equipment mods.
 
 Minecraft 1.21.11, 26.1, 26.2 and 26.3, on NeoForge and Fabric.
 Working on the code: [docs/DEVELOPING.md](docs/DEVELOPING.md).

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:resin_brick",
+    "minecraft:resin_brick",
+    "minecraft:resin_brick",
+    "minecraft:resin_brick",
+    "rosegoldequipment:rose_gold_ingot",
+    "rosegoldequipment:rose_gold_ingot",
+    "rosegoldequipment:rose_gold_ingot",
+    "rosegoldequipment:rose_gold_ingot"
+  ],
+  "result": {
+    "count": 1,
+    "id": "witherrosegold:creaking_rose_gold_ingot"
+  }
+}
