@@ -18,6 +18,7 @@ import net.igobyjake.witherrosegold.effect.FullSetEffects;
 import net.igobyjake.witherrosegold.effect.ModEffects;
 import net.igobyjake.witherrosegold.entity.ModEntities;
 import net.igobyjake.witherrosegold.item.ModItemGroups;
+import net.igobyjake.witherrosegold.item.EchoBowItem;
 import net.igobyjake.witherrosegold.item.ModItems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -60,6 +61,8 @@ public class witherrosegold implements ModInitializer {
 
         // Deflect: returning false cancels the hit before any damage (shared code in effect/Deflect).
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> !Deflect.tryDeflect(entity, source));
+
+        ServerTickEvents.END_SERVER_TICK.register(server -> EchoBowItem.tick());   // Deep Rose Bow
 
         // The set-bonus effects while a full set is worn (checked twice a second).
         ServerTickEvents.END_SERVER_TICK.register(server -> {

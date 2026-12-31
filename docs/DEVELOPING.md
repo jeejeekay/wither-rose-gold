@@ -19,7 +19,7 @@ neoforge/ or fabric/
   src/main/java/net/igobyjake/witherrosegold/
     witherrosegold.java          mod entry point (+ NeoForge damage events / Fabric AFTER_DAMAGE)
     witherrosegoldclient.java    renders the thrown piezoshard
-    item/        ModItems (Wither), DeepItems, CreakingItems, ModArmorMaterials, ModToolTiers, BlastToolItem, PiezoshardItem, creative tab
+    item/        ModItems (Wither), DeepItems, CreakingItems, ModArmorMaterials, ModToolTiers, BlastToolItem, RoseHoeItem, EchoBowItem (Deep Rose Bow), PiezoshardItem, creative tab
     entity/      ModEntities, PiezoshardEntity (the grenade)
     effect/      SetBonus         - who wears which set, for all three; the label effects   (same file on both loaders)
                  FullSetEffects   - Wither Rosey: blast protection + zap
@@ -27,9 +27,10 @@ neoforge/ or fabric/
                  ModEffects       - effects and potions (Deep Vision, Creaking)
     client/      CrystalArmor (armor shine), PulloutShine (tool shine), Echolocation (Deepsight), SneakCreak (Creaky)
     util/        BlastMining      - the 3x3 blast                (same file on both loaders)
+                 RoseHoeing       - the hoe's 3x3 tilling and harvesting
                  ModTags
     (Fabric) witherrosegold.java also adds the template to the wither's drops with LootTableEvents.MODIFY
-    mixin/       (Fabric only) LivingEntityMixin - hooks blast protection; Fabric API has no "change damage" event
+    mixin/       BowZoomMixin (drawing the Deep Rose Bow zooms in), EntityGlowMixin; (Fabric only) LivingEntityMixin - hooks blast protection; Fabric API has no "change damage" event
   src/main/resources/            recipes, tags, models, lang... plain JSON, same on both loaders
                                  (NeoForge also has data/witherrosegold/loot_modifiers/wither_template.json:
                                  "when the wither's loot is rolled, also roll entities/wither_bonus")

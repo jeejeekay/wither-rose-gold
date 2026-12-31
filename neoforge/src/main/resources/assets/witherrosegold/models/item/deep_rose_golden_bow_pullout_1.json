@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/bow",
+  "textures": {
+    "layer0": "witherrosegold:item/deep_rose_golden_bow_pullout_1"
+  }
+}
