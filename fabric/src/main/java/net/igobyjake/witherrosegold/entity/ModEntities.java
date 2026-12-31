@@ -18,6 +18,14 @@ public class ModEntities {
             EntityType.Builder.<PiezoshardEntity>of(PiezoshardEntity::new, MobCategory.MISC)
                     .noLootTable().sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build(PIEZOSHARD_KEY));
 
+    private static final ResourceKey<EntityType<?>> ROSE_SLASH_KEY =
+            ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(witherrosegold.MOD_ID, "rose_slash"));
+
+    // The sword's petal slash. Client and server both fly it, so position updates would only make it stutter.
+    public static final EntityType<RoseSlashEntity> ROSE_SLASH = Registry.register(BuiltInRegistries.ENTITY_TYPE, ROSE_SLASH_KEY,
+            EntityType.Builder.<RoseSlashEntity>of(RoseSlashEntity::new, MobCategory.MISC)
+                    .noLootTable().noSave().noSummon().fireImmune().sized(0.6F, 0.4F).clientTrackingRange(4).updateInterval(40).build(ROSE_SLASH_KEY));
+
     public static void registerModEntities() {
         witherrosegold.LOGGER.info("Registering entities for " + witherrosegold.MOD_ID);
     }
