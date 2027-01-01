@@ -23,16 +23,16 @@ public class DeepItems {
             properties -> new Item(properties.rarity(Rarity.RARE)));
 
     // ---- Tools ---- (diamond mining level, durability and damage; rose gold speed and enchantability)
-    public static final Item DEEP_ROSE_GOLDEN_SWORD = ModItems.registerItem("deep_rose_golden_sword",
-            properties -> new Item(properties.sword(ModToolTiers.DEEP_ROSE_GOLD, 3.0F, -2.4F)));
+    public static final EchoSwordItem DEEP_ROSE_GOLDEN_SWORD = ModItems.registerItem("deep_rose_golden_sword",
+            properties -> new EchoSwordItem(properties.sword(ModToolTiers.DEEP_ROSE_GOLD, 3.0F, -2.4F)));
     // Spear: the rose golden spear's timings for now (placeholder until the final numbers are picked).
     public static final Item DEEP_ROSE_GOLDEN_SPEAR = ModItems.registerItem("deep_rose_golden_spear",
             properties -> new Item(properties.spear(ModToolTiers.DEEP_ROSE_GOLD, 1.0F, 1.0F, 0.55F, 2.75F, 7.75F, 6.75F, 5.1F, 11.0F, 4.6F)));
     // Bow: its arrows go off in a small sonic boom (EchoBowItem). Twice a bow's durability; smithed from a normal bow.
     public static final EchoBowItem DEEP_ROSE_GOLDEN_BOW = ModItems.registerItem("deep_rose_golden_bow",
             properties -> new EchoBowItem(properties.durability(768).repairable(ModTags.Items.DEEP_ROSE_GOLD_REPAIRABLE).enchantable(45)));
-    public static final Item DEEP_ROSE_GOLDEN_PICKAXE = ModItems.registerItem("deep_rose_golden_pickaxe",
-            properties -> new Item(properties.pickaxe(ModToolTiers.DEEP_ROSE_GOLD, 1.0F, -2.8F)));
+    public static final EchoPickaxeItem DEEP_ROSE_GOLDEN_PICKAXE = ModItems.registerItem("deep_rose_golden_pickaxe",
+            properties -> new EchoPickaxeItem(properties.pickaxe(ModToolTiers.DEEP_ROSE_GOLD, 1.0F, -2.8F)));
     public static final ShovelItem DEEP_ROSE_GOLDEN_SHOVEL = ModItems.registerItem("deep_rose_golden_shovel",
             properties -> new ShovelItem(ModToolTiers.DEEP_ROSE_GOLD, 1.5F, -3.0F, properties));
     public static final AxeItem DEEP_ROSE_GOLDEN_AXE = ModItems.registerItem("deep_rose_golden_axe",

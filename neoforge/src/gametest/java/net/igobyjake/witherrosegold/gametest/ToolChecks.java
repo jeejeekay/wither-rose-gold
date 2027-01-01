@@ -1,5 +1,6 @@
 package net.igobyjake.witherrosegold.gametest;
 
+import net.igobyjake.witherrosegold.effect.EchoCharge;
 import net.igobyjake.witherrosegold.entity.RoseSlashEntity;
 import net.igobyjake.witherrosegold.item.EchoBowItem;
 import net.minecraft.core.BlockPos;
@@ -113,6 +114,35 @@ public final class ToolChecks {
             h.assertTrue(slash.isRemoved(), "the slash should be gone");
             h.succeed();
         });
+    }
+
+    /** The Deep Rose Sword fills with the damage it does (a killing hit counts too), can be let out at any charge and is empty again. */
+    public static void echoSword(GameTestHelper h) {
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack sword = new ItemStack(WitherRoseGoldChecks.item("deep_rose_golden_sword"));
+        player.setItemInHand(InteractionHand.MAIN_HAND, sword);
+        Vec3 at = Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(6, 1, 2)));
+        player.snapTo(at.x, at.y, at.z, 0.0F, 0.0F);
+        LivingEntity first = zombie(h, new BlockPos(3, 1, 9)), second = zombie(h, new BlockPos(9, 1, 9));
+        first.setHealth(4.0F);
+        first.hurtServer(h.getLevel(), h.getLevel().damageSources().playerAttack(player), 9.0F);
+        float charge = EchoCharge.get(sword);
+        h.assertTrue(charge > 0.0F && charge < EchoCharge.FULL, "a killing hit should charge the sword");
+        sword.use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+        h.assertTrue(EchoCharge.get(sword) == 0.0F, "any charge can be let out");
+        second.hurtServer(h.getLevel(), h.getLevel().damageSources().playerAttack(player), 30.0F);
+        h.assertTrue(EchoCharge.get(sword) == EchoCharge.FULL, "should be full now, has " + EchoCharge.get(sword));
+        LivingEntity target = zombie(h, new BlockPos(6, 1, 9));
+        player.setYRot(yawTo(player, target));
+        sword.use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+        h.assertTrue(EchoCharge.get(sword) == 0.0F, "should be empty after the blast");
+        h.assertTrue(target.getHealth() <= target.getMaxHealth() - 9.9F, "the blast should take 10, left " + target.getHealth());
+        h.succeed();
+    }
+
+    private static float yawTo(Player player, LivingEntity target) {
+        Vec3 way = target.position().subtract(player.position());
+        return (float) Math.toDegrees(Math.atan2(-way.x, way.z));
     }
 
     private static LivingEntity zombie(GameTestHelper h, BlockPos pos) {

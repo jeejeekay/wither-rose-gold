@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "witherrosegold:item/deep_rose_golden_sword",
+    "layer1": "witherrosegold:item/deep_rose_golden_sword_echo_1"
+  }
+}

@@ -1,68 +1,109 @@
 {
   "model": {
     "type": "minecraft:range_dispatch",
-    "property": "witherrosegold:pullout",
+    "property": "witherrosegold:echo_charge",
     "entries": [
       {
-        "threshold": 0,
+        "threshold": 0.01,
         "model": {
           "type": "minecraft:model",
-          "model": "witherrosegold:item/deep_rose_golden_sword_pullout_0"
+          "model": "witherrosegold:item/deep_rose_golden_sword_echo_1"
         }
       },
       {
-        "threshold": 1,
+        "threshold": 0.25,
         "model": {
           "type": "minecraft:model",
-          "model": "witherrosegold:item/deep_rose_golden_sword_pullout_1"
+          "model": "witherrosegold:item/deep_rose_golden_sword_echo_2"
         }
       },
       {
-        "threshold": 2,
+        "threshold": 0.5,
         "model": {
           "type": "minecraft:model",
-          "model": "witherrosegold:item/deep_rose_golden_sword_pullout_2"
+          "model": "witherrosegold:item/deep_rose_golden_sword_echo_3"
         }
       },
       {
-        "threshold": 3,
+        "threshold": 0.75,
         "model": {
           "type": "minecraft:model",
-          "model": "witherrosegold:item/deep_rose_golden_sword_pullout_3"
+          "model": "witherrosegold:item/deep_rose_golden_sword_echo_4"
         }
       },
       {
-        "threshold": 4,
+        "threshold": 1.0,
         "model": {
           "type": "minecraft:model",
-          "model": "witherrosegold:item/deep_rose_golden_sword_pullout_4"
-        }
-      },
-      {
-        "threshold": 5,
-        "model": {
-          "type": "minecraft:model",
-          "model": "witherrosegold:item/deep_rose_golden_sword_pullout_5"
-        }
-      },
-      {
-        "threshold": 6,
-        "model": {
-          "type": "minecraft:model",
-          "model": "witherrosegold:item/deep_rose_golden_sword_pullout_6"
-        }
-      },
-      {
-        "threshold": 7,
-        "model": {
-          "type": "minecraft:model",
-          "model": "witherrosegold:item/deep_rose_golden_sword_pullout_7"
+          "model": "witherrosegold:item/deep_rose_golden_sword_echo_5"
         }
       }
     ],
     "fallback": {
-      "type": "minecraft:model",
-      "model": "witherrosegold:item/deep_rose_golden_sword"
+      "type": "minecraft:range_dispatch",
+      "property": "witherrosegold:pullout",
+      "entries": [
+        {
+          "threshold": 0,
+          "model": {
+            "type": "minecraft:model",
+            "model": "witherrosegold:item/deep_rose_golden_sword_pullout_0"
+          }
+        },
+        {
+          "threshold": 1,
+          "model": {
+            "type": "minecraft:model",
+            "model": "witherrosegold:item/deep_rose_golden_sword_pullout_1"
+          }
+        },
+        {
+          "threshold": 2,
+          "model": {
+            "type": "minecraft:model",
+            "model": "witherrosegold:item/deep_rose_golden_sword_pullout_2"
+          }
+        },
+        {
+          "threshold": 3,
+          "model": {
+            "type": "minecraft:model",
+            "model": "witherrosegold:item/deep_rose_golden_sword_pullout_3"
+          }
+        },
+        {
+          "threshold": 4,
+          "model": {
+            "type": "minecraft:model",
+            "model": "witherrosegold:item/deep_rose_golden_sword_pullout_4"
+          }
+        },
+        {
+          "threshold": 5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "witherrosegold:item/deep_rose_golden_sword_pullout_5"
+          }
+        },
+        {
+          "threshold": 6,
+          "model": {
+            "type": "minecraft:model",
+            "model": "witherrosegold:item/deep_rose_golden_sword_pullout_6"
+          }
+        },
+        {
+          "threshold": 7,
+          "model": {
+            "type": "minecraft:model",
+            "model": "witherrosegold:item/deep_rose_golden_sword_pullout_7"
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "witherrosegold:item/deep_rose_golden_sword"
+      }
     }
   }
 }
