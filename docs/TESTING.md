@@ -19,7 +19,7 @@ should say *All N required tests passed*.
 | blast_mining | pickaxe on a 3x3 stone wall: 8 blocks gone, obsidian corner stays, block behind untouched, 8 cobblestone, 8 durability, cooldown. Sneak + axe on a log strips it |
 | hoe | tills a 3x3 (not under a block); harvests and replants only ripe wheat, keeps every drop; durability; sneak = one block; the sword has no right-click |
 | rose_slash | takes 3 from the first zombie in its way, stops there, goes away |
-| deep_echo_sword | fills with the damage it does (killing hits too), can be let out early; full it takes 10; empty afterwards |
+| deep_echo_sword | fills with the damage it does (killing hits too), can be let out early; full it takes 10, half a second later, and only from who is still in the line; empty afterwards |
 | deep_echo_bow | an echo arrow in a wall hurts the zombie next to it, not the one far away; a raised shield stops the arrow but not the echo |
 | trims | the three ingots trim iron, leather and their own armor in the smithing table |
 | blast_protection | the same explosion hurts a zombie in WRG about half as much as one in netherite |

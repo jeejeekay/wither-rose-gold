@@ -68,7 +68,10 @@ public class witherrosegold implements ModInitializer {
         // Deflect: returning false cancels the hit before any damage (shared code in effect/Deflect).
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> !Deflect.tryDeflect(entity, source));
 
-        ServerTickEvents.END_SERVER_TICK.register(server -> EchoBowItem.tick());   // Deep Rose Bow
+        ServerTickEvents.END_SERVER_TICK.register(server -> {   // Deep Rose Bow and Sword
+            EchoBowItem.tick();
+            EchoCharge.tick();
+        });
 
         // The set-bonus effects while a full set is worn (checked twice a second).
         ServerTickEvents.END_SERVER_TICK.register(server -> {

@@ -156,12 +156,18 @@ public final class ToolChecks {
         h.assertTrue(EchoCharge.get(sword) == 0.0F, "any charge can be let out");
         second.hurtServer(h.getLevel(), h.getLevel().damageSources().playerAttack(player), 30.0F);
         h.assertTrue(EchoCharge.get(sword) == EchoCharge.FULL, "should be full now, has " + EchoCharge.get(sword));
-        LivingEntity target = zombie(h, new BlockPos(6, 1, 9));
+        LivingEntity target = zombie(h, new BlockPos(6, 1, 9)), leaves = zombie(h, new BlockPos(6, 1, 6));
         player.setYRot(yawTo(player, target));
         sword.use(h.getLevel(), player, InteractionHand.MAIN_HAND);
         h.assertTrue(EchoCharge.get(sword) == 0.0F, "should be empty after the blast");
-        h.assertTrue(target.getHealth() <= target.getMaxHealth() - 9.9F, "the blast should take 10, left " + target.getHealth());
-        h.succeed();
+        h.assertTrue(target.getHealth() == target.getMaxHealth(), "the blast shouldn't hurt at once");
+        Vec3 aside = Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(1, 1, 5)));
+        h.runAfterDelay(4, () -> leaves.snapTo(aside.x, aside.y, aside.z, 0.0F, 0.0F));
+        h.runAfterDelay(EchoCharge.OPENS + 3, () -> {
+            h.assertTrue(target.getHealth() <= target.getMaxHealth() - 9.9F, "the blast should take 10, left " + target.getHealth());
+            h.assertTrue(leaves.getHealth() == leaves.getMaxHealth(), "who has left the line in time shouldn't be hurt");
+            h.succeed();
+        });
     }
 
     private static float yawTo(Player player, LivingEntity target) {

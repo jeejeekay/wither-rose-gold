@@ -38,8 +38,8 @@ public class EchoBowItem extends BowItem {
     public static final float HARM = 8.0F;
     /** So many ticks the rings take until they are open. It hurts then, a second time, and is heard then. */
     public static final int OPENS = 12;
-    /** Blocks between two rings along the way. */
-    public static final double APART = 7.2;
+    /** Blocks between two rings along the way. Quicreate has 7.2; Jake wanted two thirds as many here. */
+    public static final double APART = 10.8;
 
     /** An arrow under way: where it was drawn last. */
     private static final class Flight {
