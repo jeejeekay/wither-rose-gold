@@ -1,6 +1,6 @@
 package net.igobyjake.witherrosegold.item;
 
-import net.minecraft.core.particles.ParticleTypes;
+import net.igobyjake.witherrosegold.entity.EchoRingsEntity;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -125,7 +125,7 @@ public class EchoBowItem extends BowItem {
             double length = way.length();
             for (double d = RING_EVERY; d <= length; d += RING_EVERY) {
                 f.ring = f.ring.add(way.scale(RING_EVERY / length));
-                ring(level, f.ring);
+                EchoRingsEntity.send(level, f.ring, way, 0.0F, 1.4F);
             }
         }
         return false;
@@ -151,20 +151,13 @@ public class EchoBowItem extends BowItem {
         }
         float damage = DAMAGE * (float) Math.min(1.0, f.speed / FULL_SPEED);
         BOOMS.add(new Boom(level, at, owner, struck, damage));
-        ring(level, at);
-        for (int i = 0; i < 6; i++) {
-            double a = i * Math.PI / 3;
-            ring(level, at.add(Math.cos(a) * 1.7, i % 2 == 0 ? 0.7 : -0.2, Math.sin(a) * 1.7));
-        }
-    }
-
-    private static void ring(ServerLevel level, Vec3 at) {
-        level.sendParticles(ParticleTypes.SONIC_BOOM, at.x, at.y, at.z, 1, 0.0, 0.0, 0.0, 0.0);
+        EchoRingsEntity.send(level, at, f.step.lengthSqr() > 1.0E-6 ? f.step : new Vec3(0.0, 1.0, 0.0), 0.0F, 2.2F);
     }
 
     private static void goOff(Boom boom) {
         ServerLevel level = boom.level;
         level.playSound(null, boom.at.x, boom.at.y, boom.at.z, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 1.0F, 1.35F);
+        EchoRingsEntity.send(level, boom.at, new Vec3(0.0, 1.0, 0.0), 0.0F, (float) REACH * 2.0F);   // as far as it reaches
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(boom.at, 20, 20, 20), e -> e.isAlive() && !spared(boom.owner, e))) {
             if (e != boom.struck && e.getBoundingBox().distanceToSqr(boom.at) > REACH * REACH) continue;
             int cooldown = e.damageCooldownTime;
@@ -176,7 +169,8 @@ public class EchoBowItem extends BowItem {
         }
     }
 
-    private static boolean spared(Entity owner, LivingEntity e) {
+    /** The shooter, their pets and their team (the Deep Rose Sword asks this too). */
+    public static boolean spared(Entity owner, LivingEntity e) {
         if (e == owner || e instanceof ArmorStand) return true;
         if (!(owner instanceof Player)) return false;
         return e.isAlliedTo(owner) || (e instanceof OwnableEntity pet && pet.getOwner() == owner);

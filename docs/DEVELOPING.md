@@ -19,7 +19,7 @@ neoforge/ or fabric/
   src/main/java/net/igobyjake/witherrosegold/
     witherrosegold.java          mod entry point (+ NeoForge damage events / Fabric AFTER_DAMAGE)
     witherrosegoldclient.java    renders the thrown piezoshard
-    item/        ModItems (Wither), DeepItems, CreakingItems, ModArmorMaterials, ModToolTiers, BlastToolItem, RoseHoeItem, RoseSlash (when the sword fires), EchoBowItem (Deep Rose Bow), PiezoshardItem, creative tab
+    item/        ModItems (Wither), DeepItems, CreakingItems, ModArmorMaterials, ModToolTiers, BlastToolItem, RoseHoeItem, RoseSlash (when the sword fires), EchoBowItem (Deep Rose Bow), EchoSwordItem (+ effect/EchoCharge, client/EchoChargeProperty: the sheen), EchoPickaxeItem (+ client/EchoPing, EchoPingRenderer, OreColors: the ore ping), ModComponents, PiezoshardItem, creative tab
     entity/      ModEntities, PiezoshardEntity (the grenade), RoseSlashEntity (the sword's petal slash; drawn by client/RoseSlashRenderer)
     effect/      SetBonus         - who wears which set, for all three; the label effects   (same file on both loaders)
                  FullSetEffects   - Wither Rosey: blast protection + zap
