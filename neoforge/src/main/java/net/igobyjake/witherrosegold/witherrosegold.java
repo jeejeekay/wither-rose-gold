@@ -45,7 +45,10 @@ public class witherrosegold {
         NeoForge.EVENT_BUS.addListener(witherrosegold::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(witherrosegold::afterDamage);
         NeoForge.EVENT_BUS.addListener(witherrosegold::playerTick);
-        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> EchoBowItem.tick());   // Deep Rose Bow
+        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> {   // Deep Rose Bow and Sword
+            EchoBowItem.tick();
+            EchoCharge.tick();
+        });
         NeoForge.EVENT_BUS.addListener(witherrosegold::brewing);
     }
 
