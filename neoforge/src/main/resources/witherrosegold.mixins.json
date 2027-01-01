@@ -3,6 +3,7 @@
   "package": "net.igobyjake.witherrosegold.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "ProjectileHitMixin",
     "ServerPlayerSwingMixin"
   ],
   "client": [

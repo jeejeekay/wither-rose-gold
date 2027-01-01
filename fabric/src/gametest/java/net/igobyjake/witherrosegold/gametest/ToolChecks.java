@@ -5,7 +5,10 @@ import net.igobyjake.witherrosegold.entity.RoseSlashEntity;
 import net.igobyjake.witherrosegold.item.EchoBowItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -17,6 +20,9 @@ import net.minecraft.world.entity.projectile.arrow.Arrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SmithingRecipeInput;
+import net.minecraft.world.item.equipment.trim.ArmorTrim;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
@@ -92,9 +98,27 @@ public final class ToolChecks {
         arrow.shoot(dir.x, dir.y, dir.z, 3.0F, 0.0F);
         h.getLevel().addFreshEntity(arrow);
         EchoBowItem.track(arrow);
+
+        LivingEntity shielded = zombie(h, new BlockPos(11, 1, 5));
+        float yaw = (float) Math.toDegrees(Math.atan2(dir.x, -dir.z));   // looks at the archer
+        shielded.setYRot(yaw); shielded.setYHeadRot(yaw); shielded.setYBodyRot(yaw);
+        shielded.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.SHIELD));
+        shielded.startUsingItem(InteractionHand.OFF_HAND);
+        boolean[] raised = new boolean[1];
+        h.runAfterDelay(12, () -> {
+            raised[0] = shielded.isBlocking();
+            Vec3 start = Vec3.atCenterOf(h.absolutePos(new BlockPos(11, 2, 1)));
+            Arrow second = new Arrow(h.getLevel(), start.x, start.y, start.z, new ItemStack(Items.ARROW), null);
+            second.shoot(dir.x, dir.y, dir.z, 3.0F, 0.0F);
+            h.getLevel().addFreshEntity(second);
+            EchoBowItem.track(second);
+        });
         h.succeedWhen(() -> {
             h.assertTrue(near.getHealth() < near.getMaxHealth() - 5, "the zombie by the wall should take the boom's damage, has " + near.getHealth());
             h.assertTrue(far.getHealth() == far.getMaxHealth(), "the far zombie shouldn't be hurt");
+            h.assertTrue(raised[0], "the third zombie should be holding its shield up");
+            float taken = shielded.getMaxHealth() - shielded.getHealth();
+            h.assertTrue(taken > 6.5F && taken < 8.5F, "behind a shield only the echo's 8 should be taken, were " + taken);
         });
     }
 
@@ -108,7 +132,7 @@ public final class ToolChecks {
         near.hurtServer(h.getLevel(), h.getLevel().damageSources().generic(), 1.0F);
         float before = near.getHealth();
         h.getLevel().addFreshEntity(slash);
-        h.runAfterDelay(15, () -> {
+        h.runAfterDelay(RoseSlashEntity.BURST_TICKS + 10, () -> {
             h.assertTrue(near.getHealth() < before - 2.0F, "the near zombie should be hurt, went from " + before + " to " + near.getHealth());
             h.assertTrue(behind.getHealth() == behind.getMaxHealth(), "the slash should stop at the first zombie");
             h.assertTrue(slash.isRemoved(), "the slash should be gone");
@@ -143,6 +167,21 @@ public final class ToolChecks {
     private static float yawTo(Player player, LivingEntity target) {
         Vec3 way = target.position().subtract(player.position());
         return (float) Math.toDegrees(Math.atan2(-way.x, way.z));
+    }
+
+    /** Each ingot is a trim material the smithing table takes, on other armor and its own. */
+    public static void trims(GameTestHelper h) {
+        for (String metal : new String[]{"wither", "deep", "creaking"}) {
+            ItemStack ingot = new ItemStack(WitherRoseGoldChecks.item(metal + "_rose_gold_ingot"));
+            h.assertTrue(ingot.is(ItemTags.TRIM_MATERIALS), metal + " ingot is not in #minecraft:trim_materials");
+            for (ItemStack armor : new ItemStack[]{new ItemStack(Items.IRON_CHESTPLATE), new ItemStack(Items.LEATHER_BOOTS), new ItemStack(WitherRoseGoldChecks.item(metal + "_rose_golden_helmet"))}) {
+                SmithingRecipeInput input = new SmithingRecipeInput(new ItemStack(Items.COAST_ARMOR_TRIM_SMITHING_TEMPLATE), armor, ingot);
+                ItemStack result = h.getLevel().recipeAccess().getRecipeFor(RecipeType.SMITHING, input, h.getLevel()).map(r -> r.value().assemble(input)).orElse(ItemStack.EMPTY);
+                ArmorTrim trim = result.get(DataComponents.TRIM);
+                h.assertTrue(trim != null && trim.material().is(Identifier.fromNamespaceAndPath("witherrosegold", metal + "_rose_gold")), metal + " ingot should trim " + armor + ", got " + trim);
+            }
+        }
+        h.succeed();
     }
 
     private static LivingEntity zombie(GameTestHelper h, BlockPos pos) {

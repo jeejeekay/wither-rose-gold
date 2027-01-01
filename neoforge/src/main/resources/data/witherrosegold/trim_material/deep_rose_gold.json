@@ -1,0 +1,10 @@
+{
+  "asset_name": "deep_rose_gold",
+  "override_armor_assets": {
+    "witherrosegold:deep_rose_gold": "deep_rose_gold_darker"
+  },
+  "description": {
+    "color": "#A3DDC8",
+    "translate": "trim_material.witherrosegold.deep_rose_gold"
+  }
+}
