@@ -1,0 +1,10 @@
+{
+  "asset_name": "creaking_rose_gold",
+  "override_armor_assets": {
+    "witherrosegold:creaking_rose_gold": "creaking_rose_gold_darker"
+  },
+  "description": {
+    "color": "#F2B492",
+    "translate": "trim_material.witherrosegold.creaking_rose_gold"
+  }
+}

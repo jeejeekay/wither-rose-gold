@@ -17,7 +17,7 @@ import java.util.List;
 public class CreakingItems {
     // ---- Materials ----
     public static final Item CREAKING_ROSE_GOLD_INGOT = ModItems.registerItem("creaking_rose_gold_ingot",
-            properties -> new Item(properties));
+            properties -> new Item(properties.trimMaterial(ModTrimMaterials.CREAKING_ROSE_GOLD)));
     public static final Item CREAKING_ROSE_SMITHING_TEMPLATE = ModItems.registerItem("creaking_rose_smithing_template",
             properties -> new Item(properties.rarity(Rarity.RARE)));
 
