@@ -13,7 +13,7 @@ import org.joml.Quaternionf;
 
 /** A thrown piezoshard: stands at an angle to its way and spins like a wheel, instead of always facing you like a snowball. Jake's numbers. */
 public class PiezoshardRenderer extends ThrownItemRenderer<PiezoshardEntity> {
-    private static final float TURNED = -65.0F;   // degrees; 0 = flat side toward the thrower, 90 = edge toward the thrower
+    private static final float TURNED = -55.0F;   // degrees; 0 = flat side toward the thrower, 90 = edge toward the thrower
     private static final float SPIN = -50.0F;     // degrees per tick, round its own middle
     private static final float SIZE = 0.35F;      // blocks across
 
