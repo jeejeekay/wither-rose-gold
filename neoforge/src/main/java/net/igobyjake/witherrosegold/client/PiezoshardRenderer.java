@@ -11,10 +11,11 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 
-/** A thrown piezoshard: tumbles over itself along its way, round a slightly tilted axis, instead of always facing you like a snowball. */
+/** A thrown piezoshard: stands at an angle to its way and spins like a wheel, instead of always facing you like a snowball. Jake's numbers. */
 public class PiezoshardRenderer extends ThrownItemRenderer<PiezoshardEntity> {
-    private static final float TUMBLE = 36.0F;   // degrees per tick, head over heels
-    private static final float TILT = 25.0F;     // degrees; how far that axis leans to the side
+    private static final float TURNED = -65.0F;   // degrees; 0 = flat side toward the thrower, 90 = edge toward the thrower
+    private static final float SPIN = -50.0F;     // degrees per tick, round its own middle
+    private static final float SIZE = 0.35F;      // blocks across
 
     public static class State extends ThrownItemRenderState {
         float age, way;
@@ -40,9 +41,11 @@ public class PiezoshardRenderer extends ThrownItemRenderer<PiezoshardEntity> {
     @Override
     public void submit(ThrownItemRenderState state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
         State s = (State) state;
-        Quaternionf turn = new Quaternionf().rotateY(s.way).rotateZ((float) Math.toRadians(TILT)).rotateX((float) Math.toRadians(TUMBLE * s.age));
         pose.pushPose();
-        pose.rotate(turn.mul(new Quaternionf(camera.orientation).conjugate()));   // the game turns it toward the camera next: undo that beforehand
+        pose.rotate(new Quaternionf().rotateY(s.way + (float) Math.toRadians(TURNED)).rotateZ((float) Math.toRadians(SPIN * s.age)));
+        pose.scale(SIZE / 0.5F, SIZE / 0.5F, SIZE / 0.5F);   // the game draws it half a block across,
+        pose.translate(0.0F, -0.125F, 0.0F);                 // and this far above its middle, which would make it wobble
+        pose.rotate(new Quaternionf(camera.orientation).conjugate());   // the game turns it toward the camera next: undo that beforehand
         super.submit(state, pose, collector, camera);
         pose.popPose();
     }
