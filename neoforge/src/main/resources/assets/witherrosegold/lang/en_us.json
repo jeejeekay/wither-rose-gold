@@ -125,5 +125,8 @@
   "witherrosegold.configuration.creaky_effect": "Show Creaky Effect",
   "witherrosegold.configuration.creaky_effect.tooltip": "Show the 'Creaky' effect while the full set is worn. The bonus works either way.",
   "witherrosegold.configuration.creaky": "Creaking Rose Gold Armor",
-  "witherrosegold.configuration.creaky.tooltip": "What a full set of creaking rose gold armor does"
+  "witherrosegold.configuration.creaky.tooltip": "What a full set of creaking rose gold armor does",
+  "trim_material.witherrosegold.wither_rose_gold": "Wither Rose Gold Material",
+  "trim_material.witherrosegold.deep_rose_gold": "Deep Rose Gold Material",
+  "trim_material.witherrosegold.creaking_rose_gold": "Creaking Rose Gold Material"
 }

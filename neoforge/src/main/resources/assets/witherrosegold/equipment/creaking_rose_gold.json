@@ -34,5 +34,13 @@
         "texture": "witherrosegold:creaking_rose_gold"
       }
     ]
-  }
+  },
+  "trim_overrides": [
+    {
+      "palette": "witherrosegold:trim/creaking_rose_gold_darker",
+      "when": {
+        "material": "witherrosegold:creaking_rose_gold"
+      }
+    }
+  ]
 }

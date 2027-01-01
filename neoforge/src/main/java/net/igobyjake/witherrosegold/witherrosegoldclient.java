@@ -8,8 +8,8 @@ import net.igobyjake.witherrosegold.client.CrystalArmor;
 import net.igobyjake.witherrosegold.client.EchoChargeProperty;
 import net.igobyjake.witherrosegold.client.EchoPing;
 import net.igobyjake.witherrosegold.client.EchoPingRenderer;
-import net.igobyjake.witherrosegold.client.EchoRingsRenderer;
 import net.igobyjake.witherrosegold.client.PulloutShine;
+import net.igobyjake.witherrosegold.client.PiezoshardRenderer;
 import net.igobyjake.witherrosegold.client.RoseSlashRenderer;
 import net.igobyjake.witherrosegold.entity.ModEntities;
 import net.igobyjake.witherrosegold.item.EchoPickaxeItem;
@@ -18,7 +18,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -45,10 +44,9 @@ public class witherrosegoldclient {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(ModEntities.PIEZOSHARD.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(ModEntities.PIEZOSHARD.get(), PiezoshardRenderer::new);
         event.registerEntityRenderer(ModEntities.ROSE_SLASH.get(), RoseSlashRenderer::new);
         event.registerEntityRenderer(ModEntities.ECHO_PING.get(), EchoPingRenderer::new);
-        event.registerEntityRenderer(ModEntities.ECHO_RINGS.get(), EchoRingsRenderer::new);
     }
 
     @SubscribeEvent

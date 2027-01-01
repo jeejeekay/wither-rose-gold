@@ -20,7 +20,8 @@ should say *All N required tests passed*.
 | hoe | tills a 3x3 (not under a block); harvests and replants only ripe wheat, keeps every drop; durability; sneak = one block; the sword has no right-click |
 | rose_slash | takes 3 from the first zombie in its way, stops there, goes away |
 | deep_echo_sword | fills with the damage it does (killing hits too), can be let out early; full it takes 10; empty afterwards |
-| deep_echo_bow | an echo arrow in a wall hurts the zombie next to it, not the one far away |
+| deep_echo_bow | an echo arrow in a wall hurts the zombie next to it, not the one far away; a raised shield stops the arrow but not the echo |
+| trims | the three ingots trim iron, leather and their own armor in the smithing table |
 | blast_protection | the same explosion hurts a zombie in WRG about half as much as one in netherite |
 | zap | hitting a zombie in the full set zaps the attacker |
 | piezoshard | throwing uses one and spawns the grenade; a grenade landing on stone blows it up |

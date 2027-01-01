@@ -36,6 +36,8 @@ public class WitherRoseGoldGameTests {
 
     @GameTest(structure = ARENA, maxTicks = 100)
     public void deepEchoBow(GameTestHelper helper) { ToolChecks.echoBow(helper); }
+    @GameTest(structure = ARENA, maxTicks = 100)
+    public void trims(GameTestHelper helper) { ToolChecks.trims(helper); }
 
     @GameTest(structure = ARENA, maxTicks = 100)
     public void blastProtection(GameTestHelper helper) { WitherRoseGoldChecks.blastProtection(helper); }

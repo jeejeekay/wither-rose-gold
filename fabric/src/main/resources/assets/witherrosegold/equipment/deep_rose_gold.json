@@ -34,5 +34,13 @@
         "texture": "witherrosegold:deep_rose_gold"
       }
     ]
-  }
+  },
+  "trim_overrides": [
+    {
+      "palette": "witherrosegold:trim/deep_rose_gold_darker",
+      "when": {
+        "material": "witherrosegold:deep_rose_gold"
+      }
+    }
+  ]
 }

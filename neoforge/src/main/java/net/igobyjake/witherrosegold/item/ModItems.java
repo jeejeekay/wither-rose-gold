@@ -22,7 +22,7 @@ public class ModItems {
     // ---- Materials ----
     // fireResistant(): floats in lava and can't burn, like netherite.
     public static final DeferredItem<Item> WITHER_ROSE_GOLD_INGOT = ITEMS.registerItem("wither_rose_gold_ingot",
-            properties -> new Item(properties.fireResistant()));
+            properties -> new Item(properties.fireResistant().trimMaterial(ModTrimMaterials.WITHER_ROSE_GOLD)));
     // Dropped by the wither. Survives fire AND explosions (#witherrosegold:wither_rose_proof), so the wither's
     // own blasts can't destroy it.
     public static final DeferredItem<Item> WITHER_ROSE_SMITHING_TEMPLATE = ITEMS.registerItem("wither_rose_smithing_template",

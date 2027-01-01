@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:paletted_permutations",
+      "palette_key": "minecraft:trim_base",
+      "permutations": {
+        "wither_rose_gold": "witherrosegold:trim/wither_rose_gold",
+        "wither_rose_gold_darker": "witherrosegold:trim/wither_rose_gold_darker",
+        "deep_rose_gold": "witherrosegold:trim/deep_rose_gold",
+        "deep_rose_gold_darker": "witherrosegold:trim/deep_rose_gold_darker",
+        "creaking_rose_gold": "witherrosegold:trim/creaking_rose_gold",
+        "creaking_rose_gold_darker": "witherrosegold:trim/creaking_rose_gold_darker"
+      },
+      "textures": [
+        "minecraft:trims/items/helmet_trim",
+        "minecraft:trims/items/chestplate_trim",
+        "minecraft:trims/items/leggings_trim",
+        "minecraft:trims/items/boots_trim"
+      ]
+    }
+  ]
+}
