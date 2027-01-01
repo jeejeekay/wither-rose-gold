@@ -85,6 +85,27 @@
           "model": "witherrosegold:item/wither_rose_golden_boots_rose_gold_trim"
         },
         "when": "rosegoldequipment:rose_gold"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "witherrosegold:item/wither_rose_golden_boots_wither_rose_gold_trim"
+        },
+        "when": "witherrosegold:wither_rose_gold"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "witherrosegold:item/wither_rose_golden_boots_deep_rose_gold_trim"
+        },
+        "when": "witherrosegold:deep_rose_gold"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "witherrosegold:item/wither_rose_golden_boots_creaking_rose_gold_trim"
+        },
+        "when": "witherrosegold:creaking_rose_gold"
       }
     ],
     "fallback": {

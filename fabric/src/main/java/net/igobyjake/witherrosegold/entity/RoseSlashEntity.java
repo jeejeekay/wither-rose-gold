@@ -1,6 +1,6 @@
 package net.igobyjake.witherrosegold.entity;
 
-import net.minecraft.core.particles.ParticleTypes;
+import net.igobyjake.witherrosegold.client.RoseParticles;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -18,18 +18,18 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * The wither rose golden sword's petal slash: a crescent of petals that spins away like Quicreate's master sword
- * beam, then bursts into a rose where it hits. 3 damage that ignores and grants no hit cooldown. Fired by
+ * beam, whose petals come together into a flower where it hits and burst apart. 3 damage that ignores and grants no hit cooldown. Fired by
  * item/RoseSlash, drawn by client/RoseSlashRenderer.
  *
- * Client and server both fly it and both look for the hit, so the rose opens at once on your screen; the server's
+ * Client and server both fly it and both look for the hit, so the flower opens at once on your screen; the server's
  * say arrives as an entity event for everyone who missed it.
  */
 public class RoseSlashEntity extends Projectile {
-    /** Blocks per tick, and ticks of flight: about 25 blocks. */
-    public static final float SPEED = 2.5F;
-    public static final int LIFETIME = 10;
-    /** Ticks the rose at the end is shown. */
-    public static final int BURST_TICKS = 5;
+    /** Blocks per tick, and ticks of flight: about 26 blocks, as the master sword. */
+    public static final float SPEED = 2.2F;
+    public static final int LIFETIME = 12;
+    /** Ticks the flower at the end is shown: the petals come together, hold, and burst (see the renderer). */
+    public static final int BURST_TICKS = 12;
     public static final float DAMAGE = 3.0F;
     /** How far the blade reaches past its centre line, sideways and up/down. */
     private static final double REACH_SIDE = 0.8;
@@ -103,7 +103,7 @@ public class RoseSlashEntity extends Projectile {
         }
         if (at == null) {
             setPos(to.x, to.y, to.z);
-            if (level().isClientSide() && tickCount > 1) petals(from.add(motion.scale(random.nextDouble())), 1, 0.7);
+            if (level().isClientSide() && tickCount > 1) RoseParticles.trail(to, motion, random);
             return;
         }
         if (struck != null && level() instanceof ServerLevel server) hurt(server, struck);
@@ -132,7 +132,7 @@ public class RoseSlashEntity extends Projectile {
         setPos(at.x, at.y, at.z);
         setDeltaMovement(Vec3.ZERO);
         if (level().isClientSide()) {
-            petals(at, 14, 1.0);
+            RoseParticles.burst(at, random);
         } else {
             level().broadcastEntityEvent(this, BURST_EVENT);
             level().playSound(null, at.x, at.y, at.z, SoundEvents.CHERRY_LEAVES_BREAK, SoundSource.PLAYERS, 1.0F, 1.2F);
@@ -143,12 +143,5 @@ public class RoseSlashEntity extends Projectile {
     public void handleEntityEvent(byte event) {
         if (event != BURST_EVENT) super.handleEntityEvent(event);
         else if (burstAge < 0) burst(position());
-    }
-
-    private void petals(Vec3 at, int count, double spread) {
-        for (int i = 0; i < count; i++) {
-            level().addParticle(ParticleTypes.CHERRY_LEAVES, at.x + (random.nextDouble() - 0.5) * 2 * spread,
-                    at.y + (random.nextDouble() - 0.5) * 1.6 * spread, at.z + (random.nextDouble() - 0.5) * 2 * spread, 0.0, 0.0, 0.0);
-        }
     }
 }

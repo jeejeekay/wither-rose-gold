@@ -137,7 +137,9 @@ public class EchoPingRenderer extends EntityRenderer<EchoPingEntity, EchoPingRen
                 float light = SIDES[side];
                 int r = mix(ore.color >> 16 & 255, light, flash, 220), g = mix(ore.color >> 8 & 255, light, flash, 255), b = mix(ore.color & 255, light, flash, 250);
                 int argb = Math.round(alpha * 255) << 24 | r << 16 | g << 8 | b;
-                float[] c = CORNER[side], u = ACROSS[side], v = ALONG[side];
+                // Down, south and west need the other way round: this type doesn't draw the back of anything.
+                boolean other = side == 0 || side == 3 || side == 4;
+                float[] c = CORNER[side], u = other ? ALONG[side] : ACROSS[side], v = other ? ACROSS[side] : ALONG[side];
                 float size = 1.0F + 2 * grow;
                 float x0 = x + c[0] * size - grow, y0 = y + c[1] * size - grow, z0 = z + c[2] * size - grow;
                 corner(at, buffer, x0, y0, z0, argb, 0, 0);

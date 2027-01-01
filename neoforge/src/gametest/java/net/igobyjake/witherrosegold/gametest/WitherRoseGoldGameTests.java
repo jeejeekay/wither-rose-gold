@@ -25,6 +25,7 @@ public final class WitherRoseGoldGameTests {
             helper.register(id("rose_slash"), ToolChecks::roseSlash);
             helper.register(id("deep_echo_sword"), ToolChecks::echoSword);
             helper.register(id("deep_echo_bow"), ToolChecks::echoBow);
+            helper.register(id("trims"), ToolChecks::trims);
             helper.register(id("blast_protection"), WitherRoseGoldChecks::blastProtection);
             helper.register(id("zap"), WitherRoseGoldChecks::zap);
             helper.register(id("set_bonus"), WitherRoseGoldChecks::setBonus);

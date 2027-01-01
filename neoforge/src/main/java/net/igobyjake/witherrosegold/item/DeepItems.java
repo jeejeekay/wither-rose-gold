@@ -20,7 +20,7 @@ public class DeepItems {
 
     // ---- Materials ----
     public static final DeferredItem<Item> DEEP_ROSE_GOLD_INGOT = ModItems.ITEMS.registerItem("deep_rose_gold_ingot",
-            properties -> new Item(properties));
+            properties -> new Item(properties.trimMaterial(ModTrimMaterials.DEEP_ROSE_GOLD)));
     public static final DeferredItem<Item> DEEP_ROSE_SMITHING_TEMPLATE = ModItems.ITEMS.registerItem("deep_rose_smithing_template",
             properties -> new Item(properties.rarity(Rarity.RARE)));
 
