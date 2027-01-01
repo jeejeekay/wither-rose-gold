@@ -20,6 +20,15 @@ public class ModEntities {
             "rose_slash", RoseSlashEntity::new, MobCategory.MISC,
             builder -> builder.noLootTable().noSave().noSummon().fireImmune().sized(0.6F, 0.4F).clientTrackingRange(4).updateInterval(40));
 
+    // Carries the Deep Rose Pickaxe's ping, only in the game of whoever sent it (client/EchoPing).
+    public static final DeferredHolder<EntityType<?>, EntityType<EchoPingEntity>> ECHO_PING = ENTITY_TYPES.registerEntityType(
+            "echo_ping", EchoPingEntity::new, MobCategory.MISC, builder -> builder.noLootTable().noSave().noSummon().sized(0.5F, 0.5F));
+
+    // The rings of the Deep Rose Sword and Bow. Only something to look at.
+    public static final DeferredHolder<EntityType<?>, EntityType<EchoRingsEntity>> ECHO_RINGS = ENTITY_TYPES.registerEntityType(
+            "echo_rings", EchoRingsEntity::new, MobCategory.MISC,
+            builder -> builder.noLootTable().noSave().noSummon().fireImmune().sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(40));
+
     public static void register(IEventBus eventBus) {
         ENTITY_TYPES.register(eventBus);
     }
