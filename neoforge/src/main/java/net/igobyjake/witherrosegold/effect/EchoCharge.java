@@ -56,20 +56,14 @@ public final class EchoCharge {
         double length = SHORT + (LONG - SHORT) * full;
         Vec3 from = player.getEyePosition().subtract(0.0, 0.25, 0.0), way = player.getLookAngle(), to = from.add(way.scale(length));
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 0.4F + full, 1.7F - 0.6F * full);
-        double nearest = length;
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(WIDTH + 1.0), e -> e.isAlive() && !EchoBowItem.spared(player, e))) {
             AABB box = e.getBoundingBox().inflate(WIDTH);
-            Vec3 met = box.contains(from) ? from : box.clip(from, to).orElse(null);
-            if (met == null) continue;
-            nearest = Math.min(nearest, from.distanceTo(e.getBoundingBox().getCenter()));
+            if (!box.contains(from) && box.clip(from, to).isEmpty()) continue;
             e.invulnerableTime = 0;   // it was most likely only just hit by the sword
             if (e.hurtServer(level, level.damageSources().sonicBoom(player), damage)) e.push(way.x * 1.2 * full, (way.y * 0.4 + 0.25) * full, way.z * 1.2 * full);
         }
-        // Seen as the bow's arrows are: the warden's ring every so often on the way, and its burst at the first one struck
-        // (or where it ends). Before it is full that is a single ring. None in the face of whoever swings it.
+        // Seen as the bow's arrows are on their way: the warden's ring every so often, none in the face of whoever swings it.
+        // No burst at the end, that is the arrows' (Jake): it hits at once, and the burst made it look late.
         for (double at = 4.0; at < length; at += EchoBowItem.APART) EchoBowItem.ring(level, from.add(way.scale(at)));
-        Vec3 end = from.add(way.scale(Math.max(3.0, nearest)));
-        if (full >= 1.0F) EchoBowItem.rings(level, end);
-        else EchoBowItem.ring(level, end);
     }
 }
