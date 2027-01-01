@@ -26,6 +26,21 @@ public class ModEntities {
             EntityType.Builder.<RoseSlashEntity>of(RoseSlashEntity::new, MobCategory.MISC)
                     .noLootTable().noSave().noSummon().fireImmune().sized(0.6F, 0.4F).clientTrackingRange(4).updateInterval(40).build(ROSE_SLASH_KEY));
 
+    private static final ResourceKey<EntityType<?>> ECHO_PING_KEY =
+            ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(witherrosegold.MOD_ID, "echo_ping"));
+
+    // Carries the Deep Rose Pickaxe's ping, only in the game of whoever sent it (client/EchoPing).
+    public static final EntityType<EchoPingEntity> ECHO_PING = Registry.register(BuiltInRegistries.ENTITY_TYPE, ECHO_PING_KEY,
+            EntityType.Builder.<EchoPingEntity>of(EchoPingEntity::new, MobCategory.MISC).noLootTable().noSave().noSummon().sized(0.5F, 0.5F).build(ECHO_PING_KEY));
+
+    private static final ResourceKey<EntityType<?>> ECHO_RINGS_KEY =
+            ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(witherrosegold.MOD_ID, "echo_rings"));
+
+    // The rings of the Deep Rose Sword and Bow. Only something to look at.
+    public static final EntityType<EchoRingsEntity> ECHO_RINGS = Registry.register(BuiltInRegistries.ENTITY_TYPE, ECHO_RINGS_KEY,
+            EntityType.Builder.<EchoRingsEntity>of(EchoRingsEntity::new, MobCategory.MISC)
+                    .noLootTable().noSave().noSummon().fireImmune().sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(40).build(ECHO_RINGS_KEY));
+
     public static void registerModEntities() {
         witherrosegold.LOGGER.info("Registering entities for " + witherrosegold.MOD_ID);
     }

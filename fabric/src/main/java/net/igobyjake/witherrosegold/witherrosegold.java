@@ -19,6 +19,8 @@ import net.igobyjake.witherrosegold.effect.ModEffects;
 import net.igobyjake.witherrosegold.entity.ModEntities;
 import net.igobyjake.witherrosegold.item.ModItemGroups;
 import net.igobyjake.witherrosegold.item.EchoBowItem;
+import net.igobyjake.witherrosegold.effect.EchoCharge;
+import net.igobyjake.witherrosegold.item.ModComponents;
 import net.igobyjake.witherrosegold.item.ModItems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -45,6 +47,7 @@ public class witherrosegold implements ModInitializer {
     @Override
     public void onInitialize() {
         ConfigFile.load();   // settings (config/witherrosegold.json)
+        ModComponents.register();
         ModItems.registerModItems();
         ModEntities.registerModEntities();
         ModEffects.registerModEffects();
@@ -56,7 +59,13 @@ public class witherrosegold implements ModInitializer {
             if (!blocked) {
                 FullSetEffects.afterHurt(entity, source);
                 SonicCounter.afterHurt(entity, source);   // Deepsight
+                EchoCharge.afterHit(entity, source, damageTaken);   // Deep Rose Sword
             }
+        });
+        // AFTER_DAMAGE isn't called for a hit that kills.
+        ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> {
+            EchoCharge.afterHit(entity, source, amount);
+            return true;
         });
 
         // Deflect: returning false cancels the hit before any damage (shared code in effect/Deflect).

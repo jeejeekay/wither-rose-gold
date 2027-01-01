@@ -13,6 +13,8 @@ import net.igobyjake.witherrosegold.effect.ModEffects;
 import net.igobyjake.witherrosegold.entity.ModEntities;
 import net.igobyjake.witherrosegold.item.ModCreativeModeTabs;
 import net.igobyjake.witherrosegold.item.EchoBowItem;
+import net.igobyjake.witherrosegold.effect.EchoCharge;
+import net.igobyjake.witherrosegold.item.ModComponents;
 import net.igobyjake.witherrosegold.item.ModItems;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -33,6 +35,7 @@ public class witherrosegold {
 
     public witherrosegold(IEventBus modEventBus, ModContainer modContainer) {
         ModConfigs.register(modEventBus, modContainer);   // settings (config/witherrosegold-common.toml)
+        ModComponents.register(modEventBus);
         ModItems.register(modEventBus);
         ModEntities.register(modEventBus);
         ModEffects.register(modEventBus);
@@ -68,6 +71,7 @@ public class witherrosegold {
         if (event.getOriginalDamage() > event.getBlockedDamage()) {
             FullSetEffects.afterHurt(event.getEntity(), event.getSource());
             SonicCounter.afterHurt(event.getEntity(), event.getSource());   // Deepsight
+            EchoCharge.afterHit(event.getEntity(), event.getSource(), event.getInflictedDamage());   // Deep Rose Sword
         }
     }
 
