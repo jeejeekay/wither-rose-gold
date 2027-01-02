@@ -1,5 +1,9 @@
 package net.igobyjake.witherrosegold;
 
+import net.igobyjake.witherrosegold.effect.ModParticles;
+import net.igobyjake.witherrosegold.client.SupplementShieldRenderer;
+import net.igobyjake.witherrosegold.client.ShieldBlastParticle;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.igobyjake.witherrosegold.client.Echolocation;
 import net.igobyjake.witherrosegold.client.SneakCreak;
 import net.fabricmc.api.ClientModInitializer;
@@ -27,6 +31,8 @@ public class witherrosegoldclient implements ClientModInitializer {
         renderer(ModEntities.PIEZOSHARD, PiezoshardRenderer::new);
         renderer(ModEntities.ROSE_SLASH, RoseSlashRenderer::new);
         renderer(ModEntities.ECHO_PING, EchoPingRenderer::new);
+        ParticleProviderRegistry.getInstance().register(ModParticles.SHIELD_BLAST, ShieldBlastParticle::provider);
+        Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, SupplementShieldRenderer.id("shield"), SupplementShieldRenderer.Unbaked.MAP_CODEC);
         // The tools' pull-out shine (see client/PulloutShine).
         Registry.register(BuiltInClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, PulloutShine.ID, PulloutShine.MAP_CODEC);
         Registry.register(BuiltInClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, EchoChargeProperty.ID, EchoChargeProperty.MAP_CODEC);   // Deep Rose Sword

@@ -1,5 +1,8 @@
 package net.igobyjake.witherrosegold;
 
+import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
+import net.igobyjake.witherrosegold.item.SetShieldItem;
+import net.igobyjake.witherrosegold.effect.ModParticles;
 import net.igobyjake.witherrosegold.effect.Deflect;
 import net.igobyjake.witherrosegold.effect.SonicCounter;
 import net.igobyjake.witherrosegold.effect.SetBonus;
@@ -36,12 +39,16 @@ public class witherrosegold {
         ModItems.register(modEventBus);
         ModEntities.register(modEventBus);
         ModEffects.register(modEventBus);
+        ModParticles.register(modEventBus);
         ModCreativeModeTabs.register(modEventBus);
 
         // Full-set armor effects (shared code in effect/FullSetEffects).
         NeoForge.EVENT_BUS.addListener(witherrosegold::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(witherrosegold::afterDamage);
         NeoForge.EVENT_BUS.addListener(witherrosegold::playerTick);
+        NeoForge.EVENT_BUS.addListener((LivingShieldBlockEvent event) -> {   // our shields
+            if (event.getBlocked() && event.getBlockedDamage() > 0.0F) SetShieldItem.onBlocked(event.getEntity(), event.getDamageSource());
+        });
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> {   // Deep Rose Bow and Sword
             EchoBowItem.tick();
             EchoCharge.tick();
