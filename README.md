@@ -14,6 +14,8 @@ Horse and nautilus armor in all three: on a mount, that one piece gives the moun
 
 All three ingots can be used for armor trims.
 
+Prefer brown handles? Turn on "Wither, Deep and Creaky Rose: Wooden Handles" in Options -> Resource Packs.
+
 Recipes are in JEI / EMI. Settings: Mods -> Wither Rose Gold Supplements -> Config (Fabric needs Mod Menu + Cloth Config).
 
 This replaces the separate Deep Rose Gold Equipment and Creaking Rose Gold Equipment mods.
