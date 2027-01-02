@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "witherrosegold:creaking_rose_gold_ingot",
+  "base": "rosegoldequipment:rose_golden_shield",
+  "result": {
+    "id": "witherrosegold:creaking_rose_golden_shield"
+  },
+  "template": "witherrosegold:creaking_rose_smithing_template"
+}

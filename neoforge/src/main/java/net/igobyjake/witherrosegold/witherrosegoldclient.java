@@ -1,5 +1,10 @@
 package net.igobyjake.witherrosegold;
 
+import net.igobyjake.witherrosegold.effect.ModParticles;
+import net.igobyjake.witherrosegold.client.SupplementShieldRenderer;
+import net.igobyjake.witherrosegold.client.ShieldBlastParticle;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
 import net.igobyjake.witherrosegold.client.Echolocation;
 import net.igobyjake.witherrosegold.client.SneakCreak;
 import net.igobyjake.witherrosegold.item.DeepItems;
@@ -85,6 +90,17 @@ public class witherrosegoldclient {
     public static void pulloutProperty(RegisterRangeSelectItemModelPropertyEvent event) {
         event.register(PulloutShine.ID, PulloutShine.MAP_CODEC);
         event.register(EchoChargeProperty.ID, EchoChargeProperty.MAP_CODEC);   // Deep Rose Sword
+    }
+
+    // The shields: how they are drawn, and the Wither one's blast.
+    @SubscribeEvent
+    public static void shieldRenderer(RegisterSpecialModelRendererEvent event) {
+        event.register(SupplementShieldRenderer.id("shield"), SupplementShieldRenderer.Unbaked.MAP_CODEC);
+    }
+
+    @SubscribeEvent
+    public static void particles(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(ModParticles.SHIELD_BLAST.get(), ShieldBlastParticle::provider);
     }
 
     @SubscribeEvent
