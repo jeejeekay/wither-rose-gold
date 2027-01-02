@@ -86,8 +86,22 @@ public class RoseSlashEntity extends Projectile {
             return;
         }
 
-        // Walls stop the centre line; mobs are hit anywhere the blade sweeps.
         Vec3 from = position(), to = from.add(motion);
+        Strike strike = strike(from, to);
+        if (strike == null) {
+            setPos(to.x, to.y, to.z);
+            if (level().isClientSide() && tickCount > 1) RoseParticles.trail(to, motion, random);
+            return;
+        }
+        if (strike.struck != null && level() instanceof ServerLevel server) hurt(server, strike.struck);
+        burst(strike.at);
+    }
+
+    /** The first thing in the way: where, and who (null for a wall). */
+    private record Strike(Vec3 at, Entity struck) {}
+
+    private Strike strike(Vec3 from, Vec3 to) {
+        // Walls stop the centre line; mobs are hit anywhere the blade sweeps.
         HitResult wall = level().clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
         Vec3 at = wall.getType() == HitResult.Type.MISS ? null : wall.getLocation().subtract(heading.scale(0.15));
         double nearest = at == null ? Double.MAX_VALUE : from.distanceToSqr(at);
@@ -101,13 +115,7 @@ public class RoseSlashEntity extends Projectile {
                 struck = target;
             }
         }
-        if (at == null) {
-            setPos(to.x, to.y, to.z);
-            if (level().isClientSide() && tickCount > 1) RoseParticles.trail(to, motion, random);
-            return;
-        }
-        if (struck != null && level() instanceof ServerLevel server) hurt(server, struck);
-        burst(at);
+        return at == null ? null : new Strike(at, struck);
     }
 
     @Override
@@ -141,7 +149,22 @@ public class RoseSlashEntity extends Projectile {
 
     @Override
     public void handleEntityEvent(byte event) {
-        if (event != BURST_EVENT) super.handleEntityEvent(event);
-        else if (burstAge < 0) burst(position());
+        if (event != BURST_EVENT) {
+            super.handleEntityEvent(event);
+            return;
+        }
+        if (burstAge >= 0) return;
+        // Up close it strikes in its first tick, so this arrives while it still is where it was thrown: in the thrower's
+        // face. So look along its way for what it has struck.
+        Vec3 motion = getDeltaMovement(), at = position();
+        if (motion.lengthSqr() > 1.0E-4) {
+            heading = motion.normalize();
+            Strike strike = strike(at.subtract(motion.scale(Math.min(tickCount, 2))), at.add(motion.scale(2.0)));
+            at = strike != null ? strike.at : tickCount == 0 ? at.add(motion) : at;
+        } else if (tickCount == 0) {   // it had already stopped when it was sent
+            double yaw = Math.toRadians(getYRot()), pitch = Math.toRadians(getXRot());
+            heading = new Vec3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+        }
+        burst(at);
     }
 }
