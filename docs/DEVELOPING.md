@@ -13,6 +13,7 @@ Same as RGE: one branch per Minecraft version, each with a `neoforge/` and a `fa
 | `mc/26.1` | 26.1.2 | 26.1.2.125 | 0.155.3 | 25 |
 | `mc/26.2` | 26.2 | 26.2.0.66 | 0.161.0 | 25 |
 | `mc/26.3` | 26.3 | 26.3.0.100 | 0.165.2 | 25 |
+| `mc/26.4` | 26.4 and 26.4.1 (built on 26.4.1) | 26.4.1.4-beta | 0.170.0 | 25 |
 
 ```
 neoforge/ or fabric/

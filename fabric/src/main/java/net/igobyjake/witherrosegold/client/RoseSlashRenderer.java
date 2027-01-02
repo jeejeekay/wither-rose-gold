@@ -101,7 +101,7 @@ public class RoseSlashRenderer extends EntityRenderer<RoseSlashEntity, RoseSlash
         Vec3 dir = state.heading;
         Matrix4f flight = new Matrix4f().translate(0.0F, state.height / 2, 0.0F)
                 .rotateY((float) Mth.atan2(dir.x, dir.z))
-                .rotateX((float) -Math.asin(Mth.clamp(dir.y, -1.0, 1.0)));   // +z is now the flight path
+                .rotateX((float) -Math.asin(Math.clamp(dir.y, -1.0, 1.0)));   // +z is now the flight path
         float age = state.age, burst = state.burst;
         Vector3f eye = camera.pos.subtract(state.x, state.y, state.z).toVector3f();
         if (burst >= 0.0F) {
@@ -109,8 +109,8 @@ public class RoseSlashRenderer extends EntityRenderer<RoseSlashEntity, RoseSlash
             return;
         }
         if (age < HIDE_UNTIL - 1) return;
-        float size = HALF_SIZE * Mth.clamp(0.45F + age * 0.25F, 0.0F, 1.0F);
-        float fade = Mth.clamp((RoseSlashEntity.LIFETIME - age) / 3.0F, 0.0F, 1.0F);
+        float size = HALF_SIZE * Math.clamp(0.45F + age * 0.25F, 0.0F, 1.0F);
+        float fade = Math.clamp((RoseSlashEntity.LIFETIME - age) / 3.0F, 0.0F, 1.0F);
         collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(PETAL), (last, buffer) -> {
             crescent(new Matrix4f(flight).rotate(tilt(-SPLIT, age)), last, buffer, eye, size, fade);
             crescent(new Matrix4f(flight).rotate(tilt(SPLIT, age)), last, buffer, eye, size, fade);
@@ -145,9 +145,9 @@ public class RoseSlashRenderer extends EntityRenderer<RoseSlashEntity, RoseSlash
     }
 
     private static void flower(Matrix4f flight, PoseStack.Pose last, VertexConsumer buffer, Vector3f eye, float age, float t) {
-        float in = 1.0F - Mth.clamp(t / ASSEMBLE, 0.0F, 1.0F), e = 1.0F - in * in * in;                       // 0 = still the crescent, 1 = the flower
-        float x = Mth.clamp((t - ASSEMBLE - HOLD) / BURST, 0.0F, 1.0F), fly = 1.0F - (float) Math.pow(1.0F - x, 2.4);   // 0 = the flower, 1 = all gone
-        float pop = (1.0F + 0.25F * Mth.sin(Mth.PI * (1.0F - in))) * (1.0F - 0.35F * x), alpha = Mth.clamp((1.0F - x) * 1.8F, 0.0F, 1.0F);
+        float in = 1.0F - Math.clamp(t / ASSEMBLE, 0.0F, 1.0F), e = 1.0F - in * in * in;                       // 0 = still the crescent, 1 = the flower
+        float x = Math.clamp((t - ASSEMBLE - HOLD) / BURST, 0.0F, 1.0F), fly = 1.0F - (float) Math.pow(1.0F - x, 2.4);   // 0 = the flower, 1 = all gone
+        float pop = (1.0F + 0.25F * Mth.sin(Mth.PI * (1.0F - in))) * (1.0F - 0.35F * x), alpha = Math.clamp((1.0F - x) * 1.8F, 0.0F, 1.0F);
         Quaternionf facing = new Quaternionf().rotateX(rad(-90.0F)).rotateY(rad(FLOWER_SPIN * t * (1.0F - 0.35F * t / (ASSEMBLE + HOLD + BURST))));
         Matrix4f disc = new Matrix4f(flight).translate(0.0F, 0.0F, -0.3F * e).rotate(tilt(0.0F, age).slerp(facing, e));
         for (int i = 0; i < PETALS; i++) {
@@ -166,7 +166,7 @@ public class RoseSlashRenderer extends EntityRenderer<RoseSlashEntity, RoseSlash
         // The game lights the back of anything as if it faced down, which made petals go dark as they turned over. So the
         // corners go round the other way when the eye is below: what is seen is always the front.
         Vector3f middle = at.getTranslation(new Vector3f()), up = at.transformDirection(new Vector3f(0.0F, 1.0F, 0.0F));
-        float alpha = solid * Mth.lerp(Mth.clamp((eye.distance(middle) - NEAR) / (FAR - NEAR), 0.0F, 1.0F), NEAR_ALPHA, 1.0F);
+        float alpha = solid * Mth.lerp(Math.clamp((eye.distance(middle) - NEAR) / (FAR - NEAR), 0.0F, 1.0F), NEAR_ALPHA, 1.0F);
         float side = up.dot(eye.sub(middle, new Vector3f())) < 0.0F ? -1.0F : 1.0F;
         vertex(at, last, buffer, -w * side, -l, side < 0.0F ? 1.0F : 0.0F, 0.0F, alpha);
         vertex(at, last, buffer, -w * side, l, side < 0.0F ? 1.0F : 0.0F, 1.0F, alpha);

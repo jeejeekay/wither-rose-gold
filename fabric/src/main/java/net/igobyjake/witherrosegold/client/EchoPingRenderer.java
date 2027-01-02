@@ -74,7 +74,7 @@ public class EchoPingRenderer extends EntityRenderer<EchoPingEntity, EchoPingRen
     // ---- The wave ----
 
     private static void wave(EchoPing ping, double front, Vec3 eye, PoseStack.Pose at, VertexConsumer buffer) {
-        float wide = 1.0F + (float) front * 0.03F, back = 5.0F * wide, ends = 1.0F - Mth.clamp(((float) front - 15.0F) / 8.0F, 0.0F, 1.0F);
+        float wide = 1.0F + (float) front * 0.03F, back = 5.0F * wide, ends = 1.0F - Math.clamp(((float) front - 15.0F) / 8.0F, 0.0F, 1.0F);
         if (ends <= 0.0F) return;
         int from = Math.max(0, (int) (front - back) - 1), to = Math.min(ping.faces.length - 1, (int) front + 1);
         for (int ring = from; ring <= to; ring++) for (int face : ping.faces[ring]) {
@@ -123,9 +123,9 @@ public class EchoPingRenderer extends EntityRenderer<EchoPingEntity, EchoPingRen
         // Nothing hides anything here, so the far ones have to be drawn first.
         shown.sort((a, b) -> Double.compare(square(b, ex, ey, ez), square(a, ex, ey, ez)));
         for (EchoPing.Ore ore : shown) {
-            float t = age - ore.lit, flash = 1.0F - Mth.clamp(t / EchoPing.FLASH_TICKS, 0.0F, 1.0F);
+            float t = age - ore.lit, flash = 1.0F - Math.clamp(t / EchoPing.FLASH_TICKS, 0.0F, 1.0F);
             flash *= flash;
-            float fade = 1.0F - Mth.clamp((t - EchoPing.GLOW_TICKS) / EchoPing.FADE_TICKS, 0.0F, 1.0F);
+            float fade = 1.0F - Math.clamp((t - EchoPing.GLOW_TICKS) / EchoPing.FADE_TICKS, 0.0F, 1.0F);
             float alpha = fade * Math.min(1.0F, t / 1.5F + 0.2F) * (0.90F + 0.10F * Mth.sin(age * 0.18F - ore.distance * 0.5F)) * (1.0F - 0.25F * ore.distance / EchoPing.RANGE);
             if (alpha < 0.1F) continue;
             // pops out a little as the wave comes by

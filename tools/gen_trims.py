@@ -10,7 +10,7 @@ whole file, so assets/minecraft/items and assets/rosegoldequipment/items are Ros
 import json, os, re, sys
 from PIL import Image
 RGE, V = sys.argv[1], sys.argv[2]
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ID = 'witherrosegold'; NEW = V == '26.3'
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ID = 'witherrosegold'; NEW = V in ('26.3', '26.4')
 PAL = {
     'wither_rose_gold':   ('Wither Rose Gold Material',   '#D09BCB', 'fdf3fb f0d6ed e2bbdd d09bcb c080bb a45f9f 85488a 6c3669'),
     'deep_rose_gold':     ('Deep Rose Gold Material',     '#A3DDC8', 'f2fbf6 d9f2e6 c0ead8 a3ddc8 7ac9b5 56b5a5 3d8a80 2d625e'),

@@ -3,7 +3,8 @@ package net.igobyjake.witherrosegold.entity;
 import net.igobyjake.witherrosegold.client.RoseParticles;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -25,6 +26,8 @@ import net.minecraft.world.phys.Vec3;
  * say arrives as an entity event for everyone who missed it.
  */
 public class RoseSlashEntity extends Projectile {
+    /** Cherry leaves. Since 26.4 the game has no constants for block sounds any more, only their ids. */
+    private static final SoundEvent CHERRY_BREAK = SoundEvent.createVariableRangeEvent(Identifier.withDefaultNamespace("block.cherry_leaves.break"));
     /** Blocks per tick, and ticks of flight: about 26 blocks, as the master sword. */
     public static final float SPEED = 2.2F;
     public static final int LIFETIME = 12;
@@ -143,7 +146,7 @@ public class RoseSlashEntity extends Projectile {
             RoseParticles.burst(at, random);
         } else {
             level().broadcastEntityEvent(this, BURST_EVENT);
-            level().playSound(null, at.x, at.y, at.z, SoundEvents.CHERRY_LEAVES_BREAK, SoundSource.PLAYERS, 1.0F, 1.2F);
+            level().playSound(null, at.x, at.y, at.z, CHERRY_BREAK, SoundSource.PLAYERS, 1.0F, 1.2F);
         }
     }
 

@@ -12,7 +12,7 @@ w("data/witherrosegold/loot_table/entities/wither_bonus.json", {
     "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "witherrosegold:wither_rose_smithing_template"}]}]})
 # "When minecraft:entities/wither is rolled, also roll witherrosegold:entities/wither_bonus."
 target = {"loot_table_id": "minecraft:entities/wither"}
-if ver == "mc/26.3":   # 26.3: one "condition" object, keyed by "type"
+if ver in ("mc/26.3", "mc/26.4"):   # since 26.3: one "condition" object, keyed by "type"
     mod = {"type": "neoforge:add_table", "condition": {"type": "neoforge:loot_table_id", **target}}
 else:
     mod = {"type": "neoforge:add_table", "conditions": [{"condition": "neoforge:loot_table_id", **target}]}
