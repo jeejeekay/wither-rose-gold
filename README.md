@@ -18,5 +18,5 @@ Recipes are in JEI / EMI. Settings: Mods -> Wither Rose Gold Supplements -> Conf
 
 This replaces the separate Deep Rose Gold Equipment and Creaking Rose Gold Equipment mods.
 
-Minecraft 1.21.11, 26.1, 26.2 and 26.3, on NeoForge and Fabric.
+Minecraft 1.21.11, 26.1, 26.2, 26.3 and 26.4 (with 26.4.1), on NeoForge and Fabric.
 Working on the code: [docs/DEVELOPING.md](docs/DEVELOPING.md).
