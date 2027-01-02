@@ -1,5 +1,7 @@
 package net.igobyjake.witherrosegold.item;
 
+import net.minecraft.tags.DamageTypeTags;
+import net.igobyjake.witherrosegold.util.ModTags;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -37,6 +39,9 @@ public class CreakingItems {
             properties -> new AxeItem(ModToolTiers.CREAKING_ROSE_GOLD, 5.0F, -3.0F, properties));
     public static final DeferredItem<HoeItem> CREAKING_ROSE_GOLDEN_HOE = ModItems.ITEMS.registerItem("creaking_rose_golden_hoe",
             properties -> new HoeItem(ModToolTiers.CREAKING_ROSE_GOLD, -3.0F, 0.0F, properties));
+    // Shield: an axe can't disable it.
+    public static final DeferredItem<Item> CREAKING_ROSE_GOLDEN_SHIELD = ModItems.ITEMS.registerItem("creaking_rose_golden_shield",
+            properties -> new SetShieldItem(properties, ModTags.Items.CREAKING_ROSE_GOLD_REPAIRABLE, 0.0F, DamageTypeTags.BYPASSES_SHIELD));
 
     // Armor tooltip naming the full-set bonus.
     private static final ItemLore SET_BONUS = new ItemLore(List.of(

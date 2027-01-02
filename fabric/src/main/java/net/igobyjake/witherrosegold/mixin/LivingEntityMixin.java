@@ -1,5 +1,9 @@
 package net.igobyjake.witherrosegold.mixin;
 
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import org.spongepowered.asm.mixin.injection.Inject;
+import net.minecraft.server.level.ServerLevel;
+import net.igobyjake.witherrosegold.item.SetShieldItem;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.igobyjake.witherrosegold.effect.FullSetEffects;
 import net.minecraft.world.damagesource.DamageSource;
@@ -17,5 +21,11 @@ public abstract class LivingEntityMixin {
     @ModifyVariable(method = "hurtServer", at = @At("HEAD"), argsOnly = true)
     private float witherrosegold$blastProtection(float damage, @Local(argsOnly = true) DamageSource source) {
         return FullSetEffects.modifyIncomingDamage((LivingEntity) (Object) this, source, damage);
+    }
+
+    /** Our shields. Not Fabric API's AFTER_DAMAGE: that misses hits during the blocker's own hit cooldown. */
+    @Inject(method = "applyItemBlocking", at = @At("RETURN"))
+    private void witherrosegold$shieldBlocked(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Float> blocked) {
+        if (blocked.getReturnValueF() > 0.0F) SetShieldItem.onBlocked((LivingEntity) (Object) this, source);
     }
 }

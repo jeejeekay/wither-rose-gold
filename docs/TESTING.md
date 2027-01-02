@@ -22,6 +22,7 @@ should say *All N required tests passed*.
 | deep_echo_sword | fills with the damage it does (killing hits too), can be let out early; full it takes 10, half a second later, and only from who is still in the line; empty afterwards |
 | deep_echo_bow | an echo arrow in a wall hurts the zombie next to it, not the one far away; a raised shield stops the arrow but not the echo |
 | trims | the three ingots trim iron, leather and their own armor in the smithing table |
+| shields | each shield next to a normal one: the wither one hurts the attacker and ignores hit cooldown, only the deep one stops a sonic boom, an axe doesn't disable the creaky one |
 | blast_protection | the same explosion hurts a zombie in WRG about half as much as one in netherite |
 | zap | hitting a zombie in the full set zaps the attacker |
 | piezoshard | throwing uses one and spawns the grenade; a grenade landing on stone blows it up |

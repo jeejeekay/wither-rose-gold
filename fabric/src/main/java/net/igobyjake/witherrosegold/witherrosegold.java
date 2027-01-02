@@ -1,5 +1,13 @@
 package net.igobyjake.witherrosegold;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
+import net.igobyjake.witherrosegold.item.SetShieldBannerRecipe;
+import net.fabricmc.fabric.api.util.TriState;
+import net.fabricmc.fabric.api.item.v1.EnchantmentEvents;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.igobyjake.witherrosegold.item.SetShieldItem;
+import net.igobyjake.witherrosegold.effect.ModParticles;
 import net.igobyjake.witherrosegold.effect.SonicCounter;
 import net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder;
 import net.minecraft.world.item.Items;
@@ -61,6 +69,13 @@ public class witherrosegold implements ModInitializer {
         ModItems.registerModItems();
         ModEntities.registerModEntities();
         ModEffects.registerModEffects();
+        ModParticles.register();
+        // Putting a banner on our shields.
+        Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, Identifier.fromNamespaceAndPath(MOD_ID, "shield_decoration"), SetShieldBannerRecipe.SERIALIZER);
+
+        // Thorns can go on our shields (enchanting table, anvil and books).
+        EnchantmentEvents.ALLOW_ENCHANTING.register((enchantment, stack, context) ->
+                enchantment.is(Enchantments.THORNS) && stack.getItem() instanceof SetShieldItem ? TriState.TRUE : TriState.DEFAULT);
         ModItemGroups.registerItemGroups();
 
         // Zap thorns (shared code in effect/FullSetEffects). Blast protection is in mixin/LivingEntityMixin,
@@ -93,19 +108,11 @@ public class witherrosegold implements ModInitializer {
             }
         });
 
-        // Sonic counter after a hit lands (shared code in effect/SonicCounter).
-        ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damageTaken, blocked) -> {
-            if (!blocked) SonicCounter.afterHurt(entity, source);
-        });
-
         // Potion of Deep Vision (splash and lingering versions come from the usual gunpowder / dragon's breath).
         FabricBrewingRecipeRegistryBuilder.BUILD.register(builder -> {
             builder.addMix(Potions.AWKWARD, Items.ECHO_SHARD, ModEffects.DEEP_VISION_POTION);
             builder.addMix(ModEffects.DEEP_VISION_POTION, Items.REDSTONE, ModEffects.LONG_DEEP_VISION_POTION);
         });
-
-        // Deflect: returning false cancels the hit before any damage (shared code in effect/Deflect).
-        ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> !Deflect.tryDeflect(entity, source));
 
         // Potion of Creaking (splash and lingering versions come from the usual gunpowder / dragon's breath).
         FabricBrewingRecipeRegistryBuilder.BUILD.register(builder -> {

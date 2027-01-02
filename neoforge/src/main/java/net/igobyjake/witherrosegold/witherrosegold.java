@@ -1,5 +1,12 @@
 package net.igobyjake.witherrosegold;
 
+import net.minecraft.core.registries.Registries;
+import net.neoforged.neoforge.registries.RegisterEvent;
+import net.minecraft.resources.Identifier;
+import net.igobyjake.witherrosegold.item.SetShieldBannerRecipe;
+import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
+import net.igobyjake.witherrosegold.item.SetShieldItem;
+import net.igobyjake.witherrosegold.effect.ModParticles;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
 import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
@@ -39,12 +46,19 @@ public class witherrosegold {
         ModItems.register(modEventBus);
         ModEntities.register(modEventBus);
         ModEffects.register(modEventBus);
+        ModParticles.register(modEventBus);
+        // Putting a banner on our shields.
+        modEventBus.addListener(RegisterEvent.class, event -> event.register(Registries.RECIPE_SERIALIZER,
+                Identifier.fromNamespaceAndPath(MOD_ID, "shield_decoration"), () -> SetShieldBannerRecipe.SERIALIZER));
         ModCreativeModeTabs.register(modEventBus);
 
         // Full-set armor effects (shared code in effect/FullSetEffects).
         NeoForge.EVENT_BUS.addListener(witherrosegold::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(witherrosegold::afterDamage);
         NeoForge.EVENT_BUS.addListener(witherrosegold::playerTick);
+        NeoForge.EVENT_BUS.addListener((LivingShieldBlockEvent event) -> {   // our shields
+            if (event.getBlocked() && event.getBlockedDamage() > 0.0F) SetShieldItem.onBlocked(event.getEntity(), event.getDamageSource());
+        });
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> {   // Deep Rose Bow and Sword
             EchoBowItem.tick();
             EchoCharge.tick();
