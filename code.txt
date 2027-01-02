@@ -1,0 +1,227 @@
+##### net/minecraft/world/entity/LivingEntity
+  public boolean isUsingItem();
+    Code:
+         0: aload_0
+         1: getfield      #1268               // Field entityData:Lnet/minecraft/network/syncher/SynchedEntityData;
+         4: getstatic     #212                // Field DATA_LIVING_ENTITY_FLAGS:Lnet/minecraft/network/syncher/EntityDataAccessor;
+         7: invokevirtual #1272               // Method net/minecraft/network/syncher/SynchedEntityData.get:(Lnet/minecraft/network/syncher/EntityDataAccessor;)Ljava/lang/Object;
+        10: checkcast     #217                // class java/lang/Byte
+        13: invokevirtual #3636               // Method java/lang/Byte.byteValue:()B
+        16: iconst_1
+        17: iand
+        18: ifle          25
+        21: iconst_1
+        22: goto          26
+        25: iconst_0
+        26: ireturn
+
+  public net.minecraft.world.InteractionHand getUsedItemHand();
+    Code:
+         0: aload_0
+         1: getfield      #1268               // Field entityData:Lnet/minecraft/network/syncher/SynchedEntityData;
+         4: getstatic     #212                // Field DATA_LIVING_ENTITY_FLAGS:Lnet/minecraft/network/syncher/EntityDataAccessor;
+         7: invokevirtual #1272               // Method net/minecraft/network/syncher/SynchedEntityData.get:(Lnet/minecraft/network/syncher/EntityDataAccessor;)Ljava/lang/Object;
+        10: checkcast     #217                // class java/lang/Byte
+        13: invokevirtual #3636               // Method java/lang/Byte.byteValue:()B
+        16: iconst_2
+        17: iand
+        18: ifle          27
+        21: getstatic     #2784               // Field net/minecraft/world/InteractionHand.OFF_HAND:Lnet/minecraft/world/InteractionHand;
+        24: goto          30
+        27: getstatic     #1119               // Field net/minecraft/world/InteractionHand.MAIN_HAND:Lnet/minecraft/world/InteractionHand;
+        30: areturn
+
+  private void updatingUsingItem();
+    Code:
+         0: aload_0
+         1: invokevirtual #2770               // Method isUsingItem:()Z
+         4: ifeq          52
+         7: aload_0
+         8: aload_0
+         9: invokevirtual #1870               // Method getUsedItemHand:()Lnet/minecraft/world/InteractionHand;
+        12: invokevirtual #1953               // Method getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+        15: aload_0
+        16: getfield      #82                 // Field useItem:Lnet/minecraft/world/item/ItemStack;
+        19: invokestatic  #3726               // Method net/minecraft/world/item/ItemStack.isSameItem:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z
+        22: ifeq          48
+        25: aload_0
+        26: aload_0
+        27: aload_0
+        28: invokevirtual #1870               // Method getUsedItemHand:()Lnet/minecraft/world/InteractionHand;
+        31: invokevirtual #1953               // Method getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+        34: putfield      #82                 // Field useItem:Lnet/minecraft/world/item/ItemStack;
+        37: aload_0
+        38: aload_0
+        39: getfield      #82                 // Field useItem:Lnet/minecraft/world/item/ItemStack;
+        42: invokevirtual #3729               // Method updateUsingItem:(Lnet/minecraft/world/item/ItemStack;)V
+        45: goto          52
+        48: aload_0
+        49: invokevirtual #2066               // Method stopUsingItem:()V
+        52: return
+
+  public net.minecraft.world.entity.item.ItemEntity createItemStackToDrop(net.minecraft.world.item.ItemStack, boolean, boolean);
+--
+  public int getTicksUsingItem();
+    Code:
+         0: aload_0
+         1: invokevirtual #2770               // Method isUsingItem:()Z
+         4: ifeq          21
+         7: aload_0
+         8: getfield      #82                 // Field useItem:Lnet/minecraft/world/item/ItemStack;
+        11: aload_0
+        12: invokevirtual #3762               // Method net/minecraft/world/item/ItemStack.getUseDuration:(Lnet/minecraft/world/entity/LivingEntity;)I
+        15: aload_0
+        16: invokevirtual #3742               // Method getUseItemRemainingTicks:()I
+        19: isub
+        20: ireturn
+        21: iconst_0
+        22: ireturn
+
+  public float getTicksUsingItem(float);
+    Code:
+         0: aload_0
+         1: invokevirtual #2770               // Method isUsingItem:()Z
+         4: ifne          9
+         7: fconst_0
+         8: freturn
+         9: aload_0
+        10: invokevirtual #3833               // Method getTicksUsingItem:()I
+        13: i2f
+        14: fload_1
+        15: fadd
+        16: freturn
+
+  public void releaseUsingItem();
+    Code:
+         0: aload_0
+         1: aload_0
+         2: invokevirtual #1870               // Method getUsedItemHand:()Lnet/minecraft/world/InteractionHand;
+         5: invokevirtual #1953               // Method getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+         8: astore_1
+         9: aload_0
+        10: getfield      #82                 // Field useItem:Lnet/minecraft/world/item/ItemStack;
+        13: invokevirtual #1118               // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+        16: ifne          65
+        19: aload_1
+        20: aload_0
+        21: getfield      #82                 // Field useItem:Lnet/minecraft/world/item/ItemStack;
+        24: invokestatic  #3726               // Method net/minecraft/world/item/ItemStack.isSameItem:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z
+        27: ifeq          65
+        30: aload_0
+        31: aload_1
+        32: putfield      #82                 // Field useItem:Lnet/minecraft/world/item/ItemStack;
+        35: aload_0
+        36: getfield      #82                 // Field useItem:Lnet/minecraft/world/item/ItemStack;
+        39: aload_0
+        40: invokevirtual #356                // Method level:()Lnet/minecraft/world/level/Level;
+        43: aload_0
+        44: aload_0
+        45: invokevirtual #3742               // Method getUseItemRemainingTicks:()I
+        48: invokevirtual #3836               // Method net/minecraft/world/item/ItemStack.releaseUsing:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;I)V
+        51: aload_0
+        52: getfield      #82                 // Field useItem:Lnet/minecraft/world/item/ItemStack;
+        55: invokevirtual #3752               // Method net/minecraft/world/item/ItemStack.useOnRelease:()Z
+        58: ifeq          65
+--
+  public void stopUsingItem();
+    Code:
+         0: aload_0
+         1: invokevirtual #356                // Method level:()Lnet/minecraft/world/level/Level;
+         4: invokevirtual #791                // Method net/minecraft/world/level/Level.isClientSide:()Z
+         7: ifne          41
+        10: aload_0
+        11: invokevirtual #2770               // Method isUsingItem:()Z
+        14: istore_1
+        15: aload_0
+        16: aconst_null
+        17: putfield      #3323               // Field recentKineticEnemies:Lit/unimi/dsi/fastutil/objects/Object2LongMap;
+        20: aload_0
+        21: iconst_1
+        22: iconst_0
+        23: invokevirtual #3627               // Method setLivingEntityFlag:(IZ)V
+        26: iload_1
+        27: ifeq          41
+        30: aload_0
+        31: getfield      #82                 // Field useItem:Lnet/minecraft/world/item/ItemStack;
+        34: aload_0
+        35: getstatic     #1993               // Field net/minecraft/world/level/gameevent/GameEvent.ITEM_INTERACT_FINISH:Lnet/minecraft/core/Holder$Reference;
+        38: invokevirtual #1996               // Method net/minecraft/world/item/ItemStack.causeUseVibration:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/Holder$Reference;)V
+        41: aload_0
+        42: getstatic     #76                 // Field net/minecraft/world/item/ItemStack.EMPTY:Lnet/minecraft/world/item/ItemStack;
+        45: putfield      #82                 // Field useItem:Lnet/minecraft/world/item/ItemStack;
+        48: aload_0
+        49: iconst_0
+        50: putfield      #3749               // Field useItemRemaining:I
+        53: return
+
+  public boolean isBlocking();
+    Code:
+         0: aload_0
+         1: invokevirtual #1805               // Method getItemBlockingWith:()Lnet/minecraft/world/item/ItemStack;
+         4: ifnull        11
+         7: iconst_1
+         8: goto          12
+        11: iconst_0
+        12: ireturn
+
+  public net.minecraft.world.item.ItemStack getItemBlockingWith();
+    Code:
+         0: aload_0
+         1: invokevirtual #2770               // Method isUsingItem:()Z
+         4: ifne          9
+         7: aconst_null
+         8: areturn
+         9: aload_0
+        10: getfield      #82                 // Field useItem:Lnet/minecraft/world/item/ItemStack;
+        13: getstatic     #1678               // Field net/minecraft/core/component/DataComponents.BLOCKS_ATTACKS:Lnet/minecraft/core/component/DataComponentType;
+        16: invokevirtual #881                // Method net/minecraft/world/item/ItemStack.get:(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;
+        19: checkcast     #1681               // class net/minecraft/world/item/component/BlocksAttacks
+        22: astore_1
+        23: aload_1
+        24: ifnull        61
+        27: aload_0
+        28: getfield      #82                 // Field useItem:Lnet/minecraft/world/item/ItemStack;
+        31: invokevirtual #1972               // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
+        34: aload_0
+        35: getfield      #82                 // Field useItem:Lnet/minecraft/world/item/ItemStack;
+        38: aload_0
+        39: invokevirtual #3839               // Method net/minecraft/world/item/Item.getUseDuration:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;)I
+        42: aload_0
+        43: getfield      #3749               // Field useItemRemaining:I
+        46: isub
+        47: istore_2
+        48: iload_2
+        49: aload_1
+        50: invokevirtual #3844               // Method net/minecraft/world/item/component/BlocksAttacks.blockDelayTicks:()I
+        53: if_icmplt     61
+        56: aload_0
+        57: getfield      #82                 // Field useItem:Lnet/minecraft/world/item/ItemStack;
+        60: areturn
+        61: aconst_null
+        62: areturn
+
+  public boolean isSuppressingSlidingDownLadder();
+    Code:
+         0: aload_0
+         1: invokevirtual #3847               // Method isShiftKeyDown:()Z
+         4: ireturn
+
+  public boolean isFallFlying();
+    Code:
+         0: aload_0
+         1: bipush        7
+         3: invokevirtual #1360               // Method getSharedFlag:(I)Z
+         6: ireturn
+
+  public boolean isVisuallySwimming();
+    Code:
+         0: aload_0
+         1: invokespecial #3850               // Method net/minecraft/world/entity/Entity.isVisuallySwimming:()Z
+         4: ifne          24
+         7: aload_0
+         8: invokevirtual #1082               // Method isFallFlying:()Z
+        11: ifne          28
+        14: aload_0
+        15: getstatic     #3851               // Field net/minecraft/world/entity/Pose.FALL_FLYING:Lnet/minecraft/world/entity/Pose;
+        18: invokevirtual #3854               // Method hasPose:(Lnet/minecraft/world/entity/Pose;)Z
+        21: ifeq          28

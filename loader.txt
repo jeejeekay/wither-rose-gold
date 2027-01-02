@@ -1,0 +1,110 @@
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/5.0.43+d014d2f6ed/4e4d7caef72ab800074f906ff033b683e062d900/fabric-particles-v1-5.0.43+d014d2f6ed.jar net/fabricmc/fabric/api/particle/v1/FabricParticleTypes$1
+Compiled from "FabricParticleTypes.java"
+class net.fabricmc.fabric.api.particle.v1.FabricParticleTypes$1 extends net.minecraft.core.particles.SimpleParticleType {
+  net.fabricmc.fabric.api.particle.v1.FabricParticleTypes$1(boolean);
+}
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/5.0.43+d014d2f6ed/4e4d7caef72ab800074f906ff033b683e062d900/fabric-particles-v1-5.0.43+d014d2f6ed.jar net/fabricmc/fabric/api/particle/v1/FabricParticleTypes$2
+Compiled from "FabricParticleTypes.java"
+class net.fabricmc.fabric.api.particle.v1.FabricParticleTypes$2 extends net.minecraft.core.particles.ParticleType<T> {
+  final com.mojang.serialization.MapCodec val$codec;
+  final net.minecraft.network.codec.StreamCodec val$streamCodec;
+  net.fabricmc.fabric.api.particle.v1.FabricParticleTypes$2(boolean, com.mojang.serialization.MapCodec, net.minecraft.network.codec.StreamCodec);
+  public com.mojang.serialization.MapCodec<T> codec();
+  public net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.RegistryFriendlyByteBuf, T> streamCodec();
+}
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/5.0.43+d014d2f6ed/4e4d7caef72ab800074f906ff033b683e062d900/fabric-particles-v1-5.0.43+d014d2f6ed.jar net/fabricmc/fabric/api/particle/v1/FabricParticleTypes$3
+Compiled from "FabricParticleTypes.java"
+class net.fabricmc.fabric.api.particle.v1.FabricParticleTypes$3 extends net.minecraft.core.particles.ParticleType<T> {
+  final java.util.function.Function val$codecGetter;
+  final java.util.function.Function val$streamCodecGetter;
+  net.fabricmc.fabric.api.particle.v1.FabricParticleTypes$3(boolean, java.util.function.Function, java.util.function.Function);
+  public com.mojang.serialization.MapCodec<T> codec();
+  public net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.RegistryFriendlyByteBuf, T> streamCodec();
+}
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/5.0.43+d014d2f6ed/4e4d7caef72ab800074f906ff033b683e062d900/fabric-particles-v1-5.0.43+d014d2f6ed.jar net/fabricmc/fabric/api/particle/v1/FabricParticleTypes
+Compiled from "FabricParticleTypes.java"
+public final class net.fabricmc.fabric.api.particle.v1.FabricParticleTypes {
+  private net.fabricmc.fabric.api.particle.v1.FabricParticleTypes();
+  public static net.minecraft.core.particles.SimpleParticleType simple();
+  public static net.minecraft.core.particles.SimpleParticleType simple(boolean);
+  public static <T extends net.minecraft.core.particles.ParticleOptions> net.minecraft.core.particles.ParticleType<T> complex(com.mojang.serialization.MapCodec<T>, net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.RegistryFriendlyByteBuf, T>);
+  public static <T extends net.minecraft.core.particles.ParticleOptions> net.minecraft.core.particles.ParticleType<T> complex(boolean, com.mojang.serialization.MapCodec<T>, net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.RegistryFriendlyByteBuf, T>);
+  public static <T extends net.minecraft.core.particles.ParticleOptions> net.minecraft.core.particles.ParticleType<T> complex(java.util.function.Function<net.minecraft.core.particles.ParticleType<T>, com.mojang.serialization.MapCodec<T>>, java.util.function.Function<net.minecraft.core.particles.ParticleType<T>, net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.RegistryFriendlyByteBuf, T>>);
+  public static <T extends net.minecraft.core.particles.ParticleOptions> net.minecraft.core.particles.ParticleType<T> complex(boolean, java.util.function.Function<net.minecraft.core.particles.ParticleType<T>, com.mojang.serialization.MapCodec<T>>, java.util.function.Function<net.minecraft.core.particles.ParticleType<T>, net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.RegistryFriendlyByteBuf, T>>);
+}
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/5.0.43+d014d2f6ed/4e4d7caef72ab800074f906ff033b683e062d900/fabric-particles-v1-5.0.43+d014d2f6ed.jar net/fabricmc/fabric/api/client/particle/v1/ParticleProviderRegistry$PendingParticleProvider
+Compiled from "ParticleProviderRegistry.java"
+public interface net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry$PendingParticleProvider<T extends net.minecraft.core.particles.ParticleOptions> {
+  public abstract net.minecraft.client.particle.ParticleProvider<T> create(net.fabricmc.fabric.api.client.particle.v1.FabricSpriteSet);
+}
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/5.0.43+d014d2f6ed/4e4d7caef72ab800074f906ff033b683e062d900/fabric-particles-v1-5.0.43+d014d2f6ed.jar net/fabricmc/fabric/api/client/particle/v1/ParticleProviderRegistry
+Compiled from "ParticleProviderRegistry.java"
+public interface net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry {
+  public static net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry getInstance();
+  public abstract <T extends net.minecraft.core.particles.ParticleOptions> void register(net.minecraft.core.particles.ParticleType<T>, net.minecraft.client.particle.ParticleProvider<T>);
+  public abstract <T extends net.minecraft.core.particles.ParticleOptions> void register(net.minecraft.core.particles.ParticleType<T>, net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry$PendingParticleProvider<T>);
+}
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/5.0.43+d014d2f6ed/4e4d7caef72ab800074f906ff033b683e062d900/fabric-particles-v1-5.0.43+d014d2f6ed.jar net/fabricmc/fabric/impl/client/particle/ParticleProviderRegistryImpl$DeferredParticleProviderRegistry
+Compiled from "ParticleProviderRegistryImpl.java"
+class net.fabricmc.fabric.impl.client.particle.ParticleProviderRegistryImpl$DeferredParticleProviderRegistry implements net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry {
+  private final java.util.Map<net.minecraft.core.particles.ParticleType<?>, net.minecraft.client.particle.ParticleProvider<?>> factories;
+  private final java.util.Map<net.minecraft.core.particles.ParticleType<?>, net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry$PendingParticleProvider<?>> constructors;
+  net.fabricmc.fabric.impl.client.particle.ParticleProviderRegistryImpl$DeferredParticleProviderRegistry();
+  public <T extends net.minecraft.core.particles.ParticleOptions> void register(net.minecraft.core.particles.ParticleType<T>, net.minecraft.client.particle.ParticleProvider<T>);
+  public <T extends net.minecraft.core.particles.ParticleOptions> void register(net.minecraft.core.particles.ParticleType<T>, net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry$PendingParticleProvider<T>);
+  void applyTo(net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry);
+}
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/5.0.43+d014d2f6ed/4e4d7caef72ab800074f906ff033b683e062d900/fabric-particles-v1-5.0.43+d014d2f6ed.jar net/fabricmc/fabric/impl/client/particle/ParticleProviderRegistryImpl$DirectParticleProviderRegistry
+Compiled from "ParticleProviderRegistryImpl.java"
+class net.fabricmc.fabric.impl.client.particle.ParticleProviderRegistryImpl$DirectParticleProviderRegistry implements net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry {
+  net.fabricmc.fabric.impl.client.particle.ParticleProviderRegistryImpl$DirectParticleProviderRegistry();
+  public <T extends net.minecraft.core.particles.ParticleOptions> void register(net.minecraft.core.particles.ParticleType<T>, net.minecraft.client.particle.ParticleProvider<T>);
+  public <T extends net.minecraft.core.particles.ParticleOptions> void register(net.minecraft.core.particles.ParticleType<T>, net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry$PendingParticleProvider<T>);
+  private static net.minecraft.resources.ResourceKey<net.minecraft.client.particle.ParticleProvider<?>> key(net.minecraft.core.particles.ParticleType<?>);
+}
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/5.0.43+d014d2f6ed/4e4d7caef72ab800074f906ff033b683e062d900/fabric-particles-v1-5.0.43+d014d2f6ed.jar net/fabricmc/fabric/impl/client/particle/ParticleProviderRegistryImpl
+Compiled from "ParticleProviderRegistryImpl.java"
+public final class net.fabricmc.fabric.impl.client.particle.ParticleProviderRegistryImpl implements net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry {
+  public static final net.fabricmc.fabric.impl.client.particle.ParticleProviderRegistryImpl INSTANCE;
+  net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry internalRegistry;
+  private net.fabricmc.fabric.impl.client.particle.ParticleProviderRegistryImpl();
+  public <T extends net.minecraft.core.particles.ParticleOptions> void register(net.minecraft.core.particles.ParticleType<T>, net.minecraft.client.particle.ParticleProvider<T>);
+  public <T extends net.minecraft.core.particles.ParticleOptions> void register(net.minecraft.core.particles.ParticleType<T>, net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry$PendingParticleProvider<T>);
+  public void initialize();
+  static {};
+}
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/4.2.12+4fc5413f3e/b19be8c546a0eab56fb3f46f41328a5f21f34c0e/fabric-particles-v1-4.2.12+4fc5413f3e.jar net/fabricmc/fabric/api/particle/v1/FabricParticleTypes$1
+Compiled from "FabricParticleTypes.java"
+class net.fabricmc.fabric.api.particle.v1.FabricParticleTypes$1 extends net.minecraft.class_2400 {
+  net.fabricmc.fabric.api.particle.v1.FabricParticleTypes$1(boolean);
+  public net.minecraft.class_2396 method_10295();
+}
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/4.2.12+4fc5413f3e/b19be8c546a0eab56fb3f46f41328a5f21f34c0e/fabric-particles-v1-4.2.12+4fc5413f3e.jar net/fabricmc/fabric/api/particle/v1/FabricParticleTypes$2
+Compiled from "FabricParticleTypes.java"
+class net.fabricmc.fabric.api.particle.v1.FabricParticleTypes$2 extends net.minecraft.class_2396<T> {
+  final com.mojang.serialization.MapCodec val$codec;
+  final net.minecraft.class_9139 val$packetCodec;
+  net.fabricmc.fabric.api.particle.v1.FabricParticleTypes$2(boolean, com.mojang.serialization.MapCodec, net.minecraft.class_9139);
+  public com.mojang.serialization.MapCodec<T> method_29138();
+  public net.minecraft.class_9139<? super net.minecraft.class_9129, T> method_56179();
+}
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/4.2.12+4fc5413f3e/b19be8c546a0eab56fb3f46f41328a5f21f34c0e/fabric-particles-v1-4.2.12+4fc5413f3e.jar net/fabricmc/fabric/api/particle/v1/FabricParticleTypes$3
+Compiled from "FabricParticleTypes.java"
+class net.fabricmc.fabric.api.particle.v1.FabricParticleTypes$3 extends net.minecraft.class_2396<T> {
+  final java.util.function.Function val$codecGetter;
+  final java.util.function.Function val$packetCodecGetter;
+  net.fabricmc.fabric.api.particle.v1.FabricParticleTypes$3(boolean, java.util.function.Function, java.util.function.Function);
+  public com.mojang.serialization.MapCodec<T> method_29138();
+  public net.minecraft.class_9139<? super net.minecraft.class_9129, T> method_56179();
+}
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/4.2.12+4fc5413f3e/b19be8c546a0eab56fb3f46f41328a5f21f34c0e/fabric-particles-v1-4.2.12+4fc5413f3e.jar net/fabricmc/fabric/api/particle/v1/FabricParticleTypes
+Compiled from "FabricParticleTypes.java"
+public final class net.fabricmc.fabric.api.particle.v1.FabricParticleTypes {
+  private net.fabricmc.fabric.api.particle.v1.FabricParticleTypes();
+  public static net.minecraft.class_2400 simple();
+  public static net.minecraft.class_2400 simple(boolean);
+  public static <T extends net.minecraft.class_2394> net.minecraft.class_2396<T> complex(com.mojang.serialization.MapCodec<T>, net.minecraft.class_9139<? super net.minecraft.class_9129, T>);
+  public static <T extends net.minecraft.class_2394> net.minecraft.class_2396<T> complex(boolean, com.mojang.serialization.MapCodec<T>, net.minecraft.class_9139<? super net.minecraft.class_9129, T>);
+  public static <T extends net.minecraft.class_2394> net.minecraft.class_2396<T> complex(java.util.function.Function<net.minecraft.class_2396<T>, com.mojang.serialization.MapCodec<T>>, java.util.function.Function<net.minecraft.class_2396<T>, net.minecraft.class_9139<? super net.minecraft.class_9129, T>>);
+  public static <T extends net.minecraft.class_2394> net.minecraft.class_2396<T> complex(boolean, java.util.function.Function<net.minecraft.class_2396<T>, com.mojang.serialization.MapCodec<T>>, java.util.function.Function<net.minecraft.class_2396<T>, net.minecraft.class_9139<? super net.minecraft.class_9129, T>>);
+}
