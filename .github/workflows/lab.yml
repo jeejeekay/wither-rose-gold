@@ -1,0 +1,26 @@
+name: lab
+on: push
+permissions: { contents: write }
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { loader: [neoforge, fabric] } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with: { repository: jeejeekay/rose-gold-equipment, ref: mc/26.4, path: rge }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "25" }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: |
+          L=${{ matrix.loader }}; mkdir -p $L/libs /tmp/out
+          (cd rge/$L && chmod +x gradlew && ./gradlew assemble --console=plain > /tmp/out/rge.txt 2>&1) || true
+          cp $(ls rge/$L/build/libs/rosegoldequipment-*.jar | grep -v "sources\|javadoc") $L/libs/ || true
+          cd $L; chmod +x gradlew; ./gradlew compileJava compileGametestJava --continue --console=plain > /tmp/out/compile.txt 2>&1 || true
+          for j in $(find ~/.gradle . -name "*.jar" -size +5M); do unzip -l $j 2>/dev/null | grep -q "net/minecraft/world/entity/Entity.class" && unzip -l $j | grep -q "client/renderer/rendertype/\|client/renderer/entity/EntityRenderer.class" && J=$j && break; done; echo "$J" > /tmp/out/jar.txt
+          unzip -l "$J" | awk '{print $4}' | grep "\.class$" | sed 's/.class$//' > /tmp/out/classes.txt
+          while read c; do n=$(grep -E "(^|/)$c\$" /tmp/out/classes.txt | head -3); for k in $n; do echo "##### $k"; javap -p -cp "$J" "$k"; done; done < ../.github/want.txt > /tmp/out/javap.txt 2>&1
+          while read c; do echo "##### $c"; javap -p -c -cp "$J" "$c" | grep -A60 -E "(stopUsingItem|isBlocking|getItemBlockingWith|isUsingItem|getTicksUsingItem)\(\);"; done < ../.github/wantcode.txt > /tmp/out/code.txt 2>&1
+          for z in $(find ~/.gradle . -name "neoforge-26*.jar" -o -name "*fabric-particles*.jar"); do for k in $(unzip -l $z | awk "{print \$4}" | grep -E "DependentDeferredRegister|articleProvider|articleRegistry|FabricParticleTypes|LivingShieldBlockEvent" | sed "s/.class$//"); do echo "##### $z $k"; javap -p -cp "$z:$J" "$k"; done; done > /tmp/out/loader.txt 2>&1 || true
+          for f in $(unzip -l "$J" | awk "{print \$4}" | grep -iE "tags/damage_type/.*json|damage_type/sonic_boom|particles/explosion|BOGUS"); do echo "== $f"; unzip -p "$J" $f; done > /tmp/out/sounds.txt 2>&1 || true
+          cd /tmp/out; git init -q; git checkout -q -b x; git add -A; git -c user.name=ci -c user.email=ci@localhost commit -qm out; git push -q -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} x:refs/heads/ci-out/port-$L

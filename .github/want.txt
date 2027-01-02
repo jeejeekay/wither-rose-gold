@@ -1,0 +1,16 @@
+net/minecraft/world/item/component/BlocksAttacks
+net/minecraft/world/item/component/BlocksAttacks\$DamageReduction
+net/minecraft/world/item/component/BlocksAttacks\$ItemDamageFunction
+net/minecraft/client/particle/HugeExplosionParticle
+net/minecraft/client/particle/HugeExplosionParticle\$Provider
+net/minecraft/client/particle/SingleQuadParticle
+net/minecraft/client/particle/SingleQuadParticle\$Layer
+net/minecraft/client/particle/ParticleProvider
+net/minecraft/client/particle/SpriteSet
+net/minecraft/client/particle/ParticleResources
+net/minecraft/core/particles/SimpleParticleType
+net/minecraft/client/core/registries/BuiltInClientRegistries
+net/minecraft/client/core/registries/ClientRegistries
+net/minecraft/world/damagesource/DamageSources
+net/minecraft/server/level/ServerLevel
+net/minecraft/world/entity/LivingEntity
