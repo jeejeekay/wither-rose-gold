@@ -17,7 +17,11 @@ import net.igobyjake.witherrosegold.item.ModItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -30,6 +34,7 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
@@ -47,6 +52,13 @@ public class witherrosegoldclient {
         renderers.register(modBus);
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         EchoPickaxeItem.ping = EchoPing::start;
+
+        // Optional resource pack inside the jar: the tools with normal brown wooden handles, like Rose Gold Equipment's.
+        // Off by default; players turn it on in Options -> Resource Packs. Made by tools/gen_wooden_handles.py.
+        modBus.addListener(AddPackFindersEvent.class, event -> event.addPackFinders(
+                Identifier.fromNamespaceAndPath(witherrosegold.MOD_ID, "resourcepacks/wooden_handles"),
+                PackType.CLIENT_RESOURCES, Component.translatable("resourcepack.witherrosegold.wooden_handles"),
+                PackSource.BUILT_IN, false, Pack.Position.TOP));
     }
 
     @SubscribeEvent

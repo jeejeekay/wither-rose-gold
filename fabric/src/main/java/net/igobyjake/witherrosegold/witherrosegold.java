@@ -8,6 +8,10 @@ import net.igobyjake.witherrosegold.item.DeepItems;
 import net.igobyjake.witherrosegold.item.CreakingItems;
 import net.igobyjake.witherrosegold.config.ConfigFile;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
+import net.minecraft.network.chat.Component;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
@@ -43,6 +47,12 @@ public class witherrosegold implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        // Optional resource pack inside the jar: the tools with normal brown wooden handles, like Rose Gold Equipment's.
+        // Off by default; players turn it on in Options -> Resource Packs. Made by tools/gen_wooden_handles.py.
+        FabricLoader.getInstance().getModContainer(MOD_ID).ifPresent(mod -> ResourceLoader.registerBuiltinPack(
+                Identifier.fromNamespaceAndPath(MOD_ID, "wooden_handles"), mod,
+                Component.translatable("resourcepack.witherrosegold.wooden_handles"), PackActivationType.NORMAL));
+
         ConfigFile.load();   // settings (config/witherrosegold.json)
         ModComponents.register();
         ModItems.registerModItems();
