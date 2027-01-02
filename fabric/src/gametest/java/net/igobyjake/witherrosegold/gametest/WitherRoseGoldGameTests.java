@@ -33,6 +33,8 @@ public class WitherRoseGoldGameTests {
 
     @GameTest(structure = ARENA, maxTicks = 100)
     public void deepEchoSword(GameTestHelper helper) { ToolChecks.echoSword(helper); }
+    @GameTest(structure = ARENA, maxTicks = 100)
+    public void shields(GameTestHelper helper) { ToolChecks.shields(helper); }
 
     @GameTest(structure = ARENA, maxTicks = 100)
     public void deepEchoBow(GameTestHelper helper) { ToolChecks.echoBow(helper); }

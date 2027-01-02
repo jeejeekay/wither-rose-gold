@@ -1,5 +1,10 @@
 package net.igobyjake.witherrosegold;
 
+import net.fabricmc.fabric.api.util.TriState;
+import net.fabricmc.fabric.api.item.v1.EnchantmentEvents;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.igobyjake.witherrosegold.item.SetShieldItem;
+import net.igobyjake.witherrosegold.effect.ModParticles;
 import net.igobyjake.witherrosegold.effect.SonicCounter;
 import net.igobyjake.witherrosegold.effect.SetBonus;
 import net.minecraft.world.level.storage.loot.entries.EmptyLootItem;
@@ -58,6 +63,11 @@ public class witherrosegold implements ModInitializer {
         ModItems.registerModItems();
         ModEntities.registerModEntities();
         ModEffects.registerModEffects();
+        ModParticles.register();
+
+        // Thorns can go on our shields (enchanting table, anvil and books).
+        EnchantmentEvents.ALLOW_ENCHANTING.register((enchantment, stack, context) ->
+                enchantment.is(Enchantments.THORNS) && stack.getItem() instanceof SetShieldItem ? TriState.TRUE : TriState.DEFAULT);
         ModItemGroups.registerItemGroups();
 
         // Zap thorns (shared code in effect/FullSetEffects). Blast protection is in mixin/LivingEntityMixin,

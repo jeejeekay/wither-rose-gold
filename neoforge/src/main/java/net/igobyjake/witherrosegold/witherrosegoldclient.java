@@ -1,5 +1,8 @@
 package net.igobyjake.witherrosegold;
 
+import net.igobyjake.witherrosegold.effect.ModParticles;
+import net.igobyjake.witherrosegold.client.SupplementShieldRenderer;
+import net.igobyjake.witherrosegold.client.ShieldBlastParticle;
 import net.igobyjake.witherrosegold.client.Echolocation;
 import net.igobyjake.witherrosegold.client.SneakCreak;
 import net.igobyjake.witherrosegold.item.DeepItems;
@@ -50,6 +53,9 @@ public class witherrosegoldclient {
         renderers.registerRenderer(ModEntities.ROSE_SLASH, RoseSlashRenderer::new);
         renderers.registerRenderer(ModEntities.ECHO_PING, EchoPingRenderer::new);
         renderers.register(modBus);
+        var particles = DependentDeferredRegister.createParticleProviders(witherrosegold.MOD_ID);
+        particles.registerSpriteRegistration(ModParticles.SHIELD_BLAST, ShieldBlastParticle::provider);
+        particles.register(modBus);
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         EchoPickaxeItem.ping = EchoPing::start;
 
@@ -84,6 +90,7 @@ public class witherrosegoldclient {
     public static void itemModelProperties(RegisterEvent event) {
         event.register(ClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, PulloutShine.ID, () -> PulloutShine.MAP_CODEC);
         event.register(ClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, EchoChargeProperty.ID, () -> EchoChargeProperty.MAP_CODEC);   // Deep Rose Sword
+        event.register(ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, SupplementShieldRenderer.id("shield"), () -> SupplementShieldRenderer.Unbaked.MAP_CODEC);
     }
 
     @SubscribeEvent
