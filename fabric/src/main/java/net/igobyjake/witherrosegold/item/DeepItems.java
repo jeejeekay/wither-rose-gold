@@ -36,6 +36,9 @@ public class DeepItems {
             properties -> new Item(properties.axe(ModToolTiers.DEEP_ROSE_GOLD, 5.0F, -3.0F)));
     public static final Item DEEP_ROSE_GOLDEN_HOE = ModItems.registerItem("deep_rose_golden_hoe",
             properties -> new Item(properties.hoe(ModToolTiers.DEEP_ROSE_GOLD, -3.0F, 0.0F)));
+    // Shield: also stops sonic booms, the warden's and ours.
+    public static final Item DEEP_ROSE_GOLDEN_SHIELD = ModItems.registerItem("deep_rose_golden_shield",
+            properties -> new SetShieldItem(properties, ModTags.Items.DEEP_ROSE_GOLD_REPAIRABLE, 1.0F, ModTags.DamageTypes.BYPASSES_DEEP_SHIELD));
 
     // Armor tooltip naming the full-set bonus.
     private static final ItemLore SET_BONUS = new ItemLore(List.of(
