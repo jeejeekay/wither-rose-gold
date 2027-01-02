@@ -212,6 +212,13 @@ public final class ToolChecks {
                 h.assertTrue(blast == (i == 0), name + " shield: the attacker went from " + his + " to " + attacker[i].getHealth());
                 if (i == 0) h.assertTrue(attacker[i].invulnerableTime == 20, "the blast shouldn't touch the hit cooldown");
             }
+            ItemStack plain = new ItemStack(WitherRoseGoldChecks.item("deep_rose_golden_shield")), flag = new ItemStack(Items.LIME_BANNER);
+            plain.setDamageValue(7);
+            var grid = net.minecraft.world.item.crafting.CraftingInput.of(2, 1, java.util.List.of(plain, flag));
+            var found = h.getLevel().recipeAccess().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, grid, h.getLevel());
+            h.assertTrue(found.isPresent(), "no recipe for shield + banner");
+            ItemStack made = found.get().value().assemble(grid, h.getLevel().registryAccess());
+            h.assertTrue(made.is(plain.getItem()) && made.getDamageValue() == 7 && made.get(net.minecraft.core.component.DataComponents.BASE_COLOR) == net.minecraft.world.item.DyeColor.LIME, "shield + banner made " + made);
             // Thorns: they can have it, and it hits back on a block (level 10 = always).
             var enchantments = h.getLevel().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT);
             var wanted = java.util.List.of(net.minecraft.world.item.enchantment.Enchantments.THORNS, net.minecraft.world.item.enchantment.Enchantments.UNBREAKING,
