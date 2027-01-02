@@ -175,6 +175,63 @@ public final class ToolChecks {
         return (float) Math.toDegrees(Math.atan2(-way.x, way.z));
     }
 
+    /** The three shields next to a normal one: the blast, what an axe does, and the sonic boom. */
+    public static void shields(GameTestHelper h) {
+        String[] held = {"wither", "deep", "creaking", ""};
+        LivingEntity[] blocker = new LivingEntity[4], attacker = new LivingEntity[4];
+        for (int i = 0; i < 4; i++) {
+            blocker[i] = zombie(h, new BlockPos(1 + i * 3, 1, 4));
+            attacker[i] = zombie(h, new BlockPos(1 + i * 3, 1, 6));
+            Vec3 way = attacker[i].position().subtract(blocker[i].position());
+            float yaw = (float) Math.toDegrees(Math.atan2(-way.x, way.z));
+            blocker[i].setYRot(yaw); blocker[i].setYHeadRot(yaw); blocker[i].setYBodyRot(yaw);
+            blocker[i].setItemInHand(InteractionHand.OFF_HAND, new ItemStack(held[i].isEmpty() ? Items.SHIELD : WitherRoseGoldChecks.item(held[i] + "_rose_golden_shield")));
+            blocker[i].startUsingItem(InteractionHand.OFF_HAND);
+            attacker[i].setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_AXE));
+        }
+        h.runAfterDelay(12, () -> {
+            var sources = h.getLevel().damageSources();
+            for (int i = 0; i < 4; i++) {
+                String name = held[i].isEmpty() ? "normal" : held[i];
+                h.assertTrue(blocker[i].isBlocking(), name + " shield should be up");
+                blocker[i].hurtServer(h.getLevel(), sources.sonicBoom(attacker[i]), 5.0F);
+                boolean stopped = blocker[i].getHealth() == blocker[i].getMaxHealth();
+                h.assertTrue(stopped == (i == 1), name + " shield against a sonic boom: stopped = " + stopped);
+                blocker[i].invulnerableTime = 0;
+                float health = blocker[i].getHealth(), his = attacker[i].getHealth();
+                attacker[i].invulnerableTime = 20;   // the blast ignores this
+                blocker[i].hurtServer(h.getLevel(), sources.mobAttack(attacker[i]), 6.0F);
+                h.assertTrue(blocker[i].getHealth() == health, name + " shield should stop an axe hit");
+                // An axe only lowers a player's shield; this is the call the game makes for one.
+                float seconds = attacker[i].getSecondsToDisableBlocking();
+                h.assertTrue(seconds > 0.0F, "an axe should disable shields");
+                ItemStack shield = blocker[i].getOffhandItem();
+                shield.get(net.minecraft.core.component.DataComponents.BLOCKS_ATTACKS).disable(h.getLevel(), blocker[i], seconds, shield);
+                h.assertTrue(blocker[i].isBlocking() == (i == 2), name + " shield after an axe hit: still up = " + blocker[i].isBlocking());
+                boolean blast = attacker[i].getHealth() < his - 2.0F;
+                h.assertTrue(blast == (i == 0), name + " shield: the attacker went from " + his + " to " + attacker[i].getHealth());
+                if (i == 0) h.assertTrue(attacker[i].invulnerableTime == 20, "the blast shouldn't touch the hit cooldown");
+            }
+            // Thorns: they can have it, and it hits back on a block (level 10 = always).
+            var enchantments = h.getLevel().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT);
+            var wanted = java.util.List.of(net.minecraft.world.item.enchantment.Enchantments.THORNS, net.minecraft.world.item.enchantment.Enchantments.UNBREAKING,
+                    net.minecraft.world.item.enchantment.Enchantments.MENDING);
+            for (int i = 0; i < 3; i++) {
+                ItemStack shield = blocker[i].getOffhandItem();
+                h.assertTrue(shield.getMaxDamage() == 1561, held[i] + " shield durability is " + shield.getMaxDamage());
+                for (var key : wanted) h.assertTrue(!net.minecraft.world.item.enchantment.EnchantmentHelper.getAvailableEnchantmentResults(30, shield,
+                        java.util.stream.Stream.of(enchantments.getOrThrow(key))).isEmpty(), held[i] + " shield should take " + key);
+            }
+            blocker[2].getOffhandItem().enchant(enchantments.getOrThrow(net.minecraft.world.item.enchantment.Enchantments.THORNS), 10);
+            blocker[2].invulnerableTime = 0;
+            attacker[2].invulnerableTime = 0;
+            float his = attacker[2].getHealth();
+            blocker[2].hurtServer(h.getLevel(), sources.mobAttack(attacker[2]), 6.0F);
+            h.assertTrue(attacker[2].getHealth() < his, "Thorns on a shield should hit back");
+            h.succeed();
+        });
+    }
+
     /** Each ingot is a trim material the smithing table takes, on other armor and its own. */
     public static void trims(GameTestHelper h) {
         for (String metal : new String[]{"wither", "deep", "creaking"}) {

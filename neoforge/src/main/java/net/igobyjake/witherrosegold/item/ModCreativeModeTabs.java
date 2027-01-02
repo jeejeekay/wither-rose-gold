@@ -27,6 +27,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.WITHER_ROSE_GOLDEN_SHOVEL);
                         output.accept(ModItems.WITHER_ROSE_GOLDEN_AXE);
                         output.accept(ModItems.WITHER_ROSE_GOLDEN_HOE);
+                        output.accept(ModItems.WITHER_ROSE_GOLDEN_SHIELD);
                         output.accept(ModItems.WITHER_ROSE_GOLDEN_HELMET);
                         output.accept(ModItems.WITHER_ROSE_GOLDEN_CHESTPLATE);
                         output.accept(ModItems.WITHER_ROSE_GOLDEN_LEGGINGS);
@@ -42,6 +43,7 @@ public class ModCreativeModeTabs {
                         output.accept(DeepItems.DEEP_ROSE_GOLDEN_SHOVEL);
                         output.accept(DeepItems.DEEP_ROSE_GOLDEN_AXE);
                         output.accept(DeepItems.DEEP_ROSE_GOLDEN_HOE);
+                        output.accept(DeepItems.DEEP_ROSE_GOLDEN_SHIELD);
                         output.accept(DeepItems.DEEP_ROSE_GOLDEN_HELMET);
                         output.accept(DeepItems.DEEP_ROSE_GOLDEN_CHESTPLATE);
                         output.accept(DeepItems.DEEP_ROSE_GOLDEN_LEGGINGS);
@@ -56,6 +58,7 @@ public class ModCreativeModeTabs {
                         output.accept(CreakingItems.CREAKING_ROSE_GOLDEN_SHOVEL);
                         output.accept(CreakingItems.CREAKING_ROSE_GOLDEN_AXE);
                         output.accept(CreakingItems.CREAKING_ROSE_GOLDEN_HOE);
+                        output.accept(CreakingItems.CREAKING_ROSE_GOLDEN_SHIELD);
                         output.accept(CreakingItems.CREAKING_ROSE_GOLDEN_HELMET);
                         output.accept(CreakingItems.CREAKING_ROSE_GOLDEN_CHESTPLATE);
                         output.accept(CreakingItems.CREAKING_ROSE_GOLDEN_LEGGINGS);

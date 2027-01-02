@@ -35,6 +35,8 @@ public class ModTags {
     public static class DamageTypes {
         /** Fire + explosions: what the smithing template can't be destroyed by. */
         public static final TagKey<DamageType> WITHER_ROSE_PROOF = TagKey.create(Registries.DAMAGE_TYPE, id("wither_rose_proof"));
+        /** What gets past the Deep Rose Shield: all that gets past a normal one (#minecraft:bypasses_shield, spelled out), except the sonic boom. */
+        public static final TagKey<DamageType> BYPASSES_DEEP_SHIELD = TagKey.create(Registries.DAMAGE_TYPE, id("bypasses_deep_shield"));
         /** data/witherrosegold/damage_type/zap.json - the full set's thorns-style shock. */
         public static final ResourceKey<DamageType> ZAP = ResourceKey.create(Registries.DAMAGE_TYPE, id("zap"));
     }
