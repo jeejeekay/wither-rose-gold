@@ -20,6 +20,7 @@ neoforge/ or fabric/
     witherrosegold.java          mod entry point (+ NeoForge damage events / Fabric AFTER_DAMAGE)
     witherrosegoldclient.java    renders the thrown piezoshard
     item/        ModItems (Wither), DeepItems, CreakingItems, ModArmorMaterials, ModToolTiers, BlastToolItem, RoseHoeItem, RoseSlash (when the sword fires), EchoBowItem (Deep Rose Bow), EchoSwordItem (+ effect/EchoCharge, client/EchoChargeProperty: the sheen), EchoPickaxeItem (+ client/EchoPing, EchoPingRenderer, OreColors: the ore ping), ModComponents, PiezoshardItem, creative tab
+    resourcepacks/wooden_handles (resources): optional pack, off by default; run tools/gen_wooden_handles.py again after repainting a tool
     item/ModTrimMaterials: the ingots as armor trims; palettes, icons and data files come from tools/gen_trims.py
     entity/      ModEntities, PiezoshardEntity (the grenade), RoseSlashEntity (the sword's petal slash; drawn by client/RoseSlashRenderer, a copy of Quicreate's sword beam made of petals); the warden's rings of bow and sword are EchoBowItem.ring/rings, vanilla particles only
     effect/      SetBonus         - who wears which set, for all three; the label effects   (same file on both loaders)
