@@ -10,7 +10,7 @@
   "contact": {
     "sources": "https://github.com/jeejeekay/wither-rose-gold"
   },
-  "license": "MIT",
+  "license": "MIT (code), All Rights Reserved (everything else)",
   "environment": "*",
   "entrypoints": {
     "main": [
