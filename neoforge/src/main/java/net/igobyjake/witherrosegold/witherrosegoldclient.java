@@ -16,9 +16,14 @@ import net.igobyjake.witherrosegold.item.EchoPickaxeItem;
 import net.igobyjake.witherrosegold.item.ModItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -30,6 +35,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterRangeSelectItemModelPropertyEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 
 // Client only: a thrown piezoshard is drawn as its item (like a snowball), and the "Config" button in
 // the Mods list opens NeoForge's built-in settings screen (config/ModConfigs + lang witherrosegold.configuration.*).
@@ -37,9 +43,16 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 @EventBusSubscriber(modid = witherrosegold.MOD_ID, value = Dist.CLIENT)
 // The worn armor's crystal shine and shifting colour: client/CrystalArmor.
 public class witherrosegoldclient {
-    public witherrosegoldclient(ModContainer container) {
+    public witherrosegoldclient(IEventBus modBus, ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         EchoPickaxeItem.ping = EchoPing::start;
+
+        // Optional resource pack inside the jar: the tools with normal brown wooden handles, like Rose Gold Equipment's.
+        // Off by default; players turn it on in Options -> Resource Packs. Made by tools/gen_wooden_handles.py.
+        modBus.addListener(AddPackFindersEvent.class, event -> event.addPackFinders(
+                Identifier.fromNamespaceAndPath(witherrosegold.MOD_ID, "resourcepacks/wooden_handles"),
+                PackType.CLIENT_RESOURCES, Component.translatable("resourcepack.witherrosegold.wooden_handles"),
+                PackSource.BUILT_IN, false, Pack.Position.TOP));
     }
 
     @SubscribeEvent
