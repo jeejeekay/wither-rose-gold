@@ -127,5 +127,8 @@
   "trim_material.witherrosegold.wither_rose_gold": "Wither Rose Gold Material",
   "trim_material.witherrosegold.deep_rose_gold": "Deep Rose Gold Material",
   "trim_material.witherrosegold.creaking_rose_gold": "Creaking Rose Gold Material",
-  "resourcepack.witherrosegold.wooden_handles": "Wither, Deep and Creaky Rose: Wooden Handles"
+  "resourcepack.witherrosegold.wooden_handles": "Wither, Deep and Creaky Rose: Wooden Handles",
+  "item.witherrosegold.wither_rose_golden_shield": "Wither Rose Golden Shield",
+  "item.witherrosegold.deep_rose_golden_shield": "Deep Rose Shield",
+  "item.witherrosegold.creaking_rose_golden_shield": "Creaky Rose Shield"
 }
