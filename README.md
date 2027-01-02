@@ -14,7 +14,7 @@ Horse and nautilus armor in all three: on a mount, that one piece gives the moun
 
 All three ingots can be used for armor trims.
 
-Shields (Minecraft 26.4, smithed from the rose gold shield; 1561 durability, can have Unbreaking, Mending and Thorns):
+Shields (smithed from the rose gold shield; 1561 durability, can have Unbreaking, Mending and Thorns):
 the Wither Rose Shield blasts back whoever hits it, the Deep Rose Shield also stops sonic booms, and axes can't disable the Creaky Rose Shield.
 
 Prefer brown handles? Turn on "Wither, Deep and Creaky Rose: Wooden Handles" in Options -> Resource Packs.
