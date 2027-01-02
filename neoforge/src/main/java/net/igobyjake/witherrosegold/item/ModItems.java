@@ -1,5 +1,6 @@
 package net.igobyjake.witherrosegold.item;
 
+import net.minecraft.tags.DamageTypeTags;
 import net.igobyjake.witherrosegold.witherrosegold;
 import net.igobyjake.witherrosegold.util.ModTags;
 import net.minecraft.ChatFormatting;
@@ -47,6 +48,9 @@ public class ModItems {
             properties -> new BlastToolItem.Axe(ModToolTiers.WITHER_ROSE_GOLD, 5.0F, -3.0F, properties.fireResistant()));
     public static final DeferredItem<RoseHoeItem> WITHER_ROSE_GOLDEN_HOE = ITEMS.registerItem("wither_rose_golden_hoe",
             properties -> new RoseHoeItem(ModToolTiers.WITHER_ROSE_GOLD, -4.0F, 0.0F, properties.fireResistant()));
+    // Shield: every blocked hit sets off a small blast at it (effect/ShieldBlast).
+    public static final DeferredItem<Item> WITHER_ROSE_GOLDEN_SHIELD = ITEMS.registerItem("wither_rose_golden_shield",
+            properties -> new SetShieldItem(properties.fireResistant(), ModTags.Items.WITHER_ROSE_GOLD_REPAIRABLE, 1.0F, DamageTypeTags.BYPASSES_SHIELD));
 
     // Armor tooltip naming the full-set bonus.
     private static final ItemLore SET_BONUS = new ItemLore(List.of(

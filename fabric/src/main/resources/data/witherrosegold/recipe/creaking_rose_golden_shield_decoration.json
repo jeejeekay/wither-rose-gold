@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_special_shielddecoration",
+  "banner": "#minecraft:banners",
+  "target": "witherrosegold:creaking_rose_golden_shield",
+  "result": {
+    "id": "witherrosegold:creaking_rose_golden_shield"
+  }
+}
