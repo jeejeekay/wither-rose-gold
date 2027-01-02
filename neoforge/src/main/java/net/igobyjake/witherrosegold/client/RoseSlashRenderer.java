@@ -37,6 +37,10 @@ public class RoseSlashRenderer extends EntityRenderer<RoseSlashEntity, RoseSlash
     private static final float SPLIT = 1.0F;           // degrees between each blade and the middle
     private static final float HIDE_UNTIL = 1.4F;      // ticks; not drawn while it is still in the thrower's face
 
+    /** Close to the eye the petals are see-through, so they don't dazzle at night (Jake). Each one this much; they overlap, so together it is about half. */
+    private static final float NEAR_ALPHA = 0.3F;
+    private static final float NEAR = 3.5F, FAR = 7.0F;   // blocks from the eye: up to the first as above, solid from the second
+
     private static final int PETALS = 11;               // at least 5
     private static final float SPACING = 25.0F;        // degrees from one to the next
     private static final float LENGTH = 0.62F, WIDTH = 0.5F;   // of the middle ones, as a part of HALF_SIZE
@@ -158,10 +162,11 @@ public class RoseSlashRenderer extends EntityRenderer<RoseSlashEntity, RoseSlash
     }
 
     /** Lies flat, its tip toward -z. */
-    private static void petal(Matrix4f at, PoseStack.Pose last, VertexConsumer buffer, Vector3f eye, float w, float l, float alpha) {
+    private static void petal(Matrix4f at, PoseStack.Pose last, VertexConsumer buffer, Vector3f eye, float w, float l, float solid) {
         // The game lights the back of anything as if it faced down, which made petals go dark as they turned over. So the
         // corners go round the other way when the eye is below: what is seen is always the front.
         Vector3f middle = at.getTranslation(new Vector3f()), up = at.transformDirection(new Vector3f(0.0F, 1.0F, 0.0F));
+        float alpha = solid * Mth.lerp(Mth.clamp((eye.distance(middle) - NEAR) / (FAR - NEAR), 0.0F, 1.0F), NEAR_ALPHA, 1.0F);
         float side = up.dot(eye.sub(middle, new Vector3f())) < 0.0F ? -1.0F : 1.0F;
         vertex(at, last, buffer, -w * side, -l, side < 0.0F ? 1.0F : 0.0F, 0.0F, alpha);
         vertex(at, last, buffer, -w * side, l, side < 0.0F ? 1.0F : 0.0F, 1.0F, alpha);
