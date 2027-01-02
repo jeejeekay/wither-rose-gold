@@ -1,0 +1,111 @@
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/4.2.12+4fc5413f3e/b19be8c546a0eab56fb3f46f41328a5f21f34c0e/fabric-particles-v1-4.2.12+4fc5413f3e.jar net/fabricmc/fabric/api/particle/v1/FabricParticleTypes$1
+Compiled from "FabricParticleTypes.java"
+class net.fabricmc.fabric.api.particle.v1.FabricParticleTypes$1 extends net.minecraft.class_2400 {
+  net.fabricmc.fabric.api.particle.v1.FabricParticleTypes$1(boolean);
+  public net.minecraft.class_2396 method_10295();
+}
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/4.2.12+4fc5413f3e/b19be8c546a0eab56fb3f46f41328a5f21f34c0e/fabric-particles-v1-4.2.12+4fc5413f3e.jar net/fabricmc/fabric/api/particle/v1/FabricParticleTypes$2
+Compiled from "FabricParticleTypes.java"
+class net.fabricmc.fabric.api.particle.v1.FabricParticleTypes$2 extends net.minecraft.class_2396<T> {
+  final com.mojang.serialization.MapCodec val$codec;
+  final net.minecraft.class_9139 val$packetCodec;
+  net.fabricmc.fabric.api.particle.v1.FabricParticleTypes$2(boolean, com.mojang.serialization.MapCodec, net.minecraft.class_9139);
+  public com.mojang.serialization.MapCodec<T> method_29138();
+  public net.minecraft.class_9139<? super net.minecraft.class_9129, T> method_56179();
+}
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/4.2.12+4fc5413f3e/b19be8c546a0eab56fb3f46f41328a5f21f34c0e/fabric-particles-v1-4.2.12+4fc5413f3e.jar net/fabricmc/fabric/api/particle/v1/FabricParticleTypes$3
+Compiled from "FabricParticleTypes.java"
+class net.fabricmc.fabric.api.particle.v1.FabricParticleTypes$3 extends net.minecraft.class_2396<T> {
+  final java.util.function.Function val$codecGetter;
+  final java.util.function.Function val$packetCodecGetter;
+  net.fabricmc.fabric.api.particle.v1.FabricParticleTypes$3(boolean, java.util.function.Function, java.util.function.Function);
+  public com.mojang.serialization.MapCodec<T> method_29138();
+  public net.minecraft.class_9139<? super net.minecraft.class_9129, T> method_56179();
+}
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/4.2.12+4fc5413f3e/b19be8c546a0eab56fb3f46f41328a5f21f34c0e/fabric-particles-v1-4.2.12+4fc5413f3e.jar net/fabricmc/fabric/api/particle/v1/FabricParticleTypes
+Compiled from "FabricParticleTypes.java"
+public final class net.fabricmc.fabric.api.particle.v1.FabricParticleTypes {
+  private net.fabricmc.fabric.api.particle.v1.FabricParticleTypes();
+  public static net.minecraft.class_2400 simple();
+  public static net.minecraft.class_2400 simple(boolean);
+  public static <T extends net.minecraft.class_2394> net.minecraft.class_2396<T> complex(com.mojang.serialization.MapCodec<T>, net.minecraft.class_9139<? super net.minecraft.class_9129, T>);
+  public static <T extends net.minecraft.class_2394> net.minecraft.class_2396<T> complex(boolean, com.mojang.serialization.MapCodec<T>, net.minecraft.class_9139<? super net.minecraft.class_9129, T>);
+  public static <T extends net.minecraft.class_2394> net.minecraft.class_2396<T> complex(java.util.function.Function<net.minecraft.class_2396<T>, com.mojang.serialization.MapCodec<T>>, java.util.function.Function<net.minecraft.class_2396<T>, net.minecraft.class_9139<? super net.minecraft.class_9129, T>>);
+  public static <T extends net.minecraft.class_2394> net.minecraft.class_2396<T> complex(boolean, java.util.function.Function<net.minecraft.class_2396<T>, com.mojang.serialization.MapCodec<T>>, java.util.function.Function<net.minecraft.class_2396<T>, net.minecraft.class_9139<? super net.minecraft.class_9129, T>>);
+}
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.4-beta/f1be412f957d2272f05077de8b2ac7e88350fb25/neoforge-26.4.1.4-beta-sources.jar net/neoforged/neoforge/event/entity/living/LivingShieldBlockEvent.java
+Error: class not found: net/neoforged/neoforge/event/entity/living/LivingShieldBlockEvent.java
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.4-beta/f1be412f957d2272f05077de8b2ac7e88350fb25/neoforge-26.4.1.4-beta-sources.jar net/neoforged/neoforge/client/registries/DependentDeferredRegister.java
+Error: class not found: net/neoforged/neoforge/client/registries/DependentDeferredRegister.java
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.4-beta/24d1f6790dab56c63fb00644eb3aca7e82a80802/neoforge-26.4.1.4-beta-universal.jar net/neoforged/neoforge/client/registries/DependentDeferredRegister$BlockEntityRenderers
+Compiled from "DependentDeferredRegister.java"
+public final class net.neoforged.neoforge.client.registries.DependentDeferredRegister$BlockEntityRenderers extends net.neoforged.neoforge.client.registries.DependentDeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>, net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<?, ?>> {
+  private net.neoforged.neoforge.client.registries.DependentDeferredRegister$BlockEntityRenderers(java.lang.String);
+  public <B extends net.minecraft.world.level.block.entity.BlockEntity, S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<?, ?>, net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<B, S>> registerRenderer(net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<?>, ? extends net.minecraft.world.level.block.entity.BlockEntityType<? extends B>>, net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<B, S>);
+  private static net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider lambda$registerRenderer$0(net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider);
+}
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.4-beta/24d1f6790dab56c63fb00644eb3aca7e82a80802/neoforge-26.4.1.4-beta-universal.jar net/neoforged/neoforge/client/registries/DependentDeferredRegister$EntityRenderers
+Compiled from "DependentDeferredRegister.java"
+public final class net.neoforged.neoforge.client.registries.DependentDeferredRegister$EntityRenderers extends net.neoforged.neoforge.client.registries.DependentDeferredRegister<net.minecraft.world.entity.EntityType<?>, net.minecraft.client.renderer.entity.EntityRendererProvider<?>> {
+  private net.neoforged.neoforge.client.registries.DependentDeferredRegister$EntityRenderers(java.lang.String);
+  public <E extends net.minecraft.world.entity.Entity> net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.client.renderer.entity.EntityRendererProvider<?>, net.minecraft.client.renderer.entity.EntityRendererProvider<E>> registerRenderer(net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.entity.EntityType<?>, ? extends net.minecraft.world.entity.EntityType<? extends E>>, net.minecraft.client.renderer.entity.EntityRendererProvider<E>);
+  private static net.minecraft.client.renderer.entity.EntityRendererProvider lambda$registerRenderer$0(net.minecraft.client.renderer.entity.EntityRendererProvider);
+}
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.4-beta/24d1f6790dab56c63fb00644eb3aca7e82a80802/neoforge-26.4.1.4-beta-universal.jar net/neoforged/neoforge/client/registries/DependentDeferredRegister$MenuScreen
+Compiled from "DependentDeferredRegister.java"
+public final class net.neoforged.neoforge.client.registries.DependentDeferredRegister$MenuScreen extends net.neoforged.neoforge.client.registries.DependentDeferredRegister<net.minecraft.world.inventory.MenuType<?>, net.minecraft.client.gui.screens.MenuScreens$ScreenConstructor<?, ?>> {
+  private net.neoforged.neoforge.client.registries.DependentDeferredRegister$MenuScreen(java.lang.String);
+  public <M extends net.minecraft.world.inventory.AbstractContainerMenu, S extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>> net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.client.gui.screens.MenuScreens$ScreenConstructor<?, ?>, net.minecraft.client.gui.screens.MenuScreens$ScreenConstructor<M, S>> registerScreen(net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.inventory.MenuType<?>, net.minecraft.world.inventory.MenuType<M>>, net.minecraft.client.gui.screens.MenuScreens$ScreenConstructor<M, S>);
+  private static net.minecraft.client.gui.screens.MenuScreens$ScreenConstructor lambda$registerScreen$0(net.minecraft.client.gui.screens.MenuScreens$ScreenConstructor);
+}
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.4-beta/24d1f6790dab56c63fb00644eb3aca7e82a80802/neoforge-26.4.1.4-beta-universal.jar net/neoforged/neoforge/client/registries/DependentDeferredRegister$ParticleProviders
+Compiled from "DependentDeferredRegister.java"
+public final class net.neoforged.neoforge.client.registries.DependentDeferredRegister$ParticleProviders extends net.neoforged.neoforge.client.registries.DependentDeferredRegister<net.minecraft.core.particles.ParticleType<?>, net.minecraft.client.particle.ParticleProvider<?>> {
+  private net.neoforged.neoforge.client.registries.DependentDeferredRegister$ParticleProviders(java.lang.String);
+  public <O extends net.minecraft.core.particles.ParticleOptions, I extends net.minecraft.client.particle.ParticleProvider<O>> net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.client.particle.ParticleProvider<?>, net.minecraft.client.particle.ParticleProvider<O>> registerProvider(net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.core.particles.ParticleType<?>, ? extends net.minecraft.core.particles.ParticleType<O>>, java.util.function.Supplier<? extends I>);
+  public <O extends net.minecraft.core.particles.ParticleOptions> net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.client.particle.ParticleProvider<?>, net.minecraft.client.particle.ParticleProvider<O>> registerSpriteRegistration(net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.core.particles.ParticleType<?>, ? extends net.minecraft.core.particles.ParticleType<O>>, net.minecraft.client.particle.ParticleResources$SpriteParticleRegistration<O>);
+  private static net.minecraft.client.particle.ParticleProvider lambda$registerSpriteRegistration$0(net.neoforged.neoforge.registries.DeferredHolder, net.minecraft.client.particle.ParticleResources$SpriteParticleRegistration);
+}
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.4-beta/24d1f6790dab56c63fb00644eb3aca7e82a80802/neoforge-26.4.1.4-beta-universal.jar net/neoforged/neoforge/client/registries/DependentDeferredRegister
+Compiled from "DependentDeferredRegister.java"
+public class net.neoforged.neoforge.client.registries.DependentDeferredRegister<A, B> extends net.neoforged.neoforge.registries.DeferredRegister<B> {
+  public static <A, B> net.neoforged.neoforge.client.registries.DependentDeferredRegister<A, B> createDependent(net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<B>>, java.lang.String);
+  public static net.neoforged.neoforge.client.registries.DependentDeferredRegister$MenuScreen createMenuScreens(java.lang.String);
+  public static net.neoforged.neoforge.client.registries.DependentDeferredRegister$BlockEntityRenderers createBlockEntityRenderers(java.lang.String);
+  public static net.neoforged.neoforge.client.registries.DependentDeferredRegister$EntityRenderers createEntityRenderers(java.lang.String);
+  public static net.neoforged.neoforge.client.registries.DependentDeferredRegister$ParticleProviders createParticleProviders(java.lang.String);
+  protected net.neoforged.neoforge.client.registries.DependentDeferredRegister(net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<B>>, java.lang.String);
+  public final <I extends B> net.neoforged.neoforge.registries.DeferredHolder<B, I> register(net.minecraft.core.Holder<A>, java.util.function.Supplier<? extends I>);
+  public final <I extends B> net.neoforged.neoforge.registries.DeferredHolder<B, I> register(net.minecraft.core.Holder<A>, java.util.function.Function<net.minecraft.resources.Identifier, ? extends I>);
+  private java.lang.String resolveName(net.minecraft.core.Holder<A>);
+}
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.4-beta/24d1f6790dab56c63fb00644eb3aca7e82a80802/neoforge-26.4.1.4-beta-universal.jar net/neoforged/neoforge/client/registries/NeoForgeClientRegistryCallbacks$ParticleProviderCallbacks
+Compiled from "NeoForgeClientRegistryCallbacks.java"
+final class net.neoforged.neoforge.client.registries.NeoForgeClientRegistryCallbacks$ParticleProviderCallbacks extends net.neoforged.neoforge.client.registries.ClientRegistryCallback<net.minecraft.core.particles.ParticleType<?>, net.minecraft.client.particle.ParticleProvider<?>> {
+  static final net.neoforged.neoforge.client.registries.NeoForgeClientRegistryCallbacks$ParticleProviderCallbacks INSTANCE;
+  private net.neoforged.neoforge.client.registries.NeoForgeClientRegistryCallbacks$ParticleProviderCallbacks();
+  private static void lambda$new$0();
+  static {};
+}
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.4-beta/24d1f6790dab56c63fb00644eb3aca7e82a80802/neoforge-26.4.1.4-beta-universal.jar net/neoforged/neoforge/event/entity/living/LivingShieldBlockEvent
+Compiled from "LivingShieldBlockEvent.java"
+public class net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent extends net.neoforged.neoforge.event.entity.living.LivingEvent {
+  private final net.neoforged.neoforge.common.damagesource.DamageContainer container;
+  private final java.util.Optional<java.lang.Float> originalDmgBlocked;
+  private final boolean originalBlocked;
+  private int shieldDamage;
+  private boolean newBlocked;
+  private java.lang.Float dmgBlocked;
+  public net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent(net.minecraft.world.entity.LivingEntity, net.neoforged.neoforge.common.damagesource.DamageContainer, java.util.Optional<java.lang.Float>, boolean);
+  public net.neoforged.neoforge.common.damagesource.DamageContainer getDamageContainer();
+  public net.minecraft.world.damagesource.DamageSource getDamageSource();
+  public float getOriginalBlockedDamage();
+  public float getBlockedDamage();
+  public java.util.Optional<java.lang.Float> getOptionalBlockedDamage();
+  public int shieldDamage();
+  public void setBlockedDamage(float);
+  public void setShieldDamage(int);
+  public boolean getOriginalBlock();
+  public boolean getBlocked();
+  public void setBlocked(boolean);
+}
